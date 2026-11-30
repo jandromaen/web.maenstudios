@@ -496,7 +496,7 @@ export const CONTENIDO: Contenido = {
   "lun-30-2": {
     "medios": [
       {
-        "url": "/pitch/donlay-calendario/noviembre/lun-30-navidad.webp",
+        "url": "/pitch/donlay-calendario/noviembre/lun-30-navidad-v2.webp",
         "tipo": "imagen"
       }
     ]
