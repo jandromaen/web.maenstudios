@@ -12,14 +12,8 @@ export const CONTENIDO: Contenido = {
         "url": "/pitch/donlay-calendario/diciembre/mar-01-2.webp",
         "tipo": "imagen"
       },
-      {
-        "url": "/pitch/donlay-calendario/diciembre/mar-01-3.webp",
-        "tipo": "imagen"
-      },
-      {
-        "url": "/pitch/donlay-calendario/diciembre/mar-01-4.webp",
-        "tipo": "imagen"
-      },
+      
+      
       {
         "url": "/pitch/donlay-calendario/diciembre/mar-01-5.webp",
         "tipo": "imagen"
