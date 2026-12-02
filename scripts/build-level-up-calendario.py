@@ -56,10 +56,15 @@ PRUEBA = "👇 Prueba Level Up 5 días gratis: enlace en mi bio."
 PLAN = {
     (2026, 12): {
         # Primero los reels ya montados (02, 03 y 11); después, el resto en el orden acordado.
-        3: dict(montado=True, guion=2, copy=(
-            "¿Tienes 15 minutos libres y crees que no te da tiempo a entrenar?\n\n"
-            "Un circuito de 3 ejercicios en casa, de 10 a 15 minutos. Y aún te sobra tiempo para la ducha.\n\n"
-            "Mándaselo a esa persona que siempre dice que no tiene tiempo.\n\n"
+        3: dict(montado=True, guion=2,
+               # Ajustado al vídeo montado (Lu 2.2, hook 2).
+               gancho="Texto: «¿15 minutos dan para entrenar?» · Voz: «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar? Vamos con un entreno en 15 minutos.»",
+               cierre="«¡Ya está! De sobra tiempo para la ducha. Mándaselo a esa persona que siempre te dice que no tiene tiempo. Y a ver qué excusa pone ahora.»",
+               copy=(
+            "¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?\n\n"
+            "Un circuito en casa de 15 minutos: sentadilla búlgara, comandos, abdominales tipo crunch y plancha con saltos. "
+            "Haz las repeticiones que sean necesarias para que la última te cueste terminarla. Y aún te sobra tiempo para la ducha.\n\n"
+            "Mándaselo a esa persona que siempre te dice que no tiene tiempo. Y a ver qué excusa pone ahora.\n\n"
             f"{PRUEBA}\n\n#entrenamientorapido {HASH}")),
         6: dict(guion=3, montado=True,
                 # El vídeo montado (Lu 3) cambia la segunda clave y el cierre respecto al guion.

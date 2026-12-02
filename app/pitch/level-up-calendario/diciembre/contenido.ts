@@ -2,6 +2,15 @@ import type { Contenido } from "../../medios/Medios";
 
 /** Vídeos montados de cada reel de diciembre: se añaden a medida que están listos. */
 export const CONTENIDO: Contenido = {
+  "jue-03": {
+    "medios": [
+      {
+        "url": "/pitch/level-up-calendario/diciembre/jue-03-1.mp4",
+        "tipo": "video",
+        "portada": "/pitch/level-up-calendario/diciembre/jue-03-portada.jpg"
+      }
+    ]
+  },
   "mar-08": {
     "medios": [
       {
