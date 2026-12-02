@@ -35,13 +35,13 @@ DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
-EXTRA = {(2026, 12): {2}}
+EXTRA = {(2026, 12): {2, 4}}
 # Días fijos que ese mes no llevan reel.
-FUERA = {(2026, 12): {1}}
+FUERA = {(2026, 12): {1, 3}}
 # Carpeta de Drive de cada día (vídeo y portada para descargar).
 DRIVE = {(2026, 12): {
     2: "https://drive.google.com/drive/folders/14UXnHoHOWZlIqu_yv_uDdrvNaS7wM-e7",
-    3: "https://drive.google.com/drive/folders/10AV6Z9rRg3ISPKNfcNNZKPYXjqVD5hGD",
+    4: "https://drive.google.com/drive/folders/10AV6Z9rRg3ISPKNfcNNZKPYXjqVD5hGD",
     6: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
 }}
 
@@ -65,8 +65,8 @@ PRUEBA = "👇 Prueba Level Up 5 días gratis: enlace en mi bio."
 # día -> dict(guion=nº o None, titulo/serie si no hay guion, copy)
 PLAN = {
     (2026, 12): {
-        # Esta semana, los tres reels ya montados (miércoles 2, jueves 3 y domingo 6); después, el resto en el orden acordado.
-        3: dict(montado=True, guion=2,
+        # Esta semana, los tres reels ya montados (miércoles 2, viernes 4 y domingo 6, con un día de margen entre uno y otro); después, el resto en el orden acordado.
+        4: dict(montado=True, guion=2,
                # Ajustado al vídeo montado (Lu 2.2, hook 2).
                gancho="Texto: «¿15 minutos dan para entrenar?» · Lu 2.2: «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?» · "
                       "Lu 2.1 (2.º vídeo del carrusel): «Tengo 15 minutos… no me va a dar tiempo a entrenar… ¿Seguro?»",
@@ -269,7 +269,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
                '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(247,243,238,.7)">Instagram</p>'
                f'<div style="background:{ROTO};color:{INK};padding:20px 22px;display:flex;flex-direction:column;gap:12px">'
                f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;background:{NOCHE}"></div><p style="font-size:22px"><b>Reel</b> · martes, jueves y domingo'
-               + "".join(f" (+ {DIAS[calendar.weekday(anio, mes, x)].lower()} {x})" for x in sorted(EXTRA.get((anio, mes), ()))) + '</p></div>'
+               + ((" (+ " + " y ".join(f"{DIAS[calendar.weekday(anio, mes, x)].lower()} {x}" for x in sorted(EXTRA.get((anio, mes), ()))) + ")") if EXTRA.get((anio, mes)) else "") + '</p></div>'
                f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;border:1px solid rgba(21,31,48,.3);background:rgba(21,31,48,.04)"></div><p style="font-size:22px"><b>Sábado</b> · nunca se publica</p></div></div>'
                + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)"><b style="color:{MELO}">Laponia</b> · del {lap[0]} al {lap[-1]}: los reels de esa semana, programados antes de irse.</p>' if lap else "")
                + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)">Fechas: {fechas}</p>' if fechas else "")
@@ -281,7 +281,8 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
 
 
 def feed(anio, mes, nombre, mes_titulo):
-    dias = list(reversed(reels(anio, mes)))
+    # Solo los reels que ya tienen vídeo montado (y por tanto portada).
+    dias = [d for d in reversed(reels(anio, mes)) if (info(anio, mes, d) or {}).get("montado")]
     cw, ch, gap = 140, 187, 3
     celdas = ""
     for d in dias:
@@ -309,7 +310,7 @@ def feed(anio, mes, nombre, mes_titulo):
     izq = (f'<div style="position:absolute;left:72px;top:150px;width:820px;display:flex;flex-direction:column;gap:24px">'
            '<p style="font-size:22px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">@lucia_entrenadorapersonal</p>'
            f'<h2 style="font-size:72px;font-weight:700;line-height:1">Feed de <span style="color:{MELO_TXT}">{nombre}</span></h2>'
-           f'<p style="font-size:26px;line-height:1.5;color:rgba(21,31,48,.8)">Así se verá la pestaña de reels a final de mes, con la bio propuesta: los {len(dias)} reels de {nombre}, el más reciente arriba a la izquierda.</p>'
+           f'<p style="font-size:26px;line-height:1.5;color:rgba(21,31,48,.8)">Así se verá la pestaña de reels con la bio propuesta. De momento salen los {len(dias)} reels ya montados, el más reciente arriba a la izquierda; el resto se irá añadiendo a medida que estén listos.</p>'
            '<p style="font-size:24px;line-height:1.5;color:rgba(21,31,48,.62)">Todas las portadas con la misma plantilla y el título en el centro, para que se lea en el recorte del perfil. Pulsa una para ir a su día.</p></div>')
     return seccion("feed", ROTO, INK, cabecera(mes_titulo) + izq + movil)
 
