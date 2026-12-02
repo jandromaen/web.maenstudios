@@ -70,8 +70,8 @@ PLAN = {
         # Esta semana, los tres reels ya montados (miércoles 2, viernes 4 y domingo 6, con un día de margen entre uno y otro); después, el resto en el orden acordado.
         4: dict(montado=True, guion=2, foto="/pitch/level-up-calendario/diciembre/foto-vie-04.jpg", fondo="center 100%/auto 112%",
                # Ajustado al vídeo montado (Lu 2.2, hook 2).
-               gancho="Texto: «¿15 minutos dan para entrenar?» · Lu 2.2: «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?» · "
-                      "Lu 2.1 (2.º vídeo del carrusel): «Tengo 15 minutos… no me va a dar tiempo a entrenar… ¿Seguro?»",
+               gancho="Texto: «¿15 minutos dan para entrenar?» · Reel normal (Lu 2.2): «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?» · "
+                      "Reel de prueba (Lu 2.1, 2.º vídeo del carrusel): «Tengo 15 minutos… no me va a dar tiempo a entrenar… ¿Seguro?»",
                cierre="«¡Ya está! De sobra tiempo para la ducha. Mándaselo a esa persona que siempre te dice que no tiene tiempo. Y a ver qué excusa pone ahora.»",
                copy=(
             "¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?\n\n"
