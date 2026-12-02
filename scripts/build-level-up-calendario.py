@@ -55,6 +55,8 @@ FOTOS = _p["FOTOS"]
 def foto_url(k):
     if k == "pasta":
         return "https://images.unsplash.com/photo-1546549032-9571cd6b27df?fm=jpg&q=70&w=900"
+    if k.startswith("/"):  # foto propia (p. ej. un fotograma del vídeo montado)
+        return k
     return f"/pitch/level-up/portadas-src/{k}.jpg" if k.startswith("g") else f"{WEB}{FOTOS[k]}"
 
 
@@ -66,7 +68,7 @@ PRUEBA = "👇 Prueba Level Up 5 días gratis: enlace en mi bio."
 PLAN = {
     (2026, 12): {
         # Esta semana, los tres reels ya montados (miércoles 2, viernes 4 y domingo 6, con un día de margen entre uno y otro); después, el resto en el orden acordado.
-        4: dict(montado=True, guion=2,
+        4: dict(montado=True, guion=2, foto="/pitch/level-up-calendario/diciembre/foto-vie-04.jpg", fondo="center 100%/auto 112%",
                # Ajustado al vídeo montado (Lu 2.2, hook 2).
                gancho="Texto: «¿15 minutos dan para entrenar?» · Lu 2.2: «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?» · "
                       "Lu 2.1 (2.º vídeo del carrusel): «Tengo 15 minutos… no me va a dar tiempo a entrenar… ¿Seguro?»",
@@ -77,7 +79,7 @@ PLAN = {
             "Haz las repeticiones que sean necesarias para que la última te cueste terminarla. Y aún te sobra tiempo para la ducha.\n\n"
             "Mándaselo a esa persona que siempre te dice que no tiene tiempo. Y a ver qué excusa pone ahora.\n\n"
             f"{PRUEBA}\n\n#entrenamientorapido {HASH}")),
-        2: dict(guion=3, montado=True,
+        2: dict(guion=3, montado=True, foto="/pitch/level-up-calendario/diciembre/foto-mie-02.jpg", fondo="center 100%/auto 110%",
                 titulo="3 claves para entrenar en menos tiempo",
                 # El vídeo montado (Lu 3) cambia la segunda clave y el cierre respecto al guion.
                 gancho="«Te voy a dar tres claves para que tus entrenamientos sean más eficientes en menos tiempo.»",
@@ -90,7 +92,7 @@ PLAN = {
             "o pasa a una versión más complicada del ejercicio que ya dominas.\n\n"
             "¿Tú tenías esto en cuenta a la hora de entrenar? ¿Conoces alguna otra clave? Te leo en comentarios.\n\n"
             "#entrenamientoencasa #entrenamientoprincipiantes #entrenamientomujeres #levelupworkout")),
-        6: dict(montado=True, guion=11,
+        6: dict(montado=True, guion=11, foto="/pitch/level-up-calendario/diciembre/foto-dom-06.jpg", fondo="center 100%/auto 122%",
                # Ajustado al vídeo montado (Lu 11): cierra con la palabra clave PLANIFICACIÓN.
                gancho="Texto: «¿No tienes tiempo para entrenar?» · Voz: «Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.»",
                cierre="«¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout? Pues escríbeme en comentarios y te lo envío.» En pantalla: «PLANIFICACIÓN»",
@@ -169,7 +171,7 @@ def info(anio, mes, d):
     if p.get("guion"):
         g = GUIONES[p["guion"]]
         return dict(montado=p.get("montado", False), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
-                    objetivo=g["obj"], foto=g["foto"], gancho=p.get("gancho", g["gancho"]),
+                    objetivo=g["obj"], foto=p.get("foto", g["foto"]), fondo=p.get("fondo"), gancho=p.get("gancho", g["gancho"]),
                     cierre=p.get("cierre", g["cierre"]), copy=p["copy"])
     return dict(montado=p.get("montado", False), num="", **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
 
@@ -204,7 +206,7 @@ def portada_reel(w, h, i, radio=0):
                 f'border-radius:{radio}px;font-size:{max(12, round(w * .06))}px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Reel</div>')
     titulo = t(i["titulo"]).replace(": ", ":<br>").replace(" vs. ", " vs.<br>") if len(i["titulo"]) > 16 else t(i["titulo"])
     return (f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;border-radius:{radio}px;'
-            f'background:#ccc url({foto_url(i["foto"])}) center/cover no-repeat">'
+            f'background:#ccc url({foto_url(i["foto"])}) {i.get("fondo") or "center/cover"} no-repeat">'
             '<div style="position:absolute;inset:0;background:rgba(21,31,48,.22)"></div>'
             f'<div style="position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);text-align:center;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)">'
             f'<div style="font-size:{max(7, round(w * .034))}px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.92">{t(i["serie"].split(" · ")[0])}</div>'
