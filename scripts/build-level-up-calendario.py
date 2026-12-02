@@ -55,50 +55,58 @@ PRUEBA = "👇 Prueba Level Up 5 días gratis: enlace en mi bio."
 # día -> dict(guion=nº o None, titulo/serie si no hay guion, copy)
 PLAN = {
     (2026, 12): {
-        1: dict(guion=5, copy=(
-            "¿Haces abdominales y solo notas el cuello?\n\n"
-            "Casi siempre es un error de posición. En el vídeo te enseño cuál es y cómo corregirlo.\n\n"
-            "Comenta ABDOMEN y te mando el dead bug, mi ejercicio de abdominales favorito.\n\n"
-            "Segundo capítulo de «Si notas…». El tercero, el jueves.\n\n"
-            f"#abdominales {HASH}")),
-        3: dict(guion=6, copy=(
-            "¿Haces puente de glúteo y te cargan las lumbares?\n\n"
-            "El error: arquear demasiado la espalda. Te enseño a controlar la pelvis y las costillas, "
-            "y una alternativa con un recorrido más corto.\n\n"
-            "Si quieres un entreno de glúteo para empezar desde cero, comenta NIVEL0 y te lo mando.\n\n"
-            f"#gluteos {HASH}")),
-        6: dict(guion=17, copy=(
-            "Cuando por fin tengo 20 minutos para entrenar…\n\n"
-            "Madres que entrenan, esto va por vosotras. Etiqueta a otra madre que lo entienda.\n\n"
-            "#madresqueentrenan #maternidad #entrenamientoencasa #levelupworkout")),
-        8: dict(guion=12, copy=(
-            "¿Por qué es tan importante que las mujeres entrenemos fuerza?\n\n"
-            "Para mantener la masa muscular, mejorar la salud ósea y conservar nuestra autonomía. "
-            "Sobre todo a partir de los 35-40 y en la transición a la menopausia.\n\n"
-            "Si nunca lo has hecho, comenta NIVEL0 y te enseño a empezar.\n\n"
-            f"#mujeres35 #menopausia {HASH}")),
+        # Primero los reels ya montados (02, 03 y 11); después, el resto en el orden acordado.
+        3: dict(montado=True, guion=2, copy=(
+            "¿Tienes 15 minutos libres y crees que no te da tiempo a entrenar?\n\n"
+            "Un circuito de 3 ejercicios en casa, de 10 a 15 minutos. Y aún te sobra tiempo para la ducha.\n\n"
+            "Mándaselo a esa persona que siempre dice que no tiene tiempo.\n\n"
+            f"{PRUEBA}\n\n#entrenamientorapido {HASH}")),
+        6: dict(guion=3, montado=True, copy=(
+            "Las tres claves para que tu entreno de 20 minutos sea efectivo.\n\n"
+            "1. Ejercicios que trabajen mucho músculo a la vez: sentadilla, remo, flexión.\n"
+            "2. Descansos medidos, entre 30 segundos y 1 minuto.\n"
+            "3. Subir un poco cada semana: peso, repeticiones o dificultad.\n\n"
+            "¿Quieres un ejemplo de entreno de 20 minutos con estas tres claves? Coméntamelo y te lo preparo.\n\n"
+            "#entrenamientoencasa #entrenamientoprincipiantes #entrenamientomujeres #levelupworkout")),
+        8: dict(montado=True, guion=11, copy=(
+            "No necesitas una hora para entrenar.\n\n"
+            "20 minutos con un plan cunden más que una hora sin él.\n\n"
+            "Mándaselo a tu amiga que «no tiene tiempo» y que empiece hoy.\n\n"
+            f"{PRUEBA}\n\n{HASH}")),
         10: dict(guion=None, titulo="Entreno a −25 °C", serie="Laponia", pilar="Conectar",
                  objetivo="Envíos y seguidoras", foto="salto",
                  gancho="Lo decide Lucía con lo que grabe allí.",
                  cierre="Mensaje: no hay excusas para no entrenar, aunque estés de viaje.",
                  copy=""),
-        13: dict(guion=2, copy=(
-            "¿Tienes 15 minutos libres y crees que no te da tiempo a entrenar?\n\n"
-            "Un circuito de 3 ejercicios en casa, de 10 a 15 minutos. Y aún te sobra tiempo para la ducha.\n\n"
-            "Mándaselo a esa persona que siempre dice que no tiene tiempo.\n\n"
-            f"{PRUEBA}\n\n#entrenamientorapido {HASH}")),
-        15: dict(guion=9, copy=(
+        13: dict(guion=5, copy=(
+            "¿Haces abdominales y solo notas el cuello?\n\n"
+            "Casi siempre es un error de posición. En el vídeo te enseño cuál es y cómo corregirlo.\n\n"
+            "Comenta ABDOMEN y te mando el dead bug, mi ejercicio de abdominales favorito.\n\n"
+            "Segundo capítulo de «Si notas…». El tercero, el martes.\n\n"
+            f"#abdominales {HASH}")),
+        15: dict(guion=6, copy=(
+            "¿Haces puente de glúteo y te cargan las lumbares?\n\n"
+            "El error: arquear demasiado la espalda. Te enseño a controlar la pelvis y las costillas, "
+            "y una alternativa con un recorrido más corto.\n\n"
+            "Si quieres un entreno de glúteo para empezar desde cero, comenta NIVEL0 y te lo mando.\n\n"
+            f"#gluteos {HASH}")),
+        17: dict(guion=12, copy=(
+            "¿Por qué es tan importante que las mujeres entrenemos fuerza?\n\n"
+            "Para mantener la masa muscular, mejorar la salud ósea y conservar nuestra autonomía. "
+            "Sobre todo a partir de los 35-40 y en la transición a la menopausia.\n\n"
+            "Si nunca lo has hecho, comenta NIVEL0 y te enseño a empezar.\n\n"
+            f"#mujeres35 #menopausia {HASH}")),
+        20: dict(guion=17, copy=(
+            "Cuando por fin tengo 20 minutos para entrenar…\n\n"
+            "Madres que entrenan, esto va por vosotras. Etiqueta a otra madre que lo entienda.\n\n"
+            "#madresqueentrenan #maternidad #entrenamientoencasa #levelupworkout")),
+        22: dict(guion=9, copy=(
             "¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?\n\n"
             "Nos obsesiona perder barriga, cartucheras o peso, y se nos olvida lo importante que es ganar fuerza. "
             "Mantener nuestras capacidades físicas mejora nuestro físico y nuestra salud.\n\n"
             "¿Deberíamos hablar más de ganar fuerza y menos de perder kilos? Te leo.\n\n"
             f"#mujeresfuertes {HASH}")),
-        17: dict(guion=11, copy=(
-            "No necesitas una hora para entrenar.\n\n"
-            "20 minutos con un plan cunden más que una hora sin él.\n\n"
-            "Mándaselo a tu amiga que «no tiene tiempo» y que empiece hoy.\n\n"
-            f"{PRUEBA}\n\n{HASH}")),
-        20: dict(guion=18, copy=(
+        24: dict(guion=18, copy=(
             "Mi mayor motivación cuando salgo a correr.\n\n"
             "Si eres madre, lo entiendes. ¿Te suena?\n\n"
             "#madresqueentrenan #correr #maternidad #levelupworkout")),
@@ -130,9 +138,9 @@ def info(anio, mes, d):
         return None
     if p.get("guion"):
         g = GUIONES[p["guion"]]
-        return dict(num=f"{p['guion']:02d}", titulo=g["port"], serie=g["serie"], pilar=g["pilar"],
+        return dict(montado=p.get("montado", False), num=f"{p['guion']:02d}", titulo=g["port"], serie=g["serie"], pilar=g["pilar"],
                     objetivo=g["obj"], foto=g["foto"], gancho=g["gancho"], cierre=g["cierre"], copy=p["copy"])
-    return dict(num="", **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
+    return dict(montado=p.get("montado", False), num="", **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
 
 
 def t(s):
@@ -209,7 +217,8 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
             cuerpo = ""
             if reel:
                 cuerpo = (f'<p style="font-size:15px;line-height:1.25;color:{MELO};font-weight:600">'
-                          + (f'{i["num"] + " · " if i["num"] else ""}{t(i["titulo"])}' if i else "Por asignar") + "</p>")
+                          + (f'{i["num"] + " · " if i["num"] else ""}{t(i["titulo"])}' if i else "Por asignar") + "</p>"
+                          + ('<p style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Montado</p>' if i and i["montado"] else ""))
             ir = f'data-ir="{did(anio, mes, d)}" title="Ir al día {d}" ' if reel else ""
             celdas.append(
                 f'<div {ir}style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 14px;{fondo}">'
@@ -222,6 +231,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
                f'<div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:30px repeat({len(semanas)},1fr);gap:8px">{cab}{"".join(celdas)}</div></div>')
     n = len(reels(anio, mes))
     asig = sum(1 for d in reels(anio, mes) if info(anio, mes, d))
+    mont = sum(1 for d in reels(anio, mes) if (info(anio, mes, d) or {}).get("montado"))
     fechas = " · ".join(f"<b>{d}</b> {v}" for d, v in sorted(sen.items()) if v != "Laponia")
     lap = sorted(d for d, v in sen.items() if v == "Laponia")
     leyenda = (f'<div style="position:absolute;left:1310px;top:140px;width:538px;height:860px;box-sizing:border-box;background:{NOCHE};color:{ROTO};padding:46px 50px;display:flex;flex-direction:column;gap:22px">'
@@ -234,7 +244,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
                + '<div style="flex:1"></div>'
                f'<p style="font-size:84px;font-weight:700;line-height:1;color:{MELO}">{n}</p>'
                '<p style="font-size:34px;font-weight:600;line-height:1.1">reels</p>'
-               f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.75)">{asig} con guion y copy. Pulsa un día para ver su reel.</p></div>')
+               f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.75)">{asig} con guion y copy, {mont} ya montados. Pulsa un día para ver su reel.</p></div>')
     return seccion("calendario", ROTO, INK, cabecera(mes_titulo) + rejilla + leyenda)
 
 
@@ -281,6 +291,8 @@ def dia(anio, mes, d, nombre, mes_titulo):
     if i:
         chips += f'<p style="font-size:20px;letter-spacing:1px;background:#fff;color:{INK};padding:10px 20px;border:1px solid rgba(21,31,48,.15)">{t(i["serie"])}</p>'
         chips += f'<p style="font-size:20px;letter-spacing:1px;background:{PILAR.get(i["pilar"], NOCHE)};color:#fff;padding:10px 20px">{t(i["pilar"])}</p>'
+    if i and i["montado"]:
+        chips += '<p style="font-size:20px;letter-spacing:1px;background:#2F8A6A;color:#fff;padding:10px 20px;font-weight:600">✓ Vídeo montado</p>'
     if sen:
         chips += f'<p style="font-size:20px;letter-spacing:1px;background:{MELO};color:{INK};padding:10px 20px;font-weight:600">{sen}</p>'
     titulo = (f'<p style="font-size:34px;font-weight:700;line-height:1.15">{(i["num"] + " · ") if i["num"] else ""}{t(i["titulo"])}</p>'
