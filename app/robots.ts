@@ -7,8 +7,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        // Páginas privadas o de conversión: no aportan nada en el índice
-        disallow: ["/api/", "/pitch/", "/gracias", "/lab/", "/informedonlay"],
+        // Páginas privadas (pitch, intranet) o de conversión: no aportan nada en el índice
+        disallow: ["/api/", "/pitch/", "/gracias", "/lab/", "/informedonlay", "/intranet/"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
