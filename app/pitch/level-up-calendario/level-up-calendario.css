@@ -1,0 +1,23 @@
+/* ==========================================================================
+   Calendarios de publicaciones de Level Up Workout
+
+   Usa el visor de Barkita (.bk) con el tema .bk--levelup: azul noche, melocotón
+   y blanco roto de la web de Level Up. Poppins se carga desde cada diapositiva.
+   ========================================================================== */
+
+.bk.bk--levelup {
+  background: #0e1522;
+  color: #f7f3ee;
+}
+
+.bk--levelup .bk-hud {
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+.bk--levelup .bk-hud-nav button {
+  border-color: rgba(247, 243, 238, 0.3);
+}
+
+.bk--levelup .bk-progreso span {
+  background: #ffcb9a;
+}

@@ -1,0 +1,376 @@
+"""
+Calendario de publicaciones de Level Up Workout (Lucía), con la misma estructura
+que el de Don Lay: portada, calendario del mes, feed, una diapositiva por reel
+(guion, copy, gancho y cierre) y cierre.
+
+Reels los martes, jueves y domingos; nunca en sábado. Los guiones salen de
+scripts/build-level-up-propuestas.py, así que título, serie, gancho y cierre
+son siempre los de la presentación de guiones.
+
+Para colocar un reel: se añade el día en PLAN[(año, mes)] con el número de
+guion y su copy, y se vuelve a ejecutar:
+
+    python3 scripts/build-level-up-calendario.py 2026 12 diciembre
+
+Escribe app/pitch/level-up-calendario/<mes>/{diapos.ts,contenido.ts,page.tsx}.
+Los vídeos montados van en contenido.ts (data-slot / data-feed de cada día).
+"""
+
+import calendar
+import html
+import json
+import pathlib
+import runpy
+import sys
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+BASE = RAIZ / "app/pitch/level-up-calendario"
+
+NOCHE, MELO, ROTO, INK = "#151F30", "#FFCB9A", "#F7F3EE", "#151F30"
+MELO_TXT = "#B0661F"
+POP = "'Poppins', Arial, sans-serif"
+PILAR = {"Atraer": "#3E6FA8", "Enseñar": MELO_TXT, "Conectar": "#2F8A6A", "Convertir": NOCHE}
+
+DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
+ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
+REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
+
+WEB = "https://levelup.luciaentrenadorapersonal.com/wp-content/uploads/"
+
+_p = runpy.run_path(str(RAIZ / "scripts/build-level-up-propuestas.py"))
+GUIONES = {i + 1: g for i, g in enumerate(_p["G"])}
+FOTOS = _p["FOTOS"]
+
+
+def foto_url(k):
+    if k == "pasta":
+        return "https://images.unsplash.com/photo-1546549032-9571cd6b27df?fm=jpg&q=70&w=900"
+    return f"/pitch/level-up/portadas-src/{k}.jpg" if k.startswith("g") else f"{WEB}{FOTOS[k]}"
+
+
+HASH = "#entrenamientoencasa #entrenamientomujeres #levelupworkout"
+PRUEBA = "👇 Prueba Level Up 5 días gratis: enlace en mi bio."
+
+# ── Plan de cada mes ─────────────────────────────────────────────────────
+# día -> dict(guion=nº o None, titulo/serie si no hay guion, copy)
+PLAN = {
+    (2026, 12): {
+        1: dict(guion=5, copy=(
+            "¿Haces abdominales y solo notas el cuello?\n\n"
+            "Casi siempre es un error de posición. En el vídeo te enseño cuál es y cómo corregirlo.\n\n"
+            "Comenta ABDOMEN y te mando el dead bug, mi ejercicio de abdominales favorito.\n\n"
+            "Segundo capítulo de «Si notas…». El tercero, el jueves.\n\n"
+            f"#abdominales {HASH}")),
+        3: dict(guion=6, copy=(
+            "¿Haces puente de glúteo y te cargan las lumbares?\n\n"
+            "El error: arquear demasiado la espalda. Te enseño a controlar la pelvis y las costillas, "
+            "y una alternativa con un recorrido más corto.\n\n"
+            "Si quieres un entreno de glúteo para empezar desde cero, comenta NIVEL0 y te lo mando.\n\n"
+            f"#gluteos {HASH}")),
+        6: dict(guion=17, copy=(
+            "Cuando por fin tengo 20 minutos para entrenar…\n\n"
+            "Madres que entrenan, esto va por vosotras. Etiqueta a otra madre que lo entienda.\n\n"
+            "#madresqueentrenan #maternidad #entrenamientoencasa #levelupworkout")),
+        8: dict(guion=12, copy=(
+            "¿Por qué es tan importante que las mujeres entrenemos fuerza?\n\n"
+            "Para mantener la masa muscular, mejorar la salud ósea y conservar nuestra autonomía. "
+            "Sobre todo a partir de los 35-40 y en la transición a la menopausia.\n\n"
+            "Si nunca lo has hecho, comenta NIVEL0 y te enseño a empezar.\n\n"
+            f"#mujeres35 #menopausia {HASH}")),
+        10: dict(guion=None, titulo="Entreno a −25 °C", serie="Laponia", pilar="Conectar",
+                 objetivo="Envíos y seguidoras", foto="salto",
+                 gancho="Lo decide Lucía con lo que grabe allí.",
+                 cierre="Mensaje: no hay excusas para no entrenar, aunque estés de viaje.",
+                 copy=""),
+        13: dict(guion=2, copy=(
+            "¿Tienes 15 minutos libres y crees que no te da tiempo a entrenar?\n\n"
+            "Un circuito de 3 ejercicios en casa, de 10 a 15 minutos. Y aún te sobra tiempo para la ducha.\n\n"
+            "Mándaselo a esa persona que siempre dice que no tiene tiempo.\n\n"
+            f"{PRUEBA}\n\n#entrenamientorapido {HASH}")),
+        15: dict(guion=9, copy=(
+            "¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?\n\n"
+            "Nos obsesiona perder barriga, cartucheras o peso, y se nos olvida lo importante que es ganar fuerza. "
+            "Mantener nuestras capacidades físicas mejora nuestro físico y nuestra salud.\n\n"
+            "¿Deberíamos hablar más de ganar fuerza y menos de perder kilos? Te leo.\n\n"
+            f"#mujeresfuertes {HASH}")),
+        17: dict(guion=11, copy=(
+            "No necesitas una hora para entrenar.\n\n"
+            "20 minutos con un plan cunden más que una hora sin él.\n\n"
+            "Mándaselo a tu amiga que «no tiene tiempo» y que empiece hoy.\n\n"
+            f"{PRUEBA}\n\n{HASH}")),
+        20: dict(guion=18, copy=(
+            "Mi mayor motivación cuando salgo a correr.\n\n"
+            "Si eres madre, lo entiendes. ¿Te suena?\n\n"
+            "#madresqueentrenan #correr #maternidad #levelupworkout")),
+    },
+}
+
+SENALADAS = {
+    (2026, 12): {3: "Laponia", 4: "Laponia", 5: "Laponia", 6: "Laponia", 7: "Laponia",
+                 24: "Nochebuena", 25: "Navidad", 31: "Nochevieja"},
+}
+
+
+def did(anio, mes, d):
+    return f"{ABR[calendar.weekday(anio, mes, d)]}-{d:02d}"
+
+
+def es_reel(anio, mes, d):
+    return calendar.weekday(anio, mes, d) in REEL_DIAS
+
+
+def reels(anio, mes):
+    return [d for d in range(1, calendar.monthrange(anio, mes)[1] + 1) if es_reel(anio, mes, d)]
+
+
+def info(anio, mes, d):
+    """Datos del reel de ese día: del guion si lo hay, si no del propio plan."""
+    p = PLAN.get((anio, mes), {}).get(d)
+    if not p:
+        return None
+    if p.get("guion"):
+        g = GUIONES[p["guion"]]
+        return dict(num=f"{p['guion']:02d}", titulo=g["port"], serie=g["serie"], pilar=g["pilar"],
+                    objetivo=g["obj"], foto=g["foto"], gancho=g["gancho"], cierre=g["cierre"], copy=p["copy"])
+    return dict(num="", **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
+
+
+def t(s):
+    return html.escape(s).replace("\n", "<br>")
+
+
+def limpio(s):
+    import re
+    return re.sub(r"<[^>]+>", "", s or "")
+
+
+FUENTE = "<style>@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');</style>"
+
+
+def seccion(sid, fondo, color, cuerpo):
+    return f'<section id="{sid}" style="background:{fondo};color:{color};font-family:{POP};font-weight:400">\n{FUENTE}{cuerpo}\n</section>'
+
+
+def cabecera(mes_titulo, color=INK):
+    return (f'<p style="position:absolute;left:72px;top:40px;width:800px;font-size:22px;line-height:1.2;color:{color}">Level Up Workout · Calendario de publicaciones</p>'
+            f'<p style="position:absolute;right:72px;top:40px;width:700px;text-align:right;font-size:22px;line-height:1.2;color:{color}">{mes_titulo}</p>'
+            '<div style="position:absolute;left:72px;right:72px;top:96px;height:1px;background:rgba(21,31,48,0.18)"></div>')
+
+
+def portada_reel(w, h, i, radio=0):
+    """La portada del reel con la plantilla acordada: foto de Lucía, velo azul noche
+    suave, serie en pequeño y título en blanco, centrado en el centro exacto."""
+    if not i:
+        return (f'<div style="width:{w}px;height:{h}px;background:{NOCHE};color:{MELO};display:flex;align-items:center;justify-content:center;'
+                f'border-radius:{radio}px;font-size:{max(12, round(w * .06))}px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Reel</div>')
+    titulo = t(i["titulo"]).replace(": ", ":<br>") if len(i["titulo"]) > 16 else t(i["titulo"])
+    return (f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;border-radius:{radio}px;'
+            f'background:#ccc url({foto_url(i["foto"])}) center/cover no-repeat">'
+            '<div style="position:absolute;inset:0;background:rgba(21,31,48,.22)"></div>'
+            f'<div style="position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);text-align:center;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)">'
+            f'<div style="font-size:{max(7, round(w * .034))}px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.92">{t(i["serie"].split(" · ")[0])}</div>'
+            f'<div style="font-size:{round(w * .095)}px;font-weight:700;line-height:1.08;margin-top:{round(w * .03)}px">{titulo}</div></div></div>')
+
+
+# ── Diapositivas ─────────────────────────────────────────────────────────
+def portada(anio, mes, mes_titulo):
+    n = len(reels(anio, mes))
+    asignados = sum(1 for d in reels(anio, mes) if info(anio, mes, d))
+    return seccion("portada", NOCHE, ROTO,
+        f'<div style="position:absolute;left:0;top:0;width:860px;height:1080px;background:#999 url({WEB}{FOTOS["risa"]}) 45% center/cover no-repeat"></div>'
+        f'<p style="position:absolute;left:980px;top:150px;width:800px;font-size:24px;letter-spacing:4px;text-transform:uppercase;color:rgba(247,243,238,.7)">Instagram · @lucia_entrenadorapersonal</p>'
+        f'<h1 style="position:absolute;left:980px;top:220px;width:860px;font-size:104px;font-weight:700;line-height:1.02">Calendario de publicaciones</h1>'
+        f'<div style="position:absolute;left:980px;top:500px;width:120px;height:4px;background:{MELO}"></div>'
+        f'<p style="position:absolute;left:980px;top:540px;width:800px;font-size:76px;font-weight:600;line-height:1.1;color:{MELO}">{mes_titulo}</p>'
+        f'<p style="position:absolute;left:980px;bottom:110px;width:800px;font-size:26px;line-height:1.5;color:rgba(247,243,238,.75)">'
+        f'{n} reels · martes, jueves y domingo · {asignados} ya con guion y copy</p>')
+
+
+def calendario_diapo(anio, mes, nombre, mes_titulo):
+    sen = SENALADAS.get((anio, mes), {})
+    semanas = calendar.Calendar().monthdayscalendar(anio, mes)
+    celdas = []
+    for semana in semanas:
+        for d in semana:
+            if not d:
+                celdas.append('<div style="border:1px solid rgba(21,31,48,.06)"></div>')
+                continue
+            reel = es_reel(anio, mes, d)
+            i = info(anio, mes, d) if reel else None
+            sab = calendar.weekday(anio, mes, d) == 5
+            if reel:
+                fondo = f"background:{NOCHE};color:{ROTO};cursor:pointer"
+            else:
+                fondo = "border:1px solid rgba(21,31,48,.14)" + (";background:rgba(21,31,48,.04)" if sab else "")
+            marca = ""
+            if d in sen:
+                marca = (f'<p style="font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;'
+                         f'color:{MELO if reel else MELO_TXT}">{sen[d]}</p>')
+            cuerpo = ""
+            if reel:
+                cuerpo = (f'<p style="font-size:15px;line-height:1.25;color:{MELO};font-weight:600">'
+                          + (f'{i["num"] + " · " if i["num"] else ""}{t(i["titulo"])}' if i else "Por asignar") + "</p>")
+            ir = f'data-ir="{did(anio, mes, d)}" title="Ir al día {d}" ' if reel else ""
+            celdas.append(
+                f'<div {ir}style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 14px;{fondo}">'
+                f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px"><p style="font-size:{34 if reel else 26}px;font-weight:700;line-height:1;'
+                f'color:{ROTO if reel else "rgba(21,31,48,.7)"}">{d}</p>{marca}</div>{cuerpo}</div>')
+    cab = "".join(f'<p style="font-size:20px;letter-spacing:3px;text-align:center;color:rgba(21,31,48,.55)">{l}</p>' for l in "LMXJVSD")
+    rejilla = (f'<div style="position:absolute;left:72px;top:140px;width:1200px;height:860px;display:flex;flex-direction:column;gap:20px">'
+               f'<div style="display:flex;align-items:baseline;gap:24px"><h2 style="font-size:68px;font-weight:700;line-height:1">Calendario</h2>'
+               f'<p style="font-size:48px;font-weight:600;line-height:1;color:{MELO_TXT}">{nombre}</p></div>'
+               f'<div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:30px repeat({len(semanas)},1fr);gap:8px">{cab}{"".join(celdas)}</div></div>')
+    n = len(reels(anio, mes))
+    asig = sum(1 for d in reels(anio, mes) if info(anio, mes, d))
+    fechas = " · ".join(f"<b>{d}</b> {v}" for d, v in sorted(sen.items()) if v != "Laponia")
+    lap = sorted(d for d, v in sen.items() if v == "Laponia")
+    leyenda = (f'<div style="position:absolute;left:1310px;top:140px;width:538px;height:860px;box-sizing:border-box;background:{NOCHE};color:{ROTO};padding:46px 50px;display:flex;flex-direction:column;gap:22px">'
+               '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(247,243,238,.7)">Instagram</p>'
+               f'<div style="background:{ROTO};color:{INK};padding:20px 22px;display:flex;flex-direction:column;gap:12px">'
+               f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;background:{NOCHE}"></div><p style="font-size:22px"><b>Reel</b> · martes, jueves y domingo</p></div>'
+               f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;border:1px solid rgba(21,31,48,.3);background:rgba(21,31,48,.04)"></div><p style="font-size:22px"><b>Sábado</b> · nunca se publica</p></div></div>'
+               + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)"><b style="color:{MELO}">Laponia</b> · del {lap[0]} al {lap[-1]}: los reels de esa semana, programados antes de irse.</p>' if lap else "")
+               + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)">Fechas: {fechas}</p>' if fechas else "")
+               + '<div style="flex:1"></div>'
+               f'<p style="font-size:84px;font-weight:700;line-height:1;color:{MELO}">{n}</p>'
+               '<p style="font-size:34px;font-weight:600;line-height:1.1">reels</p>'
+               f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.75)">{asig} con guion y copy. Pulsa un día para ver su reel.</p></div>')
+    return seccion("calendario", ROTO, INK, cabecera(mes_titulo) + rejilla + leyenda)
+
+
+def feed(anio, mes, nombre, mes_titulo):
+    dias = list(reversed(reels(anio, mes)))
+    cw, ch, gap = 140, 187, 3
+    celdas = ""
+    for d in dias:
+        i = info(anio, mes, d)
+        celdas += (f'<div data-ir="{did(anio, mes, d)}" data-feed="{did(anio, mes, d)}" style="position:relative;width:{cw}px;height:{ch}px;overflow:hidden;cursor:pointer">'
+                   f'<div style="position:absolute;left:0;top:{-round((cw * 16 / 9 - ch) / 2)}px">{portada_reel(cw, round(cw * 16 / 9), i)}</div>'
+                   f'<p style="position:absolute;left:6px;bottom:4px;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)">{DIAS[calendar.weekday(anio, mes, d)][:3].upper()} {d}</p></div>')
+    filas = -(-len(dias) // 3)
+    alto_grid = filas * ch + (filas - 1) * gap
+    movil = (f'<div style="position:absolute;left:1000px;top:112px;width:470px;height:900px;background:{NOCHE};border-radius:64px;box-shadow:0 30px 70px rgba(21,31,48,.28)"></div>'
+             f'<div style="position:absolute;left:1014px;top:126px;width:442px;height:872px;background:#fff;border-radius:52px;overflow:hidden;color:#111;display:flex;flex-direction:column">'
+             '<div style="height:40px;flex:none;display:flex;justify-content:center;align-items:center"><div style="width:120px;height:28px;background:#111;border-radius:99px"></div></div>'
+             '<p style="flex:none;padding:2px 18px 8px;font-weight:700;font-size:18px">lucia_entrenadorapersonal</p>'
+             '<div style="flex:none;display:flex;align-items:center;gap:22px;padding:0 18px 10px">'
+             '<div style="width:78px;height:78px;border-radius:99px;flex:none;background:#ddd url(/pitch/level-up/marca/perfil-actual.png) center/cover"></div>'
+             '<div style="flex:1;display:flex;justify-content:space-between;font-size:12px;text-align:center">'
+             '<p><b style="font-size:16px">517</b><br>publicaciones</p><p><b style="font-size:16px">26,3 mil</b><br>seguidores</p><p><b style="font-size:16px">—</b><br>seguidos</p></div></div>'
+             '<div style="flex:none;padding:0 18px 12px;font-size:12.5px;line-height:1.38">'
+             '<p style="font-weight:700">Lucía | Entrenadora personal para mujeres</p>'
+             '<p>🎓 Graduada en Ciencias del Deporte</p><p>Entrenamiento para mujeres online, en casa y desde cero</p>'
+             '<p>✨ Founder de Level Up Workout</p><p>👇 Prueba 5 días gratis</p>'
+             '<p style="font-weight:600;color:#00376B">levelup.luciaentrenadorapersonal.com</p></div>'
+             '<div style="flex:none;display:flex;justify-content:space-around;border-top:1px solid #eee;padding:8px 0;font-size:13px;font-weight:600;color:#999"><span>▦</span><span style="color:#111">▶</span><span>☺</span></div>'
+             f'<div style="flex:none;display:grid;grid-template-columns:repeat(3,{cw}px);gap:{gap}px;justify-content:center;height:{alto_grid}px">{celdas}</div></div>')
+    izq = (f'<div style="position:absolute;left:72px;top:150px;width:820px;display:flex;flex-direction:column;gap:24px">'
+           '<p style="font-size:22px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">@lucia_entrenadorapersonal</p>'
+           f'<h2 style="font-size:72px;font-weight:700;line-height:1">Feed de <span style="color:{MELO_TXT}">{nombre}</span></h2>'
+           f'<p style="font-size:26px;line-height:1.5;color:rgba(21,31,48,.8)">Así se verá la pestaña de reels a final de mes, con la bio propuesta: los {len(dias)} reels de {nombre}, el más reciente arriba a la izquierda.</p>'
+           '<p style="font-size:24px;line-height:1.5;color:rgba(21,31,48,.62)">Todas las portadas con la misma plantilla y el título en el centro, para que se lea en el recorte del perfil. Pulsa una para ir a su día.</p></div>')
+    return seccion("feed", ROTO, INK, cabecera(mes_titulo) + izq + movil)
+
+
+def dia(anio, mes, d, nombre, mes_titulo):
+    wd = calendar.weekday(anio, mes, d)
+    sid = did(anio, mes, d)
+    i = info(anio, mes, d)
+    sen = SENALADAS.get((anio, mes), {}).get(d)
+    chips = f'<p style="font-size:20px;letter-spacing:2px;text-transform:uppercase;background:{NOCHE};color:{ROTO};padding:10px 20px">Reel</p>'
+    if i:
+        chips += f'<p style="font-size:20px;letter-spacing:1px;background:#fff;color:{INK};padding:10px 20px;border:1px solid rgba(21,31,48,.15)">{t(i["serie"])}</p>'
+        chips += f'<p style="font-size:20px;letter-spacing:1px;background:{PILAR.get(i["pilar"], NOCHE)};color:#fff;padding:10px 20px">{t(i["pilar"])}</p>'
+    if sen:
+        chips += f'<p style="font-size:20px;letter-spacing:1px;background:{MELO};color:{INK};padding:10px 20px;font-weight:600">{sen}</p>'
+    titulo = (f'<p style="font-size:34px;font-weight:700;line-height:1.15">{(i["num"] + " · ") if i["num"] else ""}{t(i["titulo"])}</p>'
+              if i else '<p style="font-size:34px;font-weight:700;line-height:1.15;color:rgba(21,31,48,.35)">Reel por asignar</p>')
+    copy = i["copy"] if i else ""
+    caja = ('<div style="display:flex;flex-direction:column;gap:10px;background:#fff;padding:22px 28px;width:760px;box-sizing:border-box;min-height:300px;border:1px solid rgba(21,31,48,.08)">'
+            f'<p style="font-size:15px;letter-spacing:3px;text-transform:uppercase;color:{MELO_TXT};font-weight:600">Copy</p>'
+            + (f'<p data-no-nav style="font-size:18px;line-height:1.45;color:{INK};user-select:text;cursor:text">{t(copy)}</p>' if copy
+               else '<p style="font-size:18px;line-height:1.45;color:rgba(21,31,48,.4)">Pendiente.</p>') + '</div>')
+    izq = (f'<div style="position:absolute;left:72px;top:140px;width:780px;display:flex;flex-direction:column;gap:22px">'
+           '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">@lucia_entrenadorapersonal</p>'
+           f'<h2 style="font-size:84px;font-weight:700;line-height:.95">{DIAS[wd]} {d}</h2>'
+           f'<div style="display:flex;gap:10px;flex-wrap:wrap">{chips}</div>{titulo}{caja}</div>')
+    reel = (f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">Reel</p>'
+            f'<div data-slot="{sid}" data-tipo="reel" style="position:absolute;overflow:hidden;left:930px;top:170px;width:400px;height:712px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
+            f'{portada_reel(400, 712, i, 24)}</div>'
+            f'<div data-horas="{sid}" style="position:absolute;left:930px;top:920px;display:flex;align-items:center;gap:12px">'
+            '<p style="font-size:17px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">Hora de publicación</p>'
+            f'<p style="font-size:20px;padding:8px 16px;background:#fff;color:rgba(21,31,48,.4);font-weight:600">—</p></div>')
+    der = ""
+    if i:
+        bloques = [("Gancho", limpio(i["gancho"]), "#DDF1E4"), ("Cierre", limpio(i["cierre"]), "#DCE7F8"), ("Objetivo", i["objetivo"], "#FFF1E2")]
+        der = '<div style="position:absolute;left:1390px;top:170px;width:458px;display:flex;flex-direction:column;gap:16px">'
+        for et, txt, c in bloques:
+            der += (f'<div style="background:{c};padding:20px 24px;display:flex;flex-direction:column;gap:8px">'
+                    f'<p style="font-size:14px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:rgba(21,31,48,.65)">{et}</p>'
+                    f'<p style="font-size:20px;line-height:1.4">{t(txt)}</p></div>')
+        if i["num"]:
+            der += ('<p style="font-size:17px;line-height:1.45;color:rgba(21,31,48,.6)">El guion completo, plano a plano, en '
+                    '<a href="/pitch/level-up-propuestas" target="_blank" style="color:inherit;font-weight:600">la presentación de guiones</a>.</p>')
+        der += "</div>"
+    num = f'<p style="position:absolute;right:72px;bottom:44px;font-size:22px;color:rgba(21,31,48,.6)">{d}</p>'
+    return {"id": sid, "titulo": f"{DIAS[wd]} {d}", "html": seccion(sid, ROTO, INK, cabecera(mes_titulo) + izq + reel + der + num)}
+
+
+def cierre(mes_titulo):
+    return seccion("cierre", NOCHE, ROTO,
+        f'<p style="position:absolute;left:0;width:1920px;top:380px;text-align:center;font-size:88px;font-weight:700;color:{MELO}">Level Up Workout</p>'
+        '<div style="position:absolute;left:930px;top:520px;width:60px;height:2px;background:rgba(247,243,238,.4)"></div>'
+        '<img src="/pitch/donlay-calendario/maen-logo.png" alt="Maen Studios" style="position:absolute;left:660px;top:570px;width:600px;height:47px;object-fit:contain">'
+        f'<p style="position:absolute;left:0;width:1920px;top:670px;text-align:center;font-size:32px;font-weight:500">Calendario de publicaciones · {mes_titulo}</p>')
+
+
+def main():
+    anio, mes, nombre = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
+    mes_titulo = f"{nombre.capitalize()} {anio}"
+    diapos = [
+        {"id": "portada", "titulo": "Calendario de publicaciones", "html": portada(anio, mes, mes_titulo)},
+        {"id": "calendario", "titulo": "Calendario", "html": calendario_diapo(anio, mes, nombre, mes_titulo)},
+        {"id": "feed", "titulo": f"Feed de {nombre}", "html": feed(anio, mes, nombre, mes_titulo)},
+    ]
+    diapos += [dia(anio, mes, d, nombre, mes_titulo) for d in reels(anio, mes)]
+    diapos.append({"id": "cierre", "titulo": "Cierre", "html": cierre(mes_titulo)})
+
+    out = BASE / nombre
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "diapos.ts").write_text(
+        "/**\n"
+        f" * Calendario de {nombre} de Level Up Workout (lienzo de 1920×1080).\n"
+        " * Generado con scripts/build-level-up-calendario.py; no se edita a mano.\n"
+        " */\n\n"
+        'import type { DiapoHtml } from "../../barkita/diapos";\n\n'
+        "export const DIAPOS: DiapoHtml[] = " + json.dumps(diapos, ensure_ascii=False, indent=2) + ";\n")
+    if not (out / "contenido.ts").exists():
+        (out / "contenido.ts").write_text(
+            'import type { Contenido } from "../../medios/Medios";\n\n'
+            f"/** Vídeos montados de cada reel de {nombre}: se añaden a medida que Lucía los manda. */\n"
+            "export const CONTENIDO: Contenido = {};\n")
+    comp = "CalendarioLevelUp" + nombre.capitalize()
+    (out / "page.tsx").write_text(
+        'import type { Metadata } from "next";\n'
+        'import BarkitaDeck from "../../barkita/BarkitaDeck";\n'
+        'import "../../barkita/barkita.css";\n'
+        'import "../level-up-calendario.css";\n'
+        'import { DIAPOS } from "./diapos";\n'
+        'import { CONTENIDO } from "./contenido";\n\n'
+        "/**\n"
+        f" * Calendario de publicaciones de Level Up Workout · {nombre} {anio}.\n"
+        " * Misma estructura que el de Don Lay. Oculto como el resto de /pitch\n"
+        " * (noindex y bloqueado en robots.ts). Solo pasa de página en los márgenes.\n"
+        " */\n"
+        "export const metadata: Metadata = {\n"
+        f'  title: "Calendario {nombre} · Level Up",\n'
+        "  robots: { index: false, follow: false },\n"
+        "};\n\n"
+        f"export default function {comp}() {{\n"
+        f'  return <BarkitaDeck diapos={{DIAPOS}} marca="Level Up · Calendario {nombre}" tema="bk--levelup" contenido={{CONTENIDO}} soloMargenes />;\n'
+        "}\n")
+    print(len(diapos), "diapositivas →", out)
+
+
+if __name__ == "__main__":
+    main()

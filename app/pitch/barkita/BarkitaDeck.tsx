@@ -29,6 +29,9 @@ type Props = {
   tema?: string;
   contenido?: Contenido;
   notas?: string;
+  /* soloMargenes: pasar de diapositiva solo al pulsar en los márgenes laterales
+     (el 12 % de cada lado), nunca en el contenido ni al seleccionar texto. */
+  soloMargenes?: boolean;
 };
 
 const mmss = (s: number) =>
@@ -131,6 +134,7 @@ export default function BarkitaDeck({
   tema,
   contenido,
   notas,
+  soloMargenes = false,
 }: Props) {
   const lienzo = useRef<HTMLDivElement>(null);
   const [indice, setIndice] = useState(0);
@@ -253,7 +257,14 @@ export default function BarkitaDeck({
       return;
     }
     const caja = e.currentTarget.getBoundingClientRect();
-    if (e.clientX - caja.left < caja.width / 2) anterior();
+    const x = (e.clientX - caja.left) / caja.width;
+    if (soloMargenes) {
+      if (window.getSelection()?.toString()) return;
+      if (x < 0.12) anterior();
+      else if (x > 0.88) siguiente();
+      return;
+    }
+    if (x < 0.5) anterior();
     else siguiente();
   };
 
