@@ -1,4 +1,14 @@
 import type { Contenido } from "../../medios/Medios";
 
-/** Vídeos montados de cada reel de diciembre: se añaden a medida que Lucía los manda. */
-export const CONTENIDO: Contenido = {};
+/** Vídeos montados de cada reel de diciembre: se añaden a medida que están listos. */
+export const CONTENIDO: Contenido = {
+  "dom-06": {
+    "medios": [
+      {
+        "url": "/pitch/level-up-calendario/diciembre/dom-06-1.mp4",
+        "tipo": "video",
+        "portada": "/pitch/level-up-calendario/diciembre/dom-06-portada.jpg"
+      }
+    ]
+  }
+};

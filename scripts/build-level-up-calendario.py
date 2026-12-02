@@ -61,12 +61,17 @@ PLAN = {
             "Un circuito de 3 ejercicios en casa, de 10 a 15 minutos. Y aún te sobra tiempo para la ducha.\n\n"
             "Mándaselo a esa persona que siempre dice que no tiene tiempo.\n\n"
             f"{PRUEBA}\n\n#entrenamientorapido {HASH}")),
-        6: dict(guion=3, montado=True, copy=(
-            "Las tres claves para que tu entreno de 20 minutos sea efectivo.\n\n"
-            "1. Ejercicios que trabajen mucho músculo a la vez: sentadilla, remo, flexión.\n"
-            "2. Descansos medidos, entre 30 segundos y 1 minuto.\n"
-            "3. Subir un poco cada semana: peso, repeticiones o dificultad.\n\n"
-            "¿Quieres un ejemplo de entreno de 20 minutos con estas tres claves? Coméntamelo y te lo preparo.\n\n"
+        6: dict(guion=3, montado=True,
+                # El vídeo montado (Lu 3) cambia la segunda clave y el cierre respecto al guion.
+                gancho="«Te voy a dar tres claves para que tus entrenamientos sean más eficientes en menos tiempo.»",
+                cierre="«¿Y tú tenías en cuenta esto a la hora de entrenar? ¿Conoces alguna otra clave? Te leo en comentarios.»",
+                copy=(
+            "3 claves para que tus entrenamientos sean más eficientes en menos tiempo.\n\n"
+            "1. Ejercicios multiarticulares, en los que trabajas varios músculos a la vez.\n"
+            "2. Suficiente intensidad: la última repetición de cada ejercicio te tiene que costar mucho.\n"
+            "3. Progresión: amplía el rango de movimiento, añade peso o repeticiones, "
+            "o pasa a una versión más complicada del ejercicio que ya dominas.\n\n"
+            "¿Tú tenías esto en cuenta a la hora de entrenar? ¿Conoces alguna otra clave? Te leo en comentarios.\n\n"
             "#entrenamientoencasa #entrenamientoprincipiantes #entrenamientomujeres #levelupworkout")),
         8: dict(montado=True, guion=11, copy=(
             "No necesitas una hora para entrenar.\n\n"
@@ -139,7 +144,8 @@ def info(anio, mes, d):
     if p.get("guion"):
         g = GUIONES[p["guion"]]
         return dict(montado=p.get("montado", False), num=f"{p['guion']:02d}", titulo=g["port"], serie=g["serie"], pilar=g["pilar"],
-                    objetivo=g["obj"], foto=g["foto"], gancho=g["gancho"], cierre=g["cierre"], copy=p["copy"])
+                    objetivo=g["obj"], foto=g["foto"], gancho=p.get("gancho", g["gancho"]),
+                    cierre=p.get("cierre", g["cierre"]), copy=p["copy"])
     return dict(montado=p.get("montado", False), num="", **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
 
 
