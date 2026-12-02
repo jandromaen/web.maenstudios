@@ -134,8 +134,7 @@ PLAN = {
 }
 
 SENALADAS = {
-    (2026, 12): {3: "Laponia", 4: "Laponia", 5: "Laponia", 6: "Laponia", 7: "Laponia",
-                 24: "Nochebuena", 25: "Navidad", 31: "Nochevieja"},
+    (2026, 12): {24: "Nochebuena", 25: "Navidad", 31: "Nochevieja"},
 }
 
 
@@ -327,7 +326,7 @@ def dia(anio, mes, d, nombre, mes_titulo):
     izq = (f'<div style="position:absolute;left:72px;top:140px;width:780px;display:flex;flex-direction:column;gap:22px">'
            '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">@lucia_entrenadorapersonal</p>'
            f'<h2 style="font-size:84px;font-weight:700;line-height:.95">{DIAS[wd]} {d}</h2>'
-           f'<div style="display:flex;gap:10px;flex-wrap:wrap">{chips}</div>{titulo}{caja}</div>')
+           f'{titulo}{caja}</div>')
     reel = (f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">Reel</p>'
             f'<div data-slot="{sid}" data-tipo="reel" style="position:absolute;overflow:hidden;left:930px;top:170px;width:400px;height:712px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
             f'{portada_reel(400, 712, i, 24)}</div>'
