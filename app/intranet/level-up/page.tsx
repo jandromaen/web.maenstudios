@@ -101,6 +101,7 @@ const ACCESOS: [string, Estado, string][] = [
 ];
 
 const ENLACES: [string, string, string][] = [
+  ["Calendario de diciembre", "/pitch/level-up-calendario/diciembre", "Los reels del mes, día a día, con su copy, gancho y cierre."],
   ["Guiones e identidad", "/pitch/level-up-propuestas", "Presentación actual: los guiones, Laponia, bio, foto, colores y portadas."],
   ["Sesión de contenido (18 nov)", "/pitch/level-up-contenido", "Diagnóstico, series, sistema de conversión, referentes y plan de acción."],
   ["Auditoría (6 nov)", "/pitch/level-up-workout", "Cifras de Instagram y WooCommerce, embudo y acciones rápidas."],
