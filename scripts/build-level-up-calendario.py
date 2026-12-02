@@ -73,11 +73,18 @@ PLAN = {
             "o pasa a una versión más complicada del ejercicio que ya dominas.\n\n"
             "¿Tú tenías esto en cuenta a la hora de entrenar? ¿Conoces alguna otra clave? Te leo en comentarios.\n\n"
             "#entrenamientoencasa #entrenamientoprincipiantes #entrenamientomujeres #levelupworkout")),
-        8: dict(montado=True, guion=11, copy=(
-            "No necesitas una hora para entrenar.\n\n"
-            "20 minutos con un plan cunden más que una hora sin él.\n\n"
-            "Mándaselo a tu amiga que «no tiene tiempo» y que empiece hoy.\n\n"
-            f"{PRUEBA}\n\n{HASH}")),
+        8: dict(montado=True, guion=11,
+               # Ajustado al vídeo montado (Lu 11): cierra con la palabra clave PLANIFICACIÓN.
+               gancho="Texto: «¿No tienes tiempo para entrenar?» · Voz: «Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.»",
+               cierre="«¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout? Pues escríbeme en comentarios y te lo envío.» En pantalla: «PLANIFICACIÓN»",
+               copy=(
+            "Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.\n\n"
+            "Una hora buscando qué entreno hacer, cambiando de idea cada vez que aparece un vídeo nuevo. "
+            "O 20 minutos con un plan: sabes lo que toca y lo haces.\n\n"
+            "No te falta tiempo, te falta un plan.\n\n"
+            "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
+            "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
+            f"{HASH}")),
         10: dict(guion=None, titulo="Entreno a −25 °C", serie="Laponia", pilar="Conectar",
                  objetivo="Envíos y seguidoras", foto="salto",
                  gancho="Lo decide Lucía con lo que grabe allí.",
