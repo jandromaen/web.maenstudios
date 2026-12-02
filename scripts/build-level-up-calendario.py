@@ -58,7 +58,8 @@ PLAN = {
         # Primero los reels ya montados (02, 03 y 11); después, el resto en el orden acordado.
         3: dict(montado=True, guion=2,
                # Ajustado al vídeo montado (Lu 2.2, hook 2).
-               gancho="Texto: «¿15 minutos dan para entrenar?» · Voz: «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar? Vamos con un entreno en 15 minutos.»",
+               gancho="Texto: «¿15 minutos dan para entrenar?» · Lu 2.2: «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?» · "
+                      "Lu 2.1 (2.º vídeo del carrusel): «Tengo 15 minutos… no me va a dar tiempo a entrenar… ¿Seguro?»",
                cierre="«¡Ya está! De sobra tiempo para la ducha. Mándaselo a esa persona que siempre te dice que no tiene tiempo. Y a ver qué excusa pone ahora.»",
                copy=(
             "¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?\n\n"
