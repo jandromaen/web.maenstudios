@@ -16,21 +16,21 @@ export const CONTENIDO: Contenido = {
       }
     ]
   },
-  "mar-08": {
-    "medios": [
-      {
-        "url": "/pitch/level-up-calendario/diciembre/mar-08-1.mp4",
-        "tipo": "video",
-        "portada": "/pitch/level-up-calendario/diciembre/mar-08-portada.jpg"
-      }
-    ]
-  },
   "dom-06": {
     "medios": [
       {
         "url": "/pitch/level-up-calendario/diciembre/dom-06-1.mp4",
         "tipo": "video",
         "portada": "/pitch/level-up-calendario/diciembre/dom-06-portada.jpg"
+      }
+    ]
+  },
+  "vie-04": {
+    "medios": [
+      {
+        "url": "/pitch/level-up-calendario/diciembre/vie-04-1.mp4",
+        "tipo": "video",
+        "portada": "/pitch/level-up-calendario/diciembre/vie-04-portada.jpg"
       }
     ]
   }

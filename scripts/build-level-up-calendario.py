@@ -34,6 +34,8 @@ PILAR = {"Atraer": "#3E6FA8", "Enseñar": MELO_TXT, "Conectar": "#2F8A6A", "Conv
 DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
 ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
+# Días sueltos con reel además de los fijos (nunca sábado).
+EXTRA = {(2026, 12): {4}}
 
 WEB = "https://levelup.luciaentrenadorapersonal.com/wp-content/uploads/"
 
@@ -55,7 +57,7 @@ PRUEBA = "👇 Prueba Level Up 5 días gratis: enlace en mi bio."
 # día -> dict(guion=nº o None, titulo/serie si no hay guion, copy)
 PLAN = {
     (2026, 12): {
-        # Primero los reels ya montados (02, 03 y 11); después, el resto en el orden acordado.
+        # Esta semana, los tres reels ya montados (jueves 3, viernes 4 y domingo 6); después, el resto en el orden acordado.
         3: dict(montado=True, guion=2,
                # Ajustado al vídeo montado (Lu 2.2, hook 2).
                gancho="Texto: «¿15 minutos dan para entrenar?» · Lu 2.2: «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?» · "
@@ -67,7 +69,7 @@ PLAN = {
             "Haz las repeticiones que sean necesarias para que la última te cueste terminarla. Y aún te sobra tiempo para la ducha.\n\n"
             "Mándaselo a esa persona que siempre te dice que no tiene tiempo. Y a ver qué excusa pone ahora.\n\n"
             f"{PRUEBA}\n\n#entrenamientorapido {HASH}")),
-        6: dict(guion=3, montado=True,
+        4: dict(guion=3, montado=True,
                 # El vídeo montado (Lu 3) cambia la segunda clave y el cierre respecto al guion.
                 gancho="«Te voy a dar tres claves para que tus entrenamientos sean más eficientes en menos tiempo.»",
                 cierre="«¿Y tú tenías en cuenta esto a la hora de entrenar? ¿Conoces alguna otra clave? Te leo en comentarios.»",
@@ -79,7 +81,7 @@ PLAN = {
             "o pasa a una versión más complicada del ejercicio que ya dominas.\n\n"
             "¿Tú tenías esto en cuenta a la hora de entrenar? ¿Conoces alguna otra clave? Te leo en comentarios.\n\n"
             "#entrenamientoencasa #entrenamientoprincipiantes #entrenamientomujeres #levelupworkout")),
-        8: dict(montado=True, guion=11,
+        6: dict(montado=True, guion=11,
                # Ajustado al vídeo montado (Lu 11): cierra con la palabra clave PLANIFICACIÓN.
                gancho="Texto: «¿No tienes tiempo para entrenar?» · Voz: «Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.»",
                cierre="«¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout? Pues escríbeme en comentarios y te lo envío.» En pantalla: «PLANIFICACIÓN»",
@@ -91,40 +93,40 @@ PLAN = {
             "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
             "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
             f"{HASH}")),
+        8: dict(guion=5, copy=(
+            "¿Haces abdominales y solo notas el cuello?\n\n"
+            "Casi siempre es un error de posición. En el vídeo te enseño cuál es y cómo corregirlo.\n\n"
+            "Comenta ABDOMEN y te mando el dead bug, mi ejercicio de abdominales favorito.\n\n"
+            "Segundo capítulo de «Si notas…». El tercero, el domingo.\n\n"
+            f"#abdominales {HASH}")),
         10: dict(guion=None, titulo="Entreno a −25 °C", serie="Laponia", pilar="Conectar",
                  objetivo="Envíos y seguidoras", foto="salto",
                  gancho="Lo decide Lucía con lo que grabe allí.",
                  cierre="Mensaje: no hay excusas para no entrenar, aunque estés de viaje.",
                  copy=""),
-        13: dict(guion=5, copy=(
-            "¿Haces abdominales y solo notas el cuello?\n\n"
-            "Casi siempre es un error de posición. En el vídeo te enseño cuál es y cómo corregirlo.\n\n"
-            "Comenta ABDOMEN y te mando el dead bug, mi ejercicio de abdominales favorito.\n\n"
-            "Segundo capítulo de «Si notas…». El tercero, el martes.\n\n"
-            f"#abdominales {HASH}")),
-        15: dict(guion=6, copy=(
+        13: dict(guion=6, copy=(
             "¿Haces puente de glúteo y te cargan las lumbares?\n\n"
             "El error: arquear demasiado la espalda. Te enseño a controlar la pelvis y las costillas, "
             "y una alternativa con un recorrido más corto.\n\n"
             "Si quieres un entreno de glúteo para empezar desde cero, comenta NIVEL0 y te lo mando.\n\n"
             f"#gluteos {HASH}")),
-        17: dict(guion=12, copy=(
+        15: dict(guion=12, copy=(
             "¿Por qué es tan importante que las mujeres entrenemos fuerza?\n\n"
             "Para mantener la masa muscular, mejorar la salud ósea y conservar nuestra autonomía. "
             "Sobre todo a partir de los 35-40 y en la transición a la menopausia.\n\n"
             "Si nunca lo has hecho, comenta NIVEL0 y te enseño a empezar.\n\n"
             f"#mujeres35 #menopausia {HASH}")),
-        20: dict(guion=17, copy=(
+        17: dict(guion=17, copy=(
             "Cuando por fin tengo 20 minutos para entrenar…\n\n"
             "Madres que entrenan, esto va por vosotras. Etiqueta a otra madre que lo entienda.\n\n"
             "#madresqueentrenan #maternidad #entrenamientoencasa #levelupworkout")),
-        22: dict(guion=9, copy=(
+        20: dict(guion=9, copy=(
             "¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?\n\n"
             "Nos obsesiona perder barriga, cartucheras o peso, y se nos olvida lo importante que es ganar fuerza. "
             "Mantener nuestras capacidades físicas mejora nuestro físico y nuestra salud.\n\n"
             "¿Deberíamos hablar más de ganar fuerza y menos de perder kilos? Te leo.\n\n"
             f"#mujeresfuertes {HASH}")),
-        24: dict(guion=18, copy=(
+        22: dict(guion=18, copy=(
             "Mi mayor motivación cuando salgo a correr.\n\n"
             "Si eres madre, lo entiendes. ¿Te suena?\n\n"
             "#madresqueentrenan #correr #maternidad #levelupworkout")),
@@ -142,7 +144,7 @@ def did(anio, mes, d):
 
 
 def es_reel(anio, mes, d):
-    return calendar.weekday(anio, mes, d) in REEL_DIAS
+    return calendar.weekday(anio, mes, d) in REEL_DIAS or d in EXTRA.get((anio, mes), set())
 
 
 def reels(anio, mes):
@@ -256,7 +258,8 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
     leyenda = (f'<div style="position:absolute;left:1310px;top:140px;width:538px;height:860px;box-sizing:border-box;background:{NOCHE};color:{ROTO};padding:46px 50px;display:flex;flex-direction:column;gap:22px">'
                '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(247,243,238,.7)">Instagram</p>'
                f'<div style="background:{ROTO};color:{INK};padding:20px 22px;display:flex;flex-direction:column;gap:12px">'
-               f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;background:{NOCHE}"></div><p style="font-size:22px"><b>Reel</b> · martes, jueves y domingo</p></div>'
+               f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;background:{NOCHE}"></div><p style="font-size:22px"><b>Reel</b> · martes, jueves y domingo'
+               + "".join(f" (+ {DIAS[calendar.weekday(anio, mes, x)].lower()} {x})" for x in sorted(EXTRA.get((anio, mes), ()))) + '</p></div>'
                f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;border:1px solid rgba(21,31,48,.3);background:rgba(21,31,48,.04)"></div><p style="font-size:22px"><b>Sábado</b> · nunca se publica</p></div></div>'
                + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)"><b style="color:{MELO}">Laponia</b> · del {lap[0]} al {lap[-1]}: los reels de esa semana, programados antes de irse.</p>' if lap else "")
                + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)">Fechas: {fechas}</p>' if fechas else "")
