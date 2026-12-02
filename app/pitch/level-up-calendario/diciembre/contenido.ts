@@ -25,12 +25,12 @@ export const CONTENIDO: Contenido = {
       }
     ]
   },
-  "vie-04": {
+  "mie-02": {
     "medios": [
       {
-        "url": "/pitch/level-up-calendario/diciembre/vie-04-1.mp4",
+        "url": "/pitch/level-up-calendario/diciembre/mie-02-1.mp4",
         "tipo": "video",
-        "portada": "/pitch/level-up-calendario/diciembre/vie-04-portada.jpg"
+        "portada": "/pitch/level-up-calendario/diciembre/mie-02-portada.jpg"
       }
     ]
   }

@@ -35,7 +35,15 @@ DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
-EXTRA = {(2026, 12): {4}}
+EXTRA = {(2026, 12): {2}}
+# Días fijos que ese mes no llevan reel.
+FUERA = {(2026, 12): {1}}
+# Carpeta de Drive de cada día (vídeo y portada para descargar).
+DRIVE = {(2026, 12): {
+    2: "https://drive.google.com/drive/folders/14UXnHoHOWZlIqu_yv_uDdrvNaS7wM-e7",
+    3: "https://drive.google.com/drive/folders/10AV6Z9rRg3ISPKNfcNNZKPYXjqVD5hGD",
+    6: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
+}}
 
 WEB = "https://levelup.luciaentrenadorapersonal.com/wp-content/uploads/"
 
@@ -57,7 +65,7 @@ PRUEBA = "👇 Prueba Level Up 5 días gratis: enlace en mi bio."
 # día -> dict(guion=nº o None, titulo/serie si no hay guion, copy)
 PLAN = {
     (2026, 12): {
-        # Esta semana, los tres reels ya montados (jueves 3, viernes 4 y domingo 6); después, el resto en el orden acordado.
+        # Esta semana, los tres reels ya montados (miércoles 2, jueves 3 y domingo 6); después, el resto en el orden acordado.
         3: dict(montado=True, guion=2,
                # Ajustado al vídeo montado (Lu 2.2, hook 2).
                gancho="Texto: «¿15 minutos dan para entrenar?» · Lu 2.2: «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?» · "
@@ -69,7 +77,8 @@ PLAN = {
             "Haz las repeticiones que sean necesarias para que la última te cueste terminarla. Y aún te sobra tiempo para la ducha.\n\n"
             "Mándaselo a esa persona que siempre te dice que no tiene tiempo. Y a ver qué excusa pone ahora.\n\n"
             f"{PRUEBA}\n\n#entrenamientorapido {HASH}")),
-        4: dict(guion=3, montado=True,
+        2: dict(guion=3, montado=True,
+                titulo="3 claves para entrenar en menos tiempo",
                 # El vídeo montado (Lu 3) cambia la segunda clave y el cierre respecto al guion.
                 gancho="«Te voy a dar tres claves para que tus entrenamientos sean más eficientes en menos tiempo.»",
                 cierre="«¿Y tú tenías en cuenta esto a la hora de entrenar? ¿Conoces alguna otra clave? Te leo en comentarios.»",
@@ -143,6 +152,8 @@ def did(anio, mes, d):
 
 
 def es_reel(anio, mes, d):
+    if d in FUERA.get((anio, mes), set()):
+        return False
     return calendar.weekday(anio, mes, d) in REEL_DIAS or d in EXTRA.get((anio, mes), set())
 
 
@@ -157,7 +168,7 @@ def info(anio, mes, d):
         return None
     if p.get("guion"):
         g = GUIONES[p["guion"]]
-        return dict(montado=p.get("montado", False), num=f"{p['guion']:02d}", titulo=g["port"], serie=g["serie"], pilar=g["pilar"],
+        return dict(montado=p.get("montado", False), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
                     objetivo=g["obj"], foto=g["foto"], gancho=p.get("gancho", g["gancho"]),
                     cierre=p.get("cierre", g["cierre"]), copy=p["copy"])
     return dict(montado=p.get("montado", False), num="", **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
@@ -191,7 +202,7 @@ def portada_reel(w, h, i, radio=0):
     if not i:
         return (f'<div style="width:{w}px;height:{h}px;background:{NOCHE};color:{MELO};display:flex;align-items:center;justify-content:center;'
                 f'border-radius:{radio}px;font-size:{max(12, round(w * .06))}px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Reel</div>')
-    titulo = t(i["titulo"]).replace(": ", ":<br>") if len(i["titulo"]) > 16 else t(i["titulo"])
+    titulo = t(i["titulo"]).replace(": ", ":<br>").replace(" vs. ", " vs.<br>") if len(i["titulo"]) > 16 else t(i["titulo"])
     return (f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;border-radius:{radio}px;'
             f'background:#ccc url({foto_url(i["foto"])}) center/cover no-repeat">'
             '<div style="position:absolute;inset:0;background:rgba(21,31,48,.22)"></div>'
@@ -344,6 +355,11 @@ def dia(anio, mes, d, nombre, mes_titulo):
         if i["num"]:
             der += ('<p style="font-size:17px;line-height:1.45;color:rgba(21,31,48,.6)">El guion completo, plano a plano, en '
                     '<a href="/pitch/level-up-propuestas" target="_blank" style="color:inherit;font-weight:600">la presentación de guiones</a>.</p>')
+        url = DRIVE.get((anio, mes), {}).get(d)
+        if url:
+            der += (f'<a data-drive="{sid}" href="{url}" target="_blank" rel="noopener noreferrer" '
+                    f'style="display:block;margin-top:6px;background:{NOCHE};color:{ROTO};padding:18px 24px;font-size:19px;font-weight:600;text-decoration:none">'
+                    f'Descargar vídeo y portada <span style="color:{MELO}">· Drive →</span></a>')
         der += "</div>"
     num = f'<p style="position:absolute;right:72px;bottom:44px;font-size:22px;color:rgba(21,31,48,.6)">{d}</p>'
     return {"id": sid, "titulo": f"{DIAS[wd]} {d}", "html": seccion(sid, ROTO, INK, cabecera(mes_titulo) + izq + reel + der + num)}
