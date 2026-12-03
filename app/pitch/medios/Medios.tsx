@@ -10,6 +10,8 @@ export type Medio = {
   ajuste?: "contain";
   /** Vídeos: imagen de portada (feed y fotograma inicial del reel) */
   portada?: string;
+  /** Vídeos: no arrancan solos; se ve la portada hasta pulsar play (con sonido) */
+  alPulsar?: boolean;
 };
 export type Contenido = Record<string, { medios: Medio[]; drive?: string }>;
 
@@ -100,11 +102,87 @@ function Pieza({ medio, portada }: { medio: Medio; portada?: boolean }) {
     }
     return portada ? (
       <video src={`${medio.url}#t=0.1`} muted playsInline preload="metadata" style={estilo} />
+    ) : medio.alPulsar ? (
+      <VideoAlPulsar url={medio.url} poster={medio.portada} estilo={estilo} />
     ) : (
       <VideoConSonido url={medio.url} poster={medio.portada} estilo={estilo} />
     );
   }
   return <img src={medio.url} alt="" draggable={false} decoding="async" style={estilo} />;
+}
+
+/* Reel que no arranca solo: se ve la portada hasta pulsar play y entonces
+   suena con audio. Un botón abajo a la derecha lo pausa. Si deja de verse
+   (cambio de diapositiva o de vídeo en el carrusel) se pausa. */
+function VideoAlPulsar({ url, poster, estilo }: { url: string; poster?: string; estilo: React.CSSProperties }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [sonando, setSonando] = useState(false);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) v.pause();
+    }, { threshold: 0.5 });
+    io.observe(v);
+    return () => io.disconnect();
+  }, []);
+  const alternar = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) {
+      v.muted = false;
+      v.play().catch(() => {});
+    } else v.pause();
+  };
+  const boton = (grande: boolean): React.CSSProperties => ({
+    position: "absolute",
+    ...(grande ? { left: "50%", top: "50%", transform: "translate(-50%,-50%)", width: 120, height: 120 } : { right: 20, bottom: 20, width: 68, height: 68 }),
+    borderRadius: "50%",
+    border: 0,
+    padding: 0,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    background: "rgba(29,29,27,0.6)",
+    color: "#FFFFFF",
+    boxShadow: "0 4px 14px rgba(0,0,0,0.3)",
+    cursor: "pointer",
+    zIndex: 3,
+  });
+  return (
+    <div style={{ position: "relative", width: "100%", height: "100%" }}>
+      <video
+        ref={ref}
+        src={url}
+        poster={poster}
+        preload="none"
+        loop
+        playsInline
+        onPlay={() => setSonando(true)}
+        onPause={() => setSonando(false)}
+        style={estilo}
+      />
+      <button
+        data-no-nav
+        onClick={alternar}
+        onPointerDown={(e) => e.stopPropagation()}
+        aria-label={sonando ? "Pausar" : "Reproducir"}
+        title={sonando ? "Pausar" : "Reproducir"}
+        style={boton(!sonando)}
+      >
+        {sonando ? (
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1" />
+            <rect x="14" y="5" width="4" height="14" rx="1" />
+          </svg>
+        ) : (
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+          </svg>
+        )}
+      </button>
+    </div>
+  );
 }
 
 /* Reel en bucle: arranca en silencio (los navegadores no dejan autoplay con
