@@ -68,7 +68,7 @@ PRUEBA = "👇 Prueba Level Up 5 días gratis: enlace en mi bio."
 PLAN = {
     (2026, 12): {
         # Esta semana, los tres reels ya montados (miércoles 2, viernes 4 y domingo 6, con un día de margen entre uno y otro); después, el resto en el orden acordado.
-        4: dict(montado=True, guion=2, foto="/pitch/level-up-calendario/diciembre/foto-vie-04.jpg", fondo="center 100%/auto 112%",
+        4: dict(montado=True, guion=2, titulo="Entreno completo en 15 minutos", sin_serie=True, cortes=["Entreno completo", "en 15 minutos"], foto="/pitch/level-up-calendario/diciembre/foto-vie-04.jpg", fondo="center 100%/auto 112%",
                # Ajustado al vídeo montado (Lu 2.2, hook 2).
                gancho="Texto: «¿15 minutos dan para entrenar?» · Reel normal (Lu 2.2): «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?» · "
                       "Reel de prueba (Lu 2.1, 2.º vídeo del carrusel): «Tengo 15 minutos… no me va a dar tiempo a entrenar… ¿Seguro?»",
@@ -80,7 +80,7 @@ PLAN = {
             "Mándaselo a esa persona que siempre te dice que no tiene tiempo. Y a ver qué excusa pone ahora.\n\n"
             f"{PRUEBA}\n\n#entrenamientorapido {HASH}")),
         2: dict(guion=3, montado=True, foto="/pitch/level-up-calendario/diciembre/foto-mie-02.jpg", fondo="center 100%/auto 110%",
-                titulo="3 claves para entrenar en menos tiempo",
+                titulo="3 claves para que tu entreno funcione", sin_serie=True,
                 # El vídeo montado (Lu 3) cambia la segunda clave y el cierre respecto al guion.
                 gancho="«Te voy a dar tres claves para que tus entrenamientos sean más eficientes en menos tiempo.»",
                 cierre="«¿Y tú tenías en cuenta esto a la hora de entrenar? ¿Conoces alguna otra clave? Te leo en comentarios.»",
@@ -92,7 +92,8 @@ PLAN = {
             "o pasa a una versión más complicada del ejercicio que ya dominas.\n\n"
             "¿Tú tenías esto en cuenta a la hora de entrenar? ¿Conoces alguna otra clave? Te leo en comentarios.\n\n"
             "#entrenamientoencasa #entrenamientoprincipiantes #entrenamientomujeres #levelupworkout")),
-        6: dict(montado=True, guion=11, foto="/pitch/level-up-calendario/diciembre/foto-dom-06.jpg?v=2", fondo="center 100%/auto 117%",
+        6: dict(montado=True, guion=11, titulo="Cambia tu rutina con un plan de ejercicios personalizados", sin_serie=True,
+               cortes=["Cambia tu rutina", "con un plan", "de ejercicios", "personalizados"], foto="/pitch/level-up-calendario/diciembre/foto-dom-06.jpg?v=2", fondo="center 100%/auto 117%",
                # Ajustado al vídeo montado (Lu 11): cierra con la palabra clave PLANIFICACIÓN.
                gancho="Texto: «¿No tienes tiempo para entrenar?» · Voz: «Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.»",
                cierre="«¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout? Pues escríbeme en comentarios y te lo envío.» En pantalla: «PLANIFICACIÓN»",
@@ -170,7 +171,7 @@ def info(anio, mes, d):
         return None
     if p.get("guion"):
         g = GUIONES[p["guion"]]
-        return dict(montado=p.get("montado", False), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
+        return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
                     objetivo=g["obj"], foto=p.get("foto", g["foto"]), fondo=p.get("fondo"), gancho=p.get("gancho", g["gancho"]),
                     cierre=p.get("cierre", g["cierre"]), copy=p["copy"])
     return dict(montado=p.get("montado", False), num="", **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
@@ -204,13 +205,17 @@ def portada_reel(w, h, i, radio=0):
     if not i:
         return (f'<div style="width:{w}px;height:{h}px;background:{NOCHE};color:{MELO};display:flex;align-items:center;justify-content:center;'
                 f'border-radius:{radio}px;font-size:{max(12, round(w * .06))}px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Reel</div>')
-    titulo = t(i["titulo"]).replace(": ", ":<br>").replace(" vs. ", " vs.<br>") if len(i["titulo"]) > 16 else t(i["titulo"])
+    if i.get("cortes"):  # saltos de línea elegidos a mano para la portada
+        titulo = "<br>".join(t(x) for x in i["cortes"])
+    else:
+        titulo = t(i["titulo"]).replace(": ", ":<br>").replace(" vs. ", " vs.<br>") if len(i["titulo"]) > 16 else t(i["titulo"])
     return (f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;border-radius:{radio}px;'
             f'background:#ccc url({foto_url(i["foto"])}) {i.get("fondo") or "center/cover"} no-repeat">'
             '<div style="position:absolute;inset:0;background:rgba(21,31,48,.22)"></div>'
             f'<div style="position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);text-align:center;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.55)">'
-            f'<div style="font-size:{max(7, round(w * .034))}px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.92">{t(i["serie"].split(" · ")[0])}</div>'
-            f'<div style="font-size:{round(w * .095)}px;font-weight:700;line-height:1.08;margin-top:{round(w * .03)}px">{titulo}</div></div></div>')
+            + ("" if i.get("sin_serie") else
+               f'<div style="font-size:{max(7, round(w * .034))}px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.92;margin-bottom:{round(w * .03)}px">{t(i["serie"].split(" · ")[0])}</div>')
+            + f'<div style="font-size:{round(w * (.085 if len(i["titulo"]) > 40 else .095))}px;font-weight:700;line-height:1.08">{titulo}</div></div></div>')
 
 
 # ── Diapositivas ─────────────────────────────────────────────────────────
