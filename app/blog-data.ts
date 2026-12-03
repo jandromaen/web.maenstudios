@@ -345,6 +345,7 @@ export const posts: Post[] = [
       "Diferencias reales entre contratar una agencia de contenido y un freelance: coste, consistencia, capacidad y estrategia. Cómo elegir según tu marca.",
     category: "Negocio",
     date: "2026-07-04",
+    updated: "2026-12-03",
     readingMinutes: 5,
     keywords: [
       "agencia vs freelance",
@@ -354,10 +355,18 @@ export const posts: Post[] = [
     ],
     excerpt:
       "¿Freelance o agencia? No hay una respuesta universal, pero sí una que encaja mejor con tu momento. Te ayudamos a decidir.",
+    relatedLanding: {
+      href: "/community-manager-madrid",
+      label: "Ver community manager en Madrid",
+    },
     content: [
       {
         type: "p",
         text: "Cuando una marca decide tomarse en serio sus redes, aparece la duda: ¿contrato a un freelance o a una agencia? Ambas opciones son válidas, pero resuelven problemas distintos. Vamos a ver las diferencias reales sin humo.",
+      },
+      {
+        type: "p",
+        text: "La respuesta corta: si publicas poco y de forma puntual, un freelance suele bastar; si necesitas constancia, varias disciplinas a la vez (estrategia, rodaje, edición, talento) y no quieres gestionarlo tú día a día, conviene una agencia. Con eso ya tienes el titular; vamos a verlo con detalle para que decidas con criterio.",
       },
       { type: "h2", text: "El freelance: agilidad y precio" },
       {
@@ -383,6 +392,24 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "Si las redes son un canal importante para tu negocio, la consistencia lo es todo, y ahí una agencia marca la diferencia. En Maen Studios funcionamos como tu departamento de contenido externo: un equipo que piensa, produce y publica por ti. Si quieres ver cómo encajaría en tu marca, cuéntanos tu proyecto.",
+      },
+    ],
+    faq: [
+      {
+        q: "¿Puedo empezar con un freelance y pasar después a una agencia?",
+        a: "Sí, es un camino habitual: muchas marcas arrancan con un freelance para validar que las redes funcionan y, cuando necesitan más constancia y volumen, dan el salto a una agencia. No hace falta decidir para siempre en el primer contrato.",
+      },
+      {
+        q: "¿Qué pasa si el freelance no puede asumir más trabajo o deja de estar disponible?",
+        a: "Es el riesgo principal de depender de una sola persona: sus vacaciones, una baja o simplemente no tener hueco paran tu calendario de publicación. Una agencia reparte ese riesgo entre varias personas del equipo.",
+      },
+      {
+        q: "¿Se pueden combinar agencia y freelance?",
+        a: "Sí: es frecuente usar una agencia para la estrategia y la producción constante, y recurrir a un freelance puntual para una pieza concreta o un pico de trabajo que no justifica ampliar el contrato principal.",
+      },
+      {
+        q: "¿Cuánto cuesta cada opción?",
+        a: "Depende del volumen y de si necesitas solo gestión o también producción de vídeo y foto: el freelance suele tener un coste de entrada menor, y la agencia mete más disciplinas dentro del mismo precio mensual.",
       },
     ],
   },
