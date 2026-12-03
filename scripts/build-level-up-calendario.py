@@ -79,7 +79,7 @@ PLAN = {
             "Haz las repeticiones que sean necesarias para que la última te cueste terminarla. Y aún te sobra tiempo para la ducha.\n\n"
             "Mándaselo a esa persona que siempre te dice que no tiene tiempo. Y a ver qué excusa pone ahora.\n\n"
             f"{PRUEBA}\n\n#entrenamientorapido {HASH}")),
-        2: dict(guion=3, montado=True, foto="/pitch/level-up-calendario/diciembre/foto-mie-02.jpg?v=2", fondo="center/cover",
+        2: dict(guion=3, montado=True, foto="/pitch/level-up-calendario/diciembre/foto-mie-02.jpg?v=3", fondo="0% 0%/auto 122%",
                 titulo="3 claves para que tu entreno funcione", sin_serie=True,
                 # El vídeo montado (Lu 3) cambia la segunda clave y el cierre respecto al guion.
                 gancho="«Te voy a dar tres claves para que tus entrenamientos sean más eficientes en menos tiempo.»",
