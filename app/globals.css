@@ -2538,8 +2538,8 @@ section {
 @media (min-width: 1100px) {
   .blog-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 46rem) minmax(0, 1fr);
-    column-gap: clamp(24px, 3vw, 56px);
+    grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+    column-gap: clamp(32px, 4vw, 72px);
     align-items: start;
   }
 
@@ -2547,13 +2547,13 @@ section {
      suelto bajo el titular, y al ser sticky acompaña toda la lectura. */
   .blog-rail {
     grid-column: 1;
-    justify-self: end;
+    justify-self: start;
     position: sticky;
     top: 110px;
     display: grid;
     gap: 10px;
-    max-width: 210px;
-    text-align: right;
+    max-width: 240px;
+    text-align: left;
     font-size: 0.82rem;
     line-height: 1.45;
     color: var(--muted, #8a8a8a);
@@ -2575,6 +2575,50 @@ section {
   .blog-cuerpo {
     grid-column: 2;
     min-width: 0;
+  }
+
+  /* Sin esto el cuerpo seguia topado en los 42rem del diseno estrecho DENTRO
+     de la columna ancha, que es justo lo que se veia al bajar: la mitad de la
+     columna vacia. Es el tope que habia que quitar. */
+  .blog-cuerpo .blog-body {
+    max-width: none;
+  }
+
+  /* El texto crece CON la columna, no solo la columna. Una linea muy larga se
+     lee mal porque al saltar de renglon se pierde el sitio; subiendo cuerpo de
+     letra e interlineado, la misma anchura vuelve a una cuenta de caracteres
+     razonable. Ensanchar sin tocar el tamano es lo que hace que un texto
+     ancho canse. */
+  .blog-cuerpo .blog-body p,
+  .blog-cuerpo .blog-body li {
+    font-size: 1.22rem;
+    line-height: 1.75;
+  }
+
+  .blog-cuerpo .blog-body h2 {
+    font-size: 1.45rem;
+  }
+
+  /* Las figuras llenan la columna; ya no necesitan el desbordamiento que se
+     invento cuando el cuerpo media 42rem sueltos. */
+  .blog-cuerpo .blog-figura {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+/* Entre 900 y 1100 no hay rail todavia, pero el cuerpo seguia topado en los
+   42rem del diseno estrecho y dejaba un tercio de pantalla vacio. Misma idea
+   que arriba: ocupa el ancho y el texto crece con el. */
+@media (min-width: 900px) and (max-width: 1099.98px) {
+  .blog-cuerpo .blog-body {
+    max-width: none;
+  }
+
+  .blog-cuerpo .blog-body p,
+  .blog-cuerpo .blog-body li {
+    font-size: 1.15rem;
+    line-height: 1.72;
   }
 }
 
