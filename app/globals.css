@@ -2445,9 +2445,13 @@ section {
   son fotogramas verticales de rodaje y en un formato apaisado se recortaban
   a una franja sin sentido, con las caras fuera.
 */
+/* La portada va a todo el ancho de la pagina, como la cabecera. Con el
+   max-width de 42rem heredado del diseno estrecho se quedaba pegada a la
+   izquierda, sin alinearse ni con el titular ni con la columna de texto, que
+   era lo que mas cantaba al ensanchar la ficha. Y en formato panoramico, que
+   a esta anchura el 4/3 pedia media pagina de alto. */
 .blog-foto {
   margin: 36px 0 0;
-  max-width: 42rem;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 10px;
@@ -2493,6 +2497,87 @@ section {
    Se salen un poco de la columna de texto (42rem) por los dos lados: con el
    mismo ancho que el párrafo parecen un adjunto, y respirando se leen como
    parte del artículo. Nunca más anchas que el contenedor, de ahí el 100%. */
+/* ─── Ficha de artículo: aprovechar el ancho ──────────────────────────────
+   El artículo iba entero en .container-narrow (760px) dentro de una página de
+   1440, así que el titular se partía en cuatro líneas y quedaba media pantalla
+   vacía a cada lado. Ahora la cabecera y la foto van a todo el ancho, y el
+   cuerpo se reparte en una rejilla que usa el margen izquierdo para los
+   metadatos en vez de dejarlo en blanco.
+
+   Lo que NO se hace es estirar el texto a 1440px: serían líneas de más de 200
+   caracteres y se perdería el renglón al saltar de una a otra. El ancho de
+   lectura se queda donde tiene que estar y lo que se reparte es el resto. */
+.blog-head-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* El enlace de vuelta y la categoría eran dos elementos pegados sin nada en
+   medio: se leía «Volver a newsPrecios». */
+.blog-head-top .index-label {
+  margin: 0;
+}
+
+.blog-layout {
+  margin-top: clamp(28px, 4vw, 48px);
+}
+
+@media (min-width: 1100px) {
+  .blog-foto {
+    aspect-ratio: 21 / 9;
+    max-height: 68vh;
+  }
+}
+
+.blog-rail {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .blog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 46rem) minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 56px);
+    align-items: start;
+  }
+
+  /* La columna de la izquierda no es decoración: lleva lo que antes estaba
+     suelto bajo el titular, y al ser sticky acompaña toda la lectura. */
+  .blog-rail {
+    grid-column: 1;
+    justify-self: end;
+    position: sticky;
+    top: 110px;
+    display: grid;
+    gap: 10px;
+    max-width: 210px;
+    text-align: right;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--muted, #8a8a8a);
+  }
+
+  .blog-rail-label {
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+
+  .blog-rail a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .blog-cuerpo {
+    grid-column: 2;
+    min-width: 0;
+  }
+}
+
 .blog-figura {
   margin: 2.2em 0;
   width: min(48rem, 100%);

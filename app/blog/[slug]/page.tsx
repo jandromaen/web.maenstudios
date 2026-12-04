@@ -116,11 +116,17 @@ export default async function BlogPostPage({
 
       <main>
         <article className="blog-article">
-          <div className="container container-narrow">
-            <Link className="back-link" href="/blog">
-              ← Volver a news
-            </Link>
-            <span className="index-label">{post.category}</span>
+          <div className="container">
+            {/* Cabecera a todo el ancho. Antes iba en container-narrow (760px)
+                dentro de una pagina de 1440, asi que el titular se partia en
+                cuatro lineas y sobraba media pantalla a cada lado. */}
+            <header className="blog-head">
+              <div className="blog-head-top">
+                <Link className="back-link" href="/blog">
+                  ← Volver a news
+                </Link>
+                <span className="index-label">{post.category}</span>
+              </div>
             <h1>{post.title}</h1>
             <p className="lead">{post.excerpt}</p>
             <div className="blog-card-meta">
@@ -133,6 +139,7 @@ export default async function BlogPostPage({
               ) : null}
               <span>· {post.readingMinutes} min</span>
             </div>
+            </header>
 
             {/*
               La foto del articulo, cuando la tiene.
@@ -159,6 +166,22 @@ export default async function BlogPostPage({
               </figure>
             ) : null}
 
+            {/* Rejilla: los metadatos ocupan el margen izquierdo, que estaba
+                vacio, y el texto queda optica­mente centrado y legible. Estirar
+                el cuerpo a 1440px daria lineas de 200 caracteres. */}
+            <div className="blog-layout">
+              <aside className="blog-rail">
+                <span className="blog-rail-label">{post.category}</span>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                <span>{post.readingMinutes} min de lectura</span>
+                {post.relatedLanding ? (
+                  <Link href={post.relatedLanding.href}>
+                    {post.relatedLanding.label}
+                  </Link>
+                ) : null}
+              </aside>
+
+              <div className="blog-cuerpo">
             <div className="blog-body">
               {post.content.map((block, i) => {
                 if (block.type === "h2") return <h2 key={i}>{block.text}</h2>;
@@ -230,6 +253,8 @@ export default async function BlogPostPage({
                 <Link className="btn btn-ghost" href="/servicios">
                   Ver servicios
                 </Link>
+              </div>
+            </div>
               </div>
             </div>
           </div>
