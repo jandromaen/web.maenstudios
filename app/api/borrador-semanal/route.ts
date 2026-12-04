@@ -33,7 +33,9 @@ function comoCodigo(b: BorradorArticulo, tema: Tema) {
     .map((bl) =>
       bl.type === "ul"
         ? `      { type: "ul", items: [\n${bl.items.map((i) => `        ${cita(i)},`).join("\n")}\n      ] },`
-        : `      { type: ${cita(bl.type)}, text: ${cita(bl.text)} },`,
+        : bl.type === "img"
+          ? `      { type: "img", src: ${cita(bl.src)}, alt: ${cita(bl.alt)} },`
+          : `      { type: ${cita(bl.type)}, text: ${cita(bl.text)} },`,
     )
     .join("\n");
 
@@ -58,6 +60,7 @@ function comoTexto(b: BorradorArticulo) {
     .map((bl) => {
       if (bl.type === "h2") return `\n## ${bl.text}\n`;
       if (bl.type === "ul") return bl.items.map((i) => `  · ${i}`).join("\n");
+      if (bl.type === "img") return `  [imagen: ${bl.alt}]`;
       return bl.text;
     })
     .join("\n");

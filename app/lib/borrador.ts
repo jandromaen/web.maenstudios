@@ -4,6 +4,7 @@ import { posts } from "../blog-data";
 import { clients } from "../clients";
 import { SITE_NAME } from "../seo-config";
 import type { Tema } from "./blog-temas";
+import { imagenesPara } from "./blog-imagenes";
 
 /**
  * Redacta el borrador de la semana.
@@ -24,6 +25,13 @@ export type BorradorArticulo = {
   keywords: string[];
   minutos: number;
   bloques: Block[];
+  /**
+   * Portada del artículo, obligatoria. Sale del catálogo de blog-imagenes.ts.
+   * Antes ni siquiera existía este campo: `comoEntrada` no escribía `image`,
+   * así que todo lo que publicaba la rutina salía sin foto y en el listado se
+   * veía una tarjeta de texto donde debería haber una imagen.
+   */
+  imagen: string;
 };
 
 /**
@@ -184,11 +192,18 @@ El titular no tiene por qué ser el que te doy: si se te ocurre uno mejor para e
 
   /* Minutos de lectura a 200 palabras por minuto, que es la media razonable */
   const palabras = bloques.reduce((n, b) => {
+    if (b.type === "img") return n;
     const texto = b.type === "ul" ? b.items.join(" ") : b.text;
     return n + texto.split(/\s+/).length;
   }, 0);
 
+  /* La portada se elige aquí y no se le pide al modelo: tiene que salir del
+     catálogo sí o sí, y `imagenesPara` ya devuelve la que mejor encaja con el
+     tema. Pedírsela sería abrir la puerta a una ruta inventada. */
+  const portada = imagenesPara(`${tema.keyword} ${tema.titulo}`, 1)[0];
+
   return {
+    imagen: portada.src,
     titulo: salida.titulo,
     descripcion: salida.descripcion,
     extracto: salida.extracto,

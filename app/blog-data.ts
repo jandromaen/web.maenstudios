@@ -1,7 +1,14 @@
 export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: string[] }
+  /**
+   * Imagen dentro del artículo. `src` tiene que salir del catálogo de
+   * app/lib/blog-imagenes.ts: son piezas nuestras, de rodajes propios. Nunca
+   * una ruta escrita a mano, porque media carpeta de /pitch son moodboards y
+   * referencias de terceros que no podemos publicar.
+   */
+  | { type: "img"; src: string; alt: string; caption?: string };
 
 export type Post = {
   slug: string;
@@ -996,6 +1003,7 @@ export const posts: Post[] = [
   },
   {
     slug: "trabajais-en-toda-espana-o-solo-en-barcelona",
+    image: "/clients/macala/poster.jpg",
     title: "¿Trabajáis en toda España o solo en Barcelona y Madrid?",
     description: "Qué parte del trabajo de una agencia de contenido exige estar in situ y cuál se hace en remoto, y qué preguntar si tu negocio no está en Barcelona ni Madrid.",
     category: "Negocio",
@@ -1043,6 +1051,7 @@ export const posts: Post[] = [
   },
   {
     slug: "podeis-grabar-en-madrid",
+    image: "/clients/burmet/poster.jpg",
     title: "¿Podéis grabar en Madrid?",
     description: "Qué cubrimos desde la oficina de Madrid, hasta dónde llegamos y cómo se organiza una jornada de rodaje en la ciudad.",
     category: "Negocio",
@@ -1082,6 +1091,7 @@ export const posts: Post[] = [
   },
   {
     slug: "en-cuanto-tiempo-se-ven-resultados-en-redes",
+    image: "/clients/fortuna-tonino/poster.jpg",
     title: "¿En cuánto tiempo se ven resultados en redes sociales?",
     description: "Qué cambia primero, qué tarda más y qué depende del sector cuando una marca empieza a publicar contenido en redes sociales.",
     category: "Negocio",
@@ -1126,6 +1136,7 @@ export const posts: Post[] = [
   },
   {
     slug: "cuantos-videos-al-mes-produce-maen-studios-para",
+    image: "/clients/pigili-originals/poster.jpg",
     title: "¿Cuántos vídeos al mes produce Maen Studios para una marca?",
     description: "Cuántas piezas al mes recibe una marca que trabaja con Maen Studios, de qué depende esa cifra y cómo se produce sin grabar cada semana.",
     category: "Negocio",
@@ -1165,6 +1176,7 @@ export const posts: Post[] = [
   },
   {
     slug: "hay-permanencia-o-puedo-cancelar-cuando-quiera",
+    image: "/clients/gran-tonino/poster.jpg",
     title: "¿Hay permanencia o puedo cancelar cuando quiera?",
     description: "Qué permanencia es razonable al contratar una agencia de contenido: plazos, preavisos y qué mirar en el contrato antes de firmar.",
     category: "Negocio",
@@ -1215,6 +1227,7 @@ export const posts: Post[] = [
   },
   {
     slug: "hacer-reels-para-empresas-en-barcelona-lo-que",
+    image: "/clients/tram-tram/poster.jpg",
     title: "Hacer reels para empresas en Barcelona: lo que hay que saber antes de contratar",
     description: "Qué significa hacer reels para una empresa en Barcelona, quién debe grabarlos, qué tiene que incluir el servicio y los errores más comunes al empezar.",
     category: "Guías",

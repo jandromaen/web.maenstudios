@@ -2,6 +2,7 @@ import { posts, type Post } from "../blog-data";
 import type { BorradorArticulo } from "./borrador";
 import { slugDe } from "./borrador";
 import type { Tema } from "./blog-temas";
+import { esImagenDelCatalogo } from "./blog-imagenes";
 
 /**
  * Publica el artículo de la semana escribiéndolo en app/blog-data.ts.
@@ -42,6 +43,9 @@ export type Veredicto = { ok: true } | { ok: false; motivo: string };
 
 function palabrasDe(b: BorradorArticulo) {
   return b.bloques.reduce((n, bl) => {
+    /* Una imagen no son palabras: si contara, un artículo corto pasaría el
+       mínimo a base de fotos. */
+    if (bl.type === "img") return n;
     const texto = bl.type === "ul" ? bl.items.join(" ") : bl.text;
     return n + texto.trim().split(/\s+/).length;
   }, 0);
@@ -103,6 +107,33 @@ export function revisar(b: BorradorArticulo, existentes: Post[] = posts): Veredi
     return { ok: false, motivo: "La meta description falta o se pasa de largo." };
   }
 
+  /* Portada obligatoria. Se comprueba aquí y no se confía en que quien escriba
+     se acuerde: cinco de los últimos artículos salieron sin foto y en el
+     listado se veían como una tarjeta de texto entre fotos de verdad. */
+  if (!b.imagen) {
+    return { ok: false, motivo: "Falta la portada. Elige una de blog-imagenes.ts." };
+  }
+  if (!esImagenDelCatalogo(b.imagen)) {
+    return {
+      ok: false,
+      motivo: `La portada «${b.imagen}» no está en el catálogo. Media carpeta de /pitch son referencias de terceros: solo valen las rutas que da blog-imagenes.ts.`,
+    };
+  }
+
+  /* Y lo mismo con las imágenes de dentro del texto. */
+  for (const bl of b.bloques) {
+    if (bl.type !== "img") continue;
+    if (!esImagenDelCatalogo(bl.src)) {
+      return {
+        ok: false,
+        motivo: `La imagen «${bl.src}» no está en el catálogo de blog-imagenes.ts.`,
+      };
+    }
+    if (!bl.alt?.trim()) {
+      return { ok: false, motivo: `La imagen «${bl.src}» va sin alt.` };
+    }
+  }
+
   /* El solape se mide contra el artículo ya redactado: dos tercios de sus
      palabras clave dentro de un artículo existente significa que van a la
      misma búsqueda, y publicarlo sería enfrentarlos entre ellos. */
@@ -125,15 +156,21 @@ export function revisar(b: BorradorArticulo, existentes: Post[] = posts): Veredi
 export function comoEntrada(b: BorradorArticulo, tema: Tema, hoy: string) {
   const cita = (s: string) => JSON.stringify(s);
   const bloques = b.bloques
-    .map((bl) =>
-      bl.type === "ul"
-        ? `      { type: "ul", items: [\n${bl.items.map((i) => `        ${cita(i)},`).join("\n")}\n      ] },`
-        : `      { type: ${cita(bl.type)}, text: ${cita(bl.text)} },`,
-    )
+    .map((bl) => {
+      if (bl.type === "ul") {
+        return `      { type: "ul", items: [\n${bl.items.map((i) => `        ${cita(i)},`).join("\n")}\n      ] },`;
+      }
+      if (bl.type === "img") {
+        const pie = bl.caption ? `, caption: ${cita(bl.caption)}` : "";
+        return `      { type: "img", src: ${cita(bl.src)}, alt: ${cita(bl.alt)}${pie} },`;
+      }
+      return `      { type: ${cita(bl.type)}, text: ${cita(bl.text)} },`;
+    })
     .join("\n");
 
   return `  {
     slug: ${cita(slugDe(b.titulo))},
+    image: ${cita(b.imagen)},
     title: ${cita(b.titulo)},
     description: ${cita(b.descripcion)},
     category: ${cita(tema.categoria)},

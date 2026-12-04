@@ -41,14 +41,17 @@ try {
   morir(`El JSON no se puede leer: ${err instanceof Error ? err.message : err}`);
 }
 
-for (const campo of ["titulo", "descripcion", "extracto", "keywords", "bloques"] as const) {
+for (const campo of ["titulo", "descripcion", "extracto", "keywords", "bloques", "imagen"] as const) {
   if (!entrada[campo]) morir(`Falta el campo «${campo}».`);
 }
 
 const categoria = entrada.categoria ?? "Sectores";
 entrada.minutos ||= Math.max(3, Math.round(
   entrada.bloques.reduce(
-    (n, b) => n + (b.type === "ul" ? b.items.join(" ") : b.text).split(/\s+/).length,
+    (n, b) =>
+      b.type === "img"
+        ? n
+        : n + (b.type === "ul" ? b.items.join(" ") : b.text).split(/\s+/).length,
     0,
   ) / 200,
 ));
@@ -72,7 +75,10 @@ console.log(
       titulo: entrada.titulo,
       fichero: FICHERO,
       palabras: entrada.bloques.reduce(
-        (n, b) => n + (b.type === "ul" ? b.items.join(" ") : b.text).split(/\s+/).length,
+        (n, b) =>
+      b.type === "img"
+        ? n
+        : n + (b.type === "ul" ? b.items.join(" ") : b.text).split(/\s+/).length,
         0,
       ),
       siguiente: "Falta el commit y el push; el fichero ya está escrito.",

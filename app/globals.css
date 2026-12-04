@@ -2489,6 +2489,39 @@ section {
   margin-bottom: 1.2em;
 }
 
+/* Imágenes dentro del artículo.
+   Se salen un poco de la columna de texto (42rem) por los dos lados: con el
+   mismo ancho que el párrafo parecen un adjunto, y respirando se leen como
+   parte del artículo. Nunca más anchas que el contenedor, de ahí el 100%. */
+.blog-figura {
+  margin: 2.2em 0;
+  width: min(48rem, 100%);
+  margin-left: calc((42rem - min(48rem, 100%)) / 2);
+}
+
+.blog-figura img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--reel-radius, 14px);
+  background: var(--charcoal);
+}
+
+.blog-figura figcaption {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--muted, #8a8a8a);
+}
+
+@media (max-width: 900px) {
+  /* En móvil la columna ya ocupa el ancho util: sacarla mas la desbordaria. */
+  .blog-figura {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
 .blog-cta {
   margin-top: 56px;
   padding-top: 40px;

@@ -57,6 +57,9 @@ export async function generateMetadata({
 /** Palabras del artículo: señal de profundidad para el schema. */
 function countWords(post: Post) {
   return post.content.reduce((total, block) => {
+    /* Las imágenes no suman palabras: su pie es un apoyo, no cuerpo del
+       artículo, y contarlo inflaría la señal de profundidad del schema. */
+    if (block.type === "img") return total;
     const text =
       block.type === "ul" ? block.items.join(" ") : block.text;
     return total + text.split(/\s+/).filter(Boolean).length;
@@ -166,6 +169,21 @@ export default async function BlogPostPage({
                         <li key={j}>{item}</li>
                       ))}
                     </ul>
+                  );
+                if (block.type === "img")
+                  return (
+                    <figure className="blog-figura" key={i}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={block.src}
+                        alt={block.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      {block.caption ? (
+                        <figcaption>{block.caption}</figcaption>
+                      ) : null}
+                    </figure>
                   );
                 return <p key={i}>{block.text}</p>;
               })}
