@@ -42,7 +42,7 @@ portada = seccion("stories", barra("Diciembre 2026") +
     f'<h2 style="font-family:{SELF};font-weight:700;font-size:96px;line-height:1">Stories de <span style="color:{ROJO}">diciembre</span></h2>'
     f'<p style="font-size:28px;line-height:1.5;color:rgba(29,29,27,0.8)">Una story al día del {rows[0]["dia"]} al {rows[-1]["dia"]}, ordenadas por fecha. '
     f'Los días marcados con <b style="color:{ROJO}">+ Navidad</b> suman una story de la campaña festiva ({nav} en total). '
-    f'Los fines de semana no llevan enlace de reservas, sino «Llámanos» o «Contáctanos».</p>'
+    '</p>'
     f'<p style="font-size:22px;letter-spacing:3px;text-transform:uppercase;color:rgba(29,29,27,0.6)">{len(rows)} stories · {len(dias)} días</p></div>'
     + "".join(f'<img src="{r["img"]}" alt="" style="position:absolute;left:{1080+i*150}px;top:{300+(i%2)*60}px;width:270px;height:480px;object-fit:cover;border-radius:14px;box-shadow:0 18px 40px rgba(29,29,27,0.25)">'
               for i, r in enumerate([rows[3], rows[10], rows[26 if len(rows) > 26 else -1], rows[-1]]))
