@@ -9,7 +9,7 @@ export const STORIES: Story[] = [
   "tipo": "Diaria",
   "titulo": "Esta Navidad, ven a Don Lay",
   "boton": "Reserva tu mesa",
-  "img": "/pitch/donlay-stories/diciembre/04-1.jpg?v=4383f2e8"
+  "img": "/pitch/donlay-stories/diciembre/04-1.jpg?v=c3f68ebe"
  },
  {
   "dia": 5,
