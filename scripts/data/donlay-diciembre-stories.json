@@ -3,11 +3,21 @@
   "dia": 4,
   "semana": "Viernes",
   "n": 1,
-  "total": 1,
+  "total": 2,
   "tipo": "Diaria",
   "titulo": "Esta Navidad, ven a Don Lay",
   "boton": "Reserva tu mesa",
   "img": "/pitch/donlay-stories/diciembre/04-1.jpg?v=c3f68ebe"
+ },
+ {
+  "dia": 4,
+  "semana": "Viernes",
+  "n": 2,
+  "total": 2,
+  "tipo": "Diaria",
+  "titulo": "Nuestras sugerencias de temporada",
+  "boton": "Reserva tu mesa",
+  "img": "/pitch/donlay-stories/diciembre/04-2.jpg?v=acad71bc"
  },
  {
   "dia": 5,
