@@ -18,11 +18,13 @@ type Fondo = "negro" | "rojo" | "beige";
 
 /* ── Piezas comunes ─────────────────────────────────────────────────────── */
 
-function Cab({ parte }: { parte: "informe" | "propuesta" }) {
+export type Parte = "informe" | "propuesta" | "noviembre";
+
+function Cab({ parte }: { parte: Parte }) {
   return (
     <div className="d-cab">
       <span>
-        <b>Don Lay</b> · {parte === "informe" ? "Informe de Instagram" : "Propuesta de contenido"}
+        <b>Don Lay</b> · {parte === "informe" ? "Informe de Instagram" : parte === "noviembre" ? "Informe de noviembre" : "Propuesta de contenido"}
       </span>
       <img src="/informedonlay/icono-beige.svg" alt="" />
       <span>Maen Studios × Don Lay</span>
@@ -30,14 +32,14 @@ function Cab({ parte }: { parte: "informe" | "propuesta" }) {
   );
 }
 
-function Diapositiva({
+export function Diapositiva({
   fondo,
   parte,
   cabecera = true,
   children,
 }: {
   fondo: Fondo;
-  parte: "informe" | "propuesta";
+  parte: Parte;
   cabecera?: boolean;
   children: ReactNode;
 }) {
@@ -49,7 +51,7 @@ function Diapositiva({
   );
 }
 
-const abs = (top: number, left: number, width?: number, height?: number): CSSProperties => ({
+export const abs = (top: number, left: number, width?: number, height?: number): CSSProperties => ({
   position: "absolute",
   top,
   left,
@@ -57,7 +59,7 @@ const abs = (top: number, left: number, width?: number, height?: number): CSSPro
   height,
 });
 
-function Foto({
+export function Foto({
   src,
   alt,
   style,
@@ -78,7 +80,7 @@ function Foto({
   );
 }
 
-function Video({ src, poster, style }: { src: string; poster: string; style: CSSProperties }) {
+export function Video({ src, poster, style }: { src: string; poster: string; style: CSSProperties }) {
   return (
     <div className="d-foto" style={style}>
       <video src={src} poster={poster} autoPlay muted loop playsInline preload="metadata" />
@@ -86,7 +88,7 @@ function Video({ src, poster, style }: { src: string; poster: string; style: CSS
   );
 }
 
-function Lista({ items, style, tam }: { items: string[]; style: CSSProperties; tam?: number }) {
+export function Lista({ items, style, tam }: { items: string[]; style: CSSProperties; tam?: number }) {
   return (
     <ul className="d-lista" style={{ ...style, fontSize: tam }}>
       {items.map((t, i) => (
@@ -98,7 +100,7 @@ function Lista({ items, style, tam }: { items: string[]; style: CSSProperties; t
   );
 }
 
-function Encabezado({
+export function Encabezado({
   etiqueta,
   titulo,
   sub,
@@ -130,7 +132,7 @@ function Encabezado({
   );
 }
 
-function Cifra({ num, titulo, texto, style }: { num: string; titulo: string; texto: string; style?: CSSProperties }) {
+export function Cifra({ num, titulo, texto, style }: { num: string; titulo: string; texto: string; style?: CSSProperties }) {
   return (
     <div className="d-cifra" style={style}>
       <p className="d-num">{num}</p>
@@ -141,7 +143,7 @@ function Cifra({ num, titulo, texto, style }: { num: string; titulo: string; tex
 }
 
 /** Mitad foto, mitad título: los separadores de sección del manual */
-function Separador({
+export function Separador({
   fondo,
   parte,
   foto,
@@ -152,7 +154,7 @@ function Separador({
   posicion,
 }: {
   fondo: Fondo;
-  parte: "informe" | "propuesta";
+  parte: Parte;
   foto: string;
   alt: string;
   etiqueta: string;

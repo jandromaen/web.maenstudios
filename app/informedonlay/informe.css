@@ -62,7 +62,7 @@
   width: 1920px;
   height: 1080px;
   transform-origin: 0 0;
-  cursor: pointer;
+  cursor: default;
 }
 
 .dl-hud {

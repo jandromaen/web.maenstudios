@@ -2,21 +2,25 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DIAPOS, DIAPOS_INFORME } from "./diapos";
+import { DIAPOS_NOVIEMBRE } from "./noviembre";
 
 const ANCHO = 1920;
 const ALTO = 1080;
+/** Franja lateral (fracción del ancho) que pasa de diapositiva al pulsarla */
+const MARGEN = 0.08;
 
 /**
  * Visor del informe de Don Lay. Mismo comportamiento que el briefing de
  * Libertine: cada diapositiva es un lienzo de 1920×1080 que se escala entero a
  * la pantalla, y se pasa con flechas, espacio, los botones de abajo o pulsando
- * sobre la diapositiva (mitad izquierda, atrás; mitad derecha, adelante).
+ * en los márgenes laterales (izquierdo, atrás; derecho, adelante). Pulsar el
+ * contenido o seleccionar texto para copiarlo no cambia de diapositiva.
  * Pulsar un vídeo lo pausa o lo reanuda. En móvil, también deslizando.
  *
  * La diapositiva se recuerda en el hash (#12) para poder enlazar una concreta.
  */
-export default function InformeDeck({ version = "completo" }: { version?: "completo" | "informe" }) {
-  const DIAPOS_V = version === "informe" ? DIAPOS_INFORME : DIAPOS;
+export default function InformeDeck({ version = "completo" }: { version?: "completo" | "informe" | "noviembre" }) {
+  const DIAPOS_V = version === "informe" ? DIAPOS_INFORME : version === "noviembre" ? DIAPOS_NOVIEMBRE : DIAPOS;
   const [indice, setIndice] = useState(0);
   const [escala, setEscala] = useState(0);
   const escena = useRef<HTMLDivElement>(null);
@@ -102,9 +106,11 @@ export default function InformeDeck({ version = "completo" }: { version?: "compl
       else video.pause();
       return;
     }
+    if (window.getSelection()?.toString()) return;
     const caja = e.currentTarget.getBoundingClientRect();
-    if (e.clientX - caja.left < caja.width / 2) anterior();
-    else siguiente();
+    const x = (e.clientX - caja.left) / caja.width;
+    if (x < MARGEN) anterior();
+    else if (x > 1 - MARGEN) siguiente();
   };
 
   const diapo = DIAPOS_V[indice];
