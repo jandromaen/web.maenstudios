@@ -19,7 +19,7 @@ export const STORIES: Story[] = [
   "tipo": "Diaria",
   "titulo": "Nuestras sugerencias de temporada",
   "boton": "Reserva tu mesa",
-  "img": "/pitch/donlay-stories/diciembre/04-2.jpg?v=acad71bc"
+  "img": "/pitch/donlay-stories/diciembre/04-2.jpg?v=29eee48d"
  },
  {
   "dia": 5,
