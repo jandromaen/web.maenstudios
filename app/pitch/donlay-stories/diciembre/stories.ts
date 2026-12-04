@@ -9,7 +9,7 @@ export const STORIES: Story[] = [
   "tipo": "Diaria",
   "titulo": "Esta Navidad, ven a Don Lay",
   "boton": "Reserva tu mesa",
-  "img": "/pitch/donlay-stories/diciembre/04-1.jpg?v=9b44effa"
+  "img": "/pitch/donlay-stories/diciembre/04-1.jpg?v=aa3a179f"
  },
  {
   "dia": 5,
@@ -279,7 +279,7 @@ export const STORIES: Story[] = [
   "tipo": "Diaria",
   "titulo": "Nochebuena · Esta noche, buena mesa",
   "boton": "Llámanos · 910 91 63 19",
-  "img": "/pitch/donlay-stories/diciembre/24-1.jpg?v=46868ced"
+  "img": "/pitch/donlay-stories/diciembre/24-1.jpg?v=e1265790"
  },
  {
   "dia": 25,
