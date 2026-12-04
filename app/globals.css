@@ -3869,10 +3869,26 @@ h3,
   padding: 0 0 clamp(56px, 9vw, 110px);
 }
 
-/* En contacto va pegada al titular, que casi no tiene margen inferior; en la
-   home el aire lo daba la sección de encima. */
-.contact-hero + .bd-founders {
+/* En contacto los fundadores abren la página, así que son ellos los que tienen
+   que despejar la cabecera fija: el hueco que antes ponía .page-hero. Va con
+   :first-child y no con una clase nueva para que en la home, donde esta misma
+   sección va a media página, no se cuele ese pedazo de aire. */
+main > .bd-founders:first-child {
+  padding-top: clamp(132px, 17vw, 200px);
+}
+
+/* Y el titular, que ya no abre la página, deja de ser pantalla completa.
+   Ese `min-height: 100svh` estaba puesto para que el hero llenara el primer
+   pantallazo; con los fundadores delante lo unico que hacia era meter una
+   pantalla casi vacia entre dos bloques. Que mida lo que ocupe su contenido. */
+.bd-founders + .contact-hero {
   padding-top: clamp(36px, 5vw, 68px);
+}
+
+@media (min-width: 980px) {
+  .bd-founders + .contact-hero {
+    min-height: 0;
+  }
 }
 
 .bd-founders-grid {

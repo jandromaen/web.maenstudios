@@ -39,6 +39,43 @@ export default function ContactoPage() {
       />
 
       <main>
+        {/* Abre la página: lo primero es a quién le escribes. Jandro lo pidió
+            así el 4/12/2026, por delante del titular y del formulario. */}
+        <section className="bd-founders" id="estudio">
+          <div className="container bd-founders-grid">
+            <div className="bd-founders-media">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/equipo/founders.jpg"
+                alt="Richi y Jandro, fundadores de Maen Studios"
+                width={941}
+                height={1672}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="bd-founders-copy">
+              <span className="eyebrow">Fundadores</span>
+              <h2>Detrás de Maen hay dos personas</h2>
+              <p>
+                Montamos el estudio en 2020 y seguimos metidos en cada
+                proyecto. Cuando trabajas con Maen no hablas con un
+                departamento: hablas con nosotros.
+              </p>
+              <dl className="bd-founders-names">
+                <div>
+                  <dt>Richi</dt>
+                  <dd>Founder · Director Creativo</dd>
+                </div>
+                <div>
+                  <dt>Jandro</dt>
+                  <dd>Founder · Director de Cuentas</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
         <section className="page-hero contact-hero">
           <div className="container">
             <div className="page-hero-copy">
@@ -50,10 +87,11 @@ export default function ContactoPage() {
               </p>
             </div>
 
-            {/* Los datos de contacto van aquí y no debajo del formulario:
-                quien entra en esta página quiere el correo o el teléfono, y
-                antes había que pasar por delante de todo el bloque de
-                fundadores para llegar a ellos. */}
+            {/* Los datos de contacto van con el titular y no debajo del
+                formulario: quien entra aquí quiere el correo o el teléfono.
+                Ojo, que con los fundadores delante vuelve a haber una pantalla
+                por encima de ellos; si eso estorba, lo que se sube es este
+                aside, no se baja a los fundadores. */}
             <aside className="contact-aside">
               <div className="contact-block">
                 <span className="contact-label">Correo</span>
@@ -97,43 +135,6 @@ export default function ContactoPage() {
                 ))}
               </div>
             </aside>
-          </div>
-        </section>
-
-        {/* Entre el titular y el formulario: primero a quién le escribes,
-            después el formulario. */}
-        <section className="bd-founders" id="estudio">
-          <div className="container bd-founders-grid">
-            <div className="bd-founders-media">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/equipo/founders.jpg"
-                alt="Richi y Jandro, fundadores de Maen Studios"
-                width={941}
-                height={1672}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <div className="bd-founders-copy">
-              <span className="eyebrow">Fundadores</span>
-              <h2>Detrás de Maen hay dos personas</h2>
-              <p>
-                Montamos el estudio en 2020 y seguimos metidos en cada
-                proyecto. Cuando trabajas con Maen no hablas con un
-                departamento: hablas con nosotros.
-              </p>
-              <dl className="bd-founders-names">
-                <div>
-                  <dt>Richi</dt>
-                  <dd>Founder · Director Creativo</dd>
-                </div>
-                <div>
-                  <dt>Jandro</dt>
-                  <dd>Founder · Director de Cuentas</dd>
-                </div>
-              </dl>
-            </div>
           </div>
         </section>
 
