@@ -58,23 +58,19 @@ export const CONTENIDO: Contenido = {
   "dom-13": {
     "medios": [
       {
-        "url": "/pitch/donlay-calendario/diciembre/dom-13-1.webp",
+        "url": "/pitch/donlay-calendario/diciembre/dom-20-1.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/dom-13-2.webp",
+        "url": "/pitch/donlay-calendario/diciembre/dom-20-2.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/dom-13-3.webp",
+        "url": "/pitch/donlay-calendario/diciembre/dom-20-3.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/dom-13-4.webp",
-        "tipo": "imagen"
-      },
-      {
-        "url": "/pitch/donlay-calendario/diciembre/dom-13-5.webp",
+        "url": "/pitch/donlay-calendario/diciembre/dom-20-4.webp",
         "tipo": "imagen"
       }
     ]
@@ -106,19 +102,23 @@ export const CONTENIDO: Contenido = {
   "dom-20": {
     "medios": [
       {
-        "url": "/pitch/donlay-calendario/diciembre/dom-20-1.webp",
+        "url": "/pitch/donlay-calendario/diciembre/dom-13-1.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/dom-20-2.webp",
+        "url": "/pitch/donlay-calendario/diciembre/dom-13-2.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/dom-20-3.webp",
+        "url": "/pitch/donlay-calendario/diciembre/dom-13-3.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/dom-20-4.webp",
+        "url": "/pitch/donlay-calendario/diciembre/dom-13-4.webp",
+        "tipo": "imagen"
+      },
+      {
+        "url": "/pitch/donlay-calendario/diciembre/dom-13-5.webp",
         "tipo": "imagen"
       }
     ]
