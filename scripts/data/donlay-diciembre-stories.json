@@ -3,11 +3,21 @@
   "dia": 5,
   "semana": "Sábado",
   "n": 1,
-  "total": 1,
+  "total": 2,
   "tipo": "Diaria",
   "titulo": "Hecho a mano cada día",
   "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/05-1.jpg?v=1b12472c"
+ },
+ {
+  "dia": 5,
+  "semana": "Sábado",
+  "n": 2,
+  "total": 2,
+  "tipo": "Navidad",
+  "titulo": "Cenas de empresa",
+  "boton": "Llámanos · 910 91 63 19",
+  "img": "/pitch/donlay-stories/diciembre/05-2.jpg?v=d1a8c83e"
  },
  {
   "dia": 6,
@@ -23,11 +33,21 @@
   "dia": 7,
   "semana": "Lunes",
   "n": 1,
-  "total": 1,
+  "total": 2,
   "tipo": "Diaria",
   "titulo": "Dos días de paciencia",
   "boton": "Reserva tu mesa",
   "img": "/pitch/donlay-stories/diciembre/07-1.jpg?v=0ee0f9ce"
+ },
+ {
+  "dia": 7,
+  "semana": "Lunes",
+  "n": 2,
+  "total": 2,
+  "tipo": "Navidad",
+  "titulo": "Tu mesa para las fiestas",
+  "boton": "Reserva tu mesa",
+  "img": "/pitch/donlay-stories/diciembre/07-2.jpg?v=4bb65794"
  },
  {
   "dia": 8,
@@ -55,19 +75,29 @@
   "n": 2,
   "total": 2,
   "tipo": "Navidad",
-  "titulo": "Cenas de empresa",
-  "boton": "Llámanos · 910 91 63 19",
-  "img": "/pitch/donlay-stories/diciembre/09-2.jpg?v=d1a8c83e"
+  "titulo": "Una mesa para brindar",
+  "boton": "Reserva tu mesa",
+  "img": "/pitch/donlay-stories/diciembre/09-2.jpg?v=0c1bd14a"
  },
  {
   "dia": 10,
   "semana": "Jueves",
   "n": 1,
-  "total": 1,
+  "total": 2,
   "tipo": "Diaria",
   "titulo": "Cócteles de autor",
   "boton": "Reserva tu mesa",
   "img": "/pitch/donlay-stories/diciembre/10-1.jpg?v=8ead5b15"
+ },
+ {
+  "dia": 10,
+  "semana": "Jueves",
+  "n": 2,
+  "total": 2,
+  "tipo": "Navidad",
+  "titulo": "Pato laqueado",
+  "boton": "Reserva tu mesa",
+  "img": "/pitch/donlay-stories/diciembre/10-2.jpg?v=543327e2"
  },
  {
   "dia": 11,
@@ -93,41 +123,51 @@
   "dia": 13,
   "semana": "Domingo",
   "n": 1,
-  "total": 1,
+  "total": 2,
   "tipo": "Diaria",
   "titulo": "Platos al centro, sobremesa larga",
   "boton": "Contáctanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/13-1.jpg?v=4d3f6c3b"
  },
  {
-  "dia": 14,
-  "semana": "Lunes",
-  "n": 1,
+  "dia": 13,
+  "semana": "Domingo",
+  "n": 2,
   "total": 2,
-  "tipo": "Diaria",
-  "titulo": "Al calor del horno",
-  "boton": "Reserva tu mesa",
-  "img": "/pitch/donlay-stories/diciembre/14-1.jpg?v=64ca47c6"
+  "tipo": "Navidad",
+  "titulo": "Fin de año en compañía",
+  "boton": "Llámanos · 910 91 63 19",
+  "img": "/pitch/donlay-stories/diciembre/13-2.jpg?v=009accda"
  },
  {
   "dia": 14,
   "semana": "Lunes",
-  "n": 2,
-  "total": 2,
-  "tipo": "Navidad",
-  "titulo": "Tu mesa para las fiestas",
+  "n": 1,
+  "total": 1,
+  "tipo": "Diaria",
+  "titulo": "La cocina, a la vista",
   "boton": "Reserva tu mesa",
-  "img": "/pitch/donlay-stories/diciembre/14-2.jpg?v=4bb65794"
+  "img": "/pitch/donlay-stories/diciembre/14-1.jpg?v=24f175ad"
  },
  {
   "dia": 15,
   "semana": "Martes",
   "n": 1,
-  "total": 1,
+  "total": 2,
   "tipo": "Diaria",
   "titulo": "Recién salido, a tu mesa",
   "boton": "Reserva tu mesa",
   "img": "/pitch/donlay-stories/diciembre/15-1.jpg?v=a8f57861"
+ },
+ {
+  "dia": 15,
+  "semana": "Martes",
+  "n": 2,
+  "total": 2,
+  "tipo": "Navidad",
+  "titulo": "Una sala para celebrar",
+  "boton": "Reserva tu mesa",
+  "img": "/pitch/donlay-stories/diciembre/15-2.jpg?v=aa113a69"
  },
  {
   "dia": 16,
@@ -193,61 +233,31 @@
   "dia": 21,
   "semana": "Lunes",
   "n": 1,
-  "total": 2,
+  "total": 1,
   "tipo": "Diaria",
   "titulo": "Crujiente, al wok",
   "boton": "Reserva tu mesa",
   "img": "/pitch/donlay-stories/diciembre/21-1.jpg?v=022c4ddf"
  },
  {
-  "dia": 21,
-  "semana": "Lunes",
-  "n": 2,
-  "total": 2,
-  "tipo": "Navidad",
-  "titulo": "Una sala para celebrar",
-  "boton": "Reserva tu mesa",
-  "img": "/pitch/donlay-stories/diciembre/21-2.jpg?v=aa113a69"
- },
- {
   "dia": 22,
   "semana": "Martes",
   "n": 1,
-  "total": 2,
+  "total": 1,
   "tipo": "Diaria",
   "titulo": "Solsticio de invierno · 冬至",
   "boton": "Reserva tu mesa",
   "img": "/pitch/donlay-stories/diciembre/22-1.jpg?v=249bb96c"
  },
  {
-  "dia": 22,
-  "semana": "Martes",
-  "n": 2,
-  "total": 2,
-  "tipo": "Navidad",
-  "titulo": "Pato laqueado",
-  "boton": "Reserva tu mesa",
-  "img": "/pitch/donlay-stories/diciembre/22-2.jpg?v=543327e2"
- },
- {
   "dia": 23,
   "semana": "Miércoles",
   "n": 1,
-  "total": 2,
+  "total": 1,
   "tipo": "Diaria",
   "titulo": "Antes de Navidad",
   "boton": "Reserva tu mesa",
-  "img": "/pitch/donlay-stories/diciembre/23-1.jpg?v=6fef090d"
- },
- {
-  "dia": 23,
-  "semana": "Miércoles",
-  "n": 2,
-  "total": 2,
-  "tipo": "Navidad",
-  "titulo": "Una mesa para brindar",
-  "boton": "Reserva tu mesa",
-  "img": "/pitch/donlay-stories/diciembre/23-2.jpg?v=0c1bd14a"
+  "img": "/pitch/donlay-stories/diciembre/23-1.jpg?v=3cb8dda4"
  },
  {
   "dia": 24,
@@ -283,21 +293,11 @@
   "dia": 27,
   "semana": "Domingo",
   "n": 1,
-  "total": 2,
+  "total": 1,
   "tipo": "Diaria",
   "titulo": "La cocina por dentro",
   "boton": "Contáctanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/27-1.jpg?v=abcc0e91"
- },
- {
-  "dia": 27,
-  "semana": "Domingo",
-  "n": 2,
-  "total": 2,
-  "tipo": "Navidad",
-  "titulo": "Fin de año en compañía",
-  "boton": "Llámanos · 910 91 63 19",
-  "img": "/pitch/donlay-stories/diciembre/27-2.jpg?v=009accda"
  },
  {
   "dia": 28,
@@ -337,6 +337,6 @@
   "tipo": "Diaria",
   "titulo": "Nochevieja · Gracias por este año",
   "boton": "Llámanos · 910 91 63 19",
-  "img": "/pitch/donlay-stories/diciembre/31-1.jpg?v=3b86259a"
+  "img": "/pitch/donlay-stories/diciembre/31-1.jpg?v=0c65b613"
  }
 ]
