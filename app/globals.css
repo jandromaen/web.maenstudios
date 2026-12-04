@@ -2499,16 +2499,25 @@ section {
   margin-left: calc((42rem - min(48rem, 100%)) / 2);
 }
 
+/* `width: auto` + `max-height` y no al reves: casi todo el catalogo son
+   posters de reel, o sea 9:16. A lo ancho de la columna uno de esos ocupaba
+   mas de una pantalla entera y el articulo dejaba de leerse. Asi el vertical
+   se ajusta por altura y se centra, y una foto apaisada sigue llenando el
+   ancho como corresponde. */
 .blog-figura img {
-  width: 100%;
-  height: auto;
   display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 60vh;
+  height: auto;
+  margin-inline: auto;
   border-radius: var(--reel-radius, 14px);
   background: var(--charcoal);
 }
 
 .blog-figura figcaption {
   margin-top: 10px;
+  text-align: center;
   font-size: 0.85rem;
   line-height: 1.45;
   color: var(--muted, #8a8a8a);

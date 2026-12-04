@@ -83,6 +83,7 @@ export const posts: Post[] = [
           "Estrategia: un Reel dentro de un plan de contenido rinde más que uno aislado.",
         ],
       },
+      { type: "img", src: "/clients/macala/poster.jpg", alt: "Fotograma del reel que produjimos para Macala: alpargatas hechas en españa", caption: "Macala — Alpargatas hechas en España" },
       { type: "h2", text: "Modelos de tarifa habituales" },
       {
         type: "p",
@@ -93,6 +94,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Un freelance suele ser más barato por pieza, pero tú asumes la coordinación, la estrategia y los imprevistos. Una agencia cuesta más, pero tienes un equipo completo (guion, rodaje, edición, talento) y entregas constantes sin que tengas que estar encima. Si publicas poco y esporádico, un freelance puede bastar; si quieres crecer de verdad, la consistencia de una agencia sale a cuenta.",
       },
+      { type: "img", src: "/clients/fortuna-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Fortuna Tonino: good luck, better vibes · barcelona", caption: "Fortuna Tonino — Good luck, better vibes · Barcelona" },
       { type: "h2", text: "Lo que de verdad importa" },
       {
         type: "p",
@@ -158,6 +160,7 @@ export const posts: Post[] = [
           "Evita presentaciones largas: nadie espera a que «vayas al grano».",
         ],
       },
+      { type: "img", src: "/clients/macala/poster.jpg", alt: "Fotograma del reel que produjimos para Macala: alpargatas hechas en españa", caption: "Macala — Alpargatas hechas en España" },
       { type: "h2", text: "El desarrollo: mantener el ritmo" },
       {
         type: "p",
@@ -168,6 +171,7 @@ export const posts: Post[] = [
         type: "p",
         text: "El final decide qué pasa después: un like, un guardado, un comentario o una visita a tu perfil. Un cierre que invita a interactuar (una pregunta, un «guárdalo para luego», un bucle que reinicia el vídeo) multiplica el alcance porque el algoritmo premia la interacción y el tiempo de visionado.",
       },
+      { type: "img", src: "/clients/fortuna-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Fortuna Tonino: good luck, better vibes · barcelona", caption: "Fortuna Tonino — Good luck, better vibes · Barcelona" },
       { type: "h2", text: "Errores que matan la retención" },
       {
         type: "ul",
@@ -240,6 +244,7 @@ export const posts: Post[] = [
           "Novedades y temporada: platos nuevos, eventos, cartas de temporada.",
         ],
       },
+      { type: "img", src: "/clients/tram-tram/poster.jpg", alt: "Fotograma del reel que produjimos para Tram-Tram: restaurante familiar · sarrià, barcelona", caption: "Tram-Tram — Restaurante familiar · Sarrià, Barcelona" },
       { type: "h2", text: "Con qué frecuencia publicar" },
       {
         type: "p",
@@ -255,6 +260,7 @@ export const posts: Post[] = [
           "No responder ni aprovechar los comentarios: cada interacción es alcance.",
         ],
       },
+      { type: "img", src: "/clients/tinto/poster.jpg", alt: "Fotograma del reel que produjimos para Tinto: restaurante · barcelona", caption: "Tinto — Restaurante · Barcelona" },
       { type: "h2", text: "De los Reels a las mesas" },
       {
         type: "p",
@@ -308,6 +314,7 @@ export const posts: Post[] = [
         type: "p",
         text: "La gente confía más en personas que en marcas. Un vídeo donde alguien real prueba un producto y cuenta su experiencia genera mucha más confianza que un anuncio pulido. Además, el UGC encaja de forma natural en el feed: no interrumpe, se integra. Eso reduce el rechazo a la publicidad y aumenta la conversión.",
       },
+      { type: "img", src: "/clients/pigili-originals/poster.jpg", alt: "Fotograma del reel que produjimos para Pigili Originals: marca con carácter propio", caption: "Pigili Originals — Marca con carácter propio" },
       { type: "h2", text: "Tipos de UGC" },
       {
         type: "ul",
@@ -323,6 +330,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Un error común: confundir UGC con marketing de influencers. Un influencer publica en su perfil y te aporta su audiencia. El UGC lo publicas tú (en tu perfil o en tus anuncios) y lo que aportan los creadores es el formato auténtico. Son estrategias complementarias, no lo mismo.",
       },
+      { type: "img", src: "/clients/mimosas/poster.jpg", alt: "Fotograma del reel que produjimos para Mimosas: marca lifestyle", caption: "Mimosas — Marca lifestyle" },
       { type: "h2", text: "Cómo empezar" },
       {
         type: "p",
@@ -380,6 +388,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Un freelance suele ser más económico y ágil para tareas concretas: editar unos vídeos, grabar un día, sacar adelante una pieza puntual. El inconveniente es la dependencia de una sola persona: su disponibilidad, sus vacaciones y su rango de habilidades marcan tu límite. La estrategia y la coordinación, además, suelen recaer en ti.",
       },
+      { type: "img", src: "/clients/pigili-originals/poster.jpg", alt: "Fotograma del reel que produjimos para Pigili Originals: marca con carácter propio", caption: "Pigili Originals — Marca con carácter propio" },
       { type: "h2", text: "La agencia: equipo y consistencia" },
       {
         type: "p",
@@ -395,6 +404,7 @@ export const posts: Post[] = [
           "Tienes un pico puntual de trabajo → freelance.",
         ],
       },
+      { type: "img", src: "/clients/mimosas/poster.jpg", alt: "Fotograma del reel que produjimos para Mimosas: marca lifestyle", caption: "Mimosas — Marca lifestyle" },
       { type: "h2", text: "Nuestra recomendación" },
       {
         type: "p",
@@ -448,6 +458,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Hay dos tipos de agencia: la que diseña una estrategia y subcontrata el rodaje, y la que graba y edita con equipo propio. La primera te cobra un intermediario y multiplica los plazos; la segunda responde de la pieza final. Pregunta siempre quién sostiene la cámara y quién monta: si la respuesta es «un colaborador», sabrás qué esperar cuando haya que repetir un plano.",
       },
+      { type: "img", src: "/clients/burmet/poster.jpg", alt: "Fotograma del reel que produjimos para Burmet: hamburguesas a la brasa · madrid", caption: "Burmet — Hamburguesas a la brasa · Madrid" },
       { type: "h2", text: "2. Pide ver piezas, no un dosier de logos" },
       {
         type: "p",
@@ -468,6 +479,7 @@ export const posts: Post[] = [
           "Qué pasa con los brutos: si son tuyos y si te los entregan.",
         ],
       },
+      { type: "img", src: "/clients/don-lay/poster.jpg", alt: "Fotograma del reel que produjimos para Don Lay: alta cocina cantonesa · madrid", caption: "Don Lay — Alta cocina cantonesa · Madrid" },
       { type: "h2", text: "4. Precios realistas en el mercado de Madrid" },
       {
         type: "p",
@@ -533,6 +545,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Ojo con un matiz que cambia el precio por completo: ¿el community manager crea el contenido o solo lo publica? Publicar material que ya existe es una parte del trabajo. Producir los vídeos y las fotos es otra muy distinta, y es donde está el grueso del coste.",
       },
+      { type: "img", src: "/clients/macala/poster.jpg", alt: "Fotograma del reel que produjimos para Macala: alpargatas hechas en españa", caption: "Macala — Alpargatas hechas en España" },
       { type: "h2", text: "Freelance" },
       {
         type: "p",
@@ -543,6 +556,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Cuesta más al mes, pero incluye el equipo entero: dirección creativa, producción, edición y gestión. Tiene sentido cuando el contenido es un canal de venta y no un adorno, cuando necesitas volumen constante o cuando no quieres depender de una sola persona. En Maen Studios trabajamos así: un punto de contacto y un equipo detrás.",
       },
+      { type: "img", src: "/clients/fortuna-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Fortuna Tonino: good luck, better vibes · barcelona", caption: "Fortuna Tonino — Good luck, better vibes · Barcelona" },
       { type: "h2", text: "Interno (en plantilla)" },
       {
         type: "p",
@@ -594,6 +608,7 @@ export const posts: Post[] = [
           "Derechos: música licenciada, actores, locutor y usos publicitarios.",
         ],
       },
+      { type: "img", src: "/clients/gozice/poster.jpg", alt: "Fotograma del reel que produjimos para Gozice: marca de producto", caption: "Gozice — Marca de producto" },
       { type: "h2", text: "Qué dispara el precio" },
       {
         type: "p",
@@ -604,6 +619,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Muchas empresas invierten todo el presupuesto anual en una pieza institucional de tres minutos que ve poca gente y envejece en un año. Con esa misma jornada de rodaje se pueden sacar la pieza principal y una decena de cortes verticales para redes, anuncios y web. Planificar el rodaje pensando en todos los formatos desde el guion es lo que multiplica el retorno.",
       },
+      { type: "img", src: "/clients/te-pone/poster.jpg", alt: "Fotograma del reel que produjimos para Té Pone: marca de producto", caption: "Té Pone — Marca de producto" },
       { type: "h2", text: "Cómo pedir presupuesto y comparar bien" },
       {
         type: "p",
@@ -643,6 +659,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Los algoritmos de Instagram y TikTok necesitan datos para entender a quién enseñar tu contenido. Una cuenta que publica dos veces por semana durante seis meses acumula mucha más información útil que una que publica quince piezas un mes y desaparece dos. Además, tu audiencia aprende cuándo esperarte. Un parón de tres semanas cuesta más de lo que suma una semana de publicar cada día.",
       },
+      { type: "img", src: "/clients/pigili-originals/poster.jpg", alt: "Fotograma del reel que produjimos para Pigili Originals: marca con carácter propio", caption: "Pigili Originals — Marca con carácter propio" },
       { type: "h2", text: "Frecuencia recomendada por plataforma" },
       {
         type: "ul",
@@ -658,6 +675,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Si estás empezando, prioriza encontrar qué formatos funcionan: 8 piezas al mes bien pensadas te dan señales claras. Si ya tienes una comunidad activa, sube a 12 o 16 para aprovechar el alcance. Y si estás en campaña —una apertura, un lanzamiento, una temporada fuerte—, concentra el esfuerzo esas semanas en lugar de repartirlo de forma plana todo el año.",
       },
+      { type: "img", src: "/clients/mimosas/poster.jpg", alt: "Fotograma del reel que produjimos para Mimosas: marca lifestyle", caption: "Mimosas — Marca lifestyle" },
       { type: "h2", text: "Cómo sostener el ritmo sin morir en el intento" },
       {
         type: "p",
@@ -697,6 +715,7 @@ export const posts: Post[] = [
         type: "p",
         text: "En Instagram tu contenido llega sobre todo a quien ya te sigue. En TikTok, el «Para ti» reparte casi todo entre gente que no te conoce. Eso tiene dos consecuencias: una cuenta nueva puede tener alcance desde el primer día, y cada vídeo tiene que entenderse sin contexto previo. Nada de «como os contaba la semana pasada».",
       },
+      { type: "img", src: "/clients/pigili-originals/poster.jpg", alt: "Fotograma del reel que produjimos para Pigili Originals: marca con carácter propio", caption: "Pigili Originals — Marca con carácter propio" },
       { type: "h2", text: "Qué contenido funciona" },
       {
         type: "ul",
@@ -713,6 +732,7 @@ export const posts: Post[] = [
         type: "p",
         text: "TikTok castiga lo que parece publicidad. Un plano de producto perfectamente iluminado con música épica se salta en medio segundo. Lo que retiene es alguien contando algo con naturalidad, aunque el encuadre sea imperfecto. Esto no significa bajar la calidad: significa que la producción tiene que trabajar para que no se note.",
       },
+      { type: "img", src: "/clients/mimosas/poster.jpg", alt: "Fotograma del reel que produjimos para Mimosas: marca lifestyle", caption: "Mimosas — Marca lifestyle" },
       { type: "h2", text: "Reaprovechar sí, copiar y pegar no" },
       {
         type: "p",
@@ -767,6 +787,7 @@ export const posts: Post[] = [
           "Confirma qué se puede mostrar y qué no (zonas privadas, proveedores, precios).",
         ],
       },
+      { type: "img", src: "/clients/macala/poster.jpg", alt: "Fotograma del reel que produjimos para Macala: alpargatas hechas en españa", caption: "Macala — Alpargatas hechas en España" },
       { type: "h2", text: "Qué necesita el equipo al llegar" },
       {
         type: "p",
@@ -777,6 +798,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Grabamos por bloques pensando ya en el calendario del mes: piezas de producto, piezas de proceso, planos de ambiente, alguna a cámara y recursos sueltos para montar más adelante. Ese banco de recursos es lo que permite que las semanas flojas no queden vacías y que se pueda reaccionar a una novedad sin volver a montar un rodaje.",
       },
+      { type: "img", src: "/clients/fortuna-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Fortuna Tonino: good luck, better vibes · barcelona", caption: "Fortuna Tonino — Good luck, better vibes · Barcelona" },
       { type: "h2", text: "Después: el material no se queda parado" },
       {
         type: "p",
@@ -825,6 +847,7 @@ export const posts: Post[] = [
           "Comunidad: clientes reales llevando la marca (UGC).",
         ],
       },
+      { type: "img", src: "/clients/macala/poster.jpg", alt: "Fotograma del reel que produjimos para Macala: alpargatas hechas en españa", caption: "Macala — Alpargatas hechas en España" },
       { type: "h2", text: "El contexto vende más que el producto" },
       {
         type: "p",
@@ -835,6 +858,7 @@ export const posts: Post[] = [
         type: "p",
         text: "El retail de moda vive de picos: cambio de temporada, rebajas, campaña navideña, vuelta al cole. El error habitual es empezar a producir cuando el pico ya ha llegado. El contenido de una campaña se graba con semanas de antelación, se publica en la ventana buena y deja recursos para sostener las semanas valle que vienen después.",
       },
+      { type: "img", src: "/clients/canallita/poster.jpg", alt: "Fotograma del reel que produjimos para Canallita: moda para machos", caption: "Canallita — Moda para machos" },
       { type: "h2", text: "UGC: la palanca más rentable del sector" },
       {
         type: "p",
@@ -897,6 +921,7 @@ export const posts: Post[] = [
           "El grano se nota más cuanto más se mueve la cámara. De noche, planos quietos.",
         ],
       },
+      { type: "img", src: "/clients/gran-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Gran Tonino: piano bar · barcelona", caption: "Gran Tonino — Piano bar · Barcelona" },
       { type: "h2", text: "Qué se graba en un bar" },
       {
         type: "p",
@@ -927,6 +952,7 @@ export const posts: Post[] = [
         type: "p",
         text: "Confundirlas es el error más común. Un local que solo publica historias no crece nunca, porque solo las ve quien ya le sigue. Y uno que solo publica reels queda muy bien y tiene la barra vacía un jueves.",
       },
+      { type: "img", src: "/clients/fortuna-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Fortuna Tonino: good luck, better vibes · barcelona", caption: "Fortuna Tonino — Good luck, better vibes · Barcelona" },
       { type: "h2", text: "La música es la mitad del vídeo, y es la que da problemas" },
       {
         type: "p",
@@ -974,6 +1000,7 @@ export const posts: Post[] = [
         "Referencias visuales: para que el criterio de cámara y de montaje esté acordado antes de grabar, no se discuta después.",
       ] },
       { type: "p", text: "Una propuesta que salta directa de «qué quieres grabar» a una fecha de rodaje se está saltando esta fase. Se nota después, cuando faltan planos o el rodaje se alarga porque nadie tenía claro qué tocaba hacer en cada momento." },
+      { type: "img", src: "/clients/macala/poster.jpg", alt: "Fotograma del reel que produjimos para Macala: alpargatas hechas en españa", caption: "Macala — Alpargatas hechas en España" },
       { type: "h2", text: "El día de rodaje: quién viene y qué trae" },
       { type: "p", text: "Lo que necesitas del equipo que llega es poco, pero concreto: quién sostiene la cámara, quién dirige y quién decide si un plano vale o hay que repetirlo. En un rodaje pequeño puede ser la misma persona; en uno más grande, roles separados." },
       { type: "p", text: "El tiempo también es parte del servicio. Una jornada mal calculada acaba en dos horas de más o en planos que se sacrifican porque no queda tiempo. Antes de contratar, pregunta cuántas horas incluye el presupuesto y qué pasa si el rodaje se alarga: si es una franja abierta o si las horas extra se facturan aparte." },
@@ -982,6 +1009,7 @@ export const posts: Post[] = [
       { type: "p", text: "Rodar es la mitad del trabajo. Lo grabado en bruto no se puede publicar tal cual: hace falta seleccionar tomas, montar, corregir el color para que la luz sea consistente entre planos, meter subtítulos y, si el proyecto lo pide, motion graphics o grafismo. Esta fase suele llevar más horas que el propio rodaje, aunque sea la que menos se pregunta al pedir presupuesto." },
       { type: "p", text: "Aquí es donde más varía la calidad entre proveedores con el mismo precio de rodaje. Dos productoras pueden cobrar lo mismo por un día de grabación y entregar resultados muy distintos según cuántas horas de montaje incluya realmente el paquete." },
       { type: "p", text: "También es la fase donde se decide si el archivo final es tuyo de verdad. Pregunta en qué formato lo recibes, si incluye los proyectos de edición abiertos o solo el vídeo exportado, y cuánto tiempo se queda el material disponible después de la entrega." },
+      { type: "img", src: "/clients/fortuna-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Fortuna Tonino: good luck, better vibes · barcelona", caption: "Fortuna Tonino — Good luck, better vibes · Barcelona" },
       { type: "h2", text: "Los formatos de entrega" },
       { type: "p", text: "El mismo rodaje casi nunca sirve para un único sitio. Un vídeo pensado para Instagram necesita formato vertical y un ritmo de corte más rápido; uno para la web o YouTube funciona mejor en horizontal y con planos más largos; una campaña de pago suele pedir versiones cortas de pocos segundos. Un servicio de producción completo entrega ya adaptado a cada uso, no un único archivo que luego hay que recortar por tu cuenta." },
       { type: "p", text: "Los subtítulos entran en el mismo paquete y no son un detalle menor: la mayoría de la gente ve vídeo en redes sin sonido, así que un vídeo sin subtítulos pierde a buena parte de quien lo empieza a ver en los primeros segundos." },
@@ -1016,6 +1044,7 @@ export const posts: Post[] = [
       { type: "h2", text: "Las dos oficinas y lo que significan de verdad" },
       { type: "p", text: "Tenemos sede en el Carrer del Bruc 61, en el Eixample de Barcelona, y en la Calle de Génova 3, en el centro de Madrid. Eso no quiere decir que solo trabajemos con marcas de esas dos ciudades. Significa que, cuando hace falta grabar en persona, el equipo sale desde la oficina más cercana al lugar del rodaje." },
       { type: "p", text: "Para un negocio de Barcelona o Madrid capital eso es casi inmediato: se llega, se rueda y se vuelve el mismo día sin coste añadido. Para un negocio de otra ciudad, el desplazamiento entra en la planificación como una partida más, igual que el resto de la jornada. No es un impedimento, pero sí una variable que hay que tener en cuenta al calcular cuántas veces al año merece la pena que alguien se mueva a grabar." },
+      { type: "img", src: "/clients/parfumerie/poster.jpg", alt: "Fotograma del reel que produjimos para Parfumerie: el club donde el cóctel se vuelve perfume · barcelona", caption: "Parfumerie — El club donde el cóctel se vuelve perfume · Barcelona" },
       { type: "h2", text: "Lo que sí necesita que alguien se desplace" },
       { type: "p", text: "Si tu contenido depende del sitio —un restaurante, una tienda, un local, un evento—, alguien tiene que estar delante con una cámara. No hay forma de grabar el ambiente de una coctelería, el corte de un plato o cómo se prueba una prenda en remoto. Aquí el modelo es siempre el mismo, esté el negocio a la vuelta de la esquina o a seiscientos kilómetros:" },
       { type: "ul", items: [
@@ -1028,6 +1057,7 @@ export const posts: Post[] = [
       { type: "h2", text: "Lo que se hace en remoto sin perder nada" },
       { type: "p", text: "Hay tres partes del servicio que no dependen de estar en el mismo sitio que tú: la dirección creativa (decidir qué se grava y por qué), la edición (montar lo grabado, sea quien sea quien lo grabó) y el community management (llevar el calendario, publicar y responder comentarios y mensajes). Esas tres partes se hacen en remoto sin que cambie nada del resultado, estés en Sevilla, en Bilbao o en un pueblo pequeño." },
       { type: "p", text: "La coordinación se resuelve por videollamada y por un calendario compartido, igual que si el equipo estuviera en la sala de al lado. Lo que importa aquí no es la distancia, sino tener claro desde el principio quién aprueba cada pieza y en qué plazo, porque eso decide si el calendario de publicación se cumple o se retrasa." },
+      { type: "img", src: "/clients/fortuna-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Fortuna Tonino: good luck, better vibes · barcelona", caption: "Fortuna Tonino — Good luck, better vibes · Barcelona" },
       { type: "h2", text: "El UGC: cuando ni el rodaje exige desplazarse" },
       { type: "p", text: "Hay un tipo de contenido que se salta incluso la parte del rodaje presencial: el UGC, el contenido grabado por un creador con su propio móvil. Si el formato es un creador probando un producto en su casa o en su día a día, no hace falta que nadie se desplace a ningún sitio. El producto se envía por correo, el creador grava con libertad dentro del guion acordado y la dirección creativa y la edición se hacen desde donde esté el equipo." },
       { type: "p", text: "Es la vía más práctica para una marca de producto físico que no tiene un local que enseñar: una tienda online, una marca de cosmética, un ecommerce. La distancia deja de importar porque no hay ningún rodaje que coordinar en un sitio concreto." },
@@ -1070,12 +1100,14 @@ export const posts: Post[] = [
         "Contenido con creadores: coordinamos a la persona que grava en el local cuando el formato pide una cara delante de cámara.",
       ] },
       { type: "p", text: "No cambiamos de equipo según el tipo de encargo ni según la ciudad. Quien dirige la jornada en Madrid es el mismo equipo que dirige en Barcelona, con el mismo guion previo y la misma forma de montar después." },
+      { type: "img", src: "/clients/don-lay/poster.jpg", alt: "Fotograma del reel que produjimos para Don Lay: alta cocina cantonesa · madrid", caption: "Don Lay — Alta cocina cantonesa · Madrid" },
       { type: "h2", text: "Quién llega el día del rodaje" },
       { type: "p", text: "Normalmente se desplazan dos personas: quien dirige y sostiene la cámara, y quien lleva el sonido y la segunda angulación cuando la pieza lo pide. No hace falta despejar el local ni montar un plató: la cámara, el trípode, la luz y el micro de corbata caben en un par de bolsas y se instalan en quince o veinte minutos, normalmente en una esquina que no estorbe al servicio." },
       { type: "p", text: "Si hay que repetir una toma porque ha entrado un cliente en el fondo o el plato ha salido torcido, se repite ahí mismo. Lo que no se resuelve el mismo día son los imprevistos grandes —un local cerrado por una avería, un proveedor que no llega—, y para esos casos avisamos con tiempo suficiente para mover la fecha en vez de perder la jornada." },
       { type: "h2", text: "Hasta dónde llegamos desde la oficina" },
       { type: "p", text: "La oficina está en el centro, a minutos de Chamberí, Salamanca y Chueca, y desde ahí cubrimos tanto la capital como el resto de la Comunidad de Madrid: Alcalá de Henares, Getafe, Móstoles, Las Rozas, Pozuelo, cualquier municipio de la región entra en el radio habitual sin que cambie el precio por desplazamiento." },
       { type: "p", text: "Si el negocio está fuera de la Comunidad de Madrid, seguimos pudiendo grabar, pero el desplazamiento entra en la planificación como una partida más de la jornada. En ese caso conviene concentrar varias piezas en una sola visita en vez de pedir rodajes sueltos cada pocas semanas: el viaje se amortiza mejor y sale más rentable por pieza. No es una norma rígida, es sentido común: cuanto más lejos esté el local, más sentido tiene aprovechar cada desplazamiento al máximo." },
+      { type: "img", src: "/clients/flamenco-de-leones/poster.jpg", alt: "Fotograma del reel que produjimos para Flamenco de Leones: tablao y cena junto a la puerta de alcalá · madrid", caption: "Flamenco de Leones — Tablao y cena junto a la Puerta de Alcalá · Madrid" },
       { type: "h2", text: "Cómo se organiza una jornada en Madrid" },
       { type: "p", text: "El proceso no cambia por estar en Madrid y no en Barcelona. Antes de llegar hay un guion y una franja horaria acordados, normalmente media mañana o antes de abrir, para no cruzarnos con el servicio. El día del rodaje necesitamos poco del negocio: un sitio donde dejar el material, acceso a corriente y alguien que pueda decidir rápido si hace falta mover una mesa o abrir una persiana." },
       { type: "p", text: "Grabamos pensando en varias semanas de contenido y no solo en el día en cuestión: piezas de producto, planos de ambiente, algo a cámara y recursos sueltos para montar más adelante si hace falta reaccionar a una novedad. Una jornada bien planificada da para tres o cuatro semanas de publicaciones; una improvisada da tres vídeos y poco más." },
@@ -1104,12 +1136,14 @@ export const posts: Post[] = [
       { type: "h2", text: "Por qué no hay una fecha igual para todos" },
       { type: "p", text: "Una cuenta que llevaba un año sin publicar no arranca desde el mismo sitio que una que ya tenía una comunidad y solo le faltaba constancia. Y un restaurante con terraza y ambiente que grabar no se mueve al mismo ritmo que una marca de producto que solo puede mostrar la caja cerrada. El punto de partida y lo que hay que enseñar pesan más que cualquier plan de contenido, por bueno que sea." },
       { type: "p", text: "Por eso cualquier plazo que se dé sin conocer esos dos datos es, como mucho, una media. Y una media no sirve para decidir si lo que estás pagando funciona o no." },
+      { type: "img", src: "/clients/macala/poster.jpg", alt: "Fotograma del reel que produjimos para Macala: alpargatas hechas en españa", caption: "Macala — Alpargatas hechas en España" },
       { type: "h2", text: "Lo primero que cambia: el aspecto del perfil" },
       { type: "p", text: "Lo que se nota antes no es alcance ni ventas: es que el perfil deja de parecer abandonado. Un feed con una línea visual reconocible, fotos con buena luz en vez de capturas de WhatsApp, un calendario que cumple en vez de publicar cuando alguien se acuerda. Eso se ve en las primeras semanas, porque depende de que el equipo haga su trabajo, no de que el algoritmo decida nada." },
       { type: "p", text: "Es un cambio real, aunque no se traduzca todavía en ningún número. Un perfil cuidado es lo primero que mira alguien que te descubre por una búsqueda o por una recomendación, y ahí sí que decide si sigue mirando o se va." },
       { type: "h2", text: "Lo que tarda más: que el contenido salga de quien ya te seguía" },
       { type: "p", text: "El alcance que llega a gente que no te conocía todavía es otra historia. Ahí entran en juego cosas que no controla ni el mejor equipo de contenido: cuántas veces hay que ver un formato nuevo antes de que empiece a moverse, qué está haciendo el resto de cuentas del sector esa misma semana, qué cambios mete la propia plataforma en cómo reparte el contenido." },
       { type: "p", text: "Esta parte suele necesitar varios meses de publicación constante, no varias semanas. No porque el contenido tarde en ser bueno, sino porque hace falta volumen: una pieza suelta, por bien hecha que esté, casi nunca mueve nada por sí sola. Lo que mueve el alcance es la suma de muchas piezas publicadas con regularidad." },
+      { type: "img", src: "/clients/gran-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Gran Tonino: piano bar · barcelona", caption: "Gran Tonino — Piano bar · Barcelona" },
       { type: "h2", text: "Lo que depende del sector" },
       { type: "p", text: "Un negocio con local físico tiene una ventaja que no tiene uno que solo vende online: puede enseñar algo que pasa en un sitio concreto, en el momento en que pasa. Eso conecta más rápido, porque es contenido que no se puede fabricar igual desde cualquier otra cuenta." },
       { type: "ul", items: [
@@ -1149,6 +1183,7 @@ export const posts: Post[] = [
       { type: "h2", text: "El rango del que partimos" },
       { type: "p", text: "Ocho piezas al mes es el mínimo con el que un calendario de publicación empieza a tener forma: dos piezas por semana, suficientes para que Instagram y TikTok acumulen datos sobre a quién le interesa esa cuenta. Doce es el techo habitual de un plan mensual estándar, el que cubre ambas plataformas sin que cada pieza tenga que cargar sola con todo el peso de la marca." },
       { type: "p", text: "No es una cifra que fijemos por sistema antes de conocer al cliente. Es la que, jornada de rodaje mediante, se sostiene sin que la calidad baje a partir de la sexta o séptima pieza del mes. Subir el número sin subir también el tiempo de montaje solo reparte peor el mismo trabajo." },
+      { type: "img", src: "/clients/mimosas/poster.jpg", alt: "Fotograma del reel que produjimos para Mimosas: marca lifestyle", caption: "Mimosas — Marca lifestyle" },
       { type: "h2", text: "Qué hace que el número suba" },
       { type: "p", text: "El sector pesa más que el presupuesto. Un restaurante con carta de temporada o una tienda con rotación de producto necesitan renovar el contenido más a menudo, porque lo que grabaron hace seis semanas ya no representa lo que venden hoy. Una marca con comunidad activa en Instagram también puede subir a 14 o 16 piezas sin diluir el rodaje, porque hay más formatos que alimentar con el mismo material: Reels, carruseles, stories." },
       { type: "ul", items: [
@@ -1160,6 +1195,7 @@ export const posts: Post[] = [
       { type: "h2", text: "Qué hace que el número baje" },
       { type: "p", text: "Un negocio con catálogo estable, o que vende un servicio que no cambia cada semana, no necesita renovar el contenido al mismo ritmo. Ahí sostener 12 piezas al mes no suma nada: la octava y la duodécima acaban diciendo lo mismo con un plano distinto. En esos casos bajar a 8, o concentrar el esfuerzo en las semanas que de verdad tienen algo que contar, rinde más que publicar por publicar." },
       { type: "p", text: "Esto no es una norma fija, es una conversación con cada cliente. Lo que no hacemos es vender un número alto como si fuera sinónimo de mejor plan: doce piezas mal pensadas pesan menos que ocho con intención." },
+      { type: "img", src: "/clients/gozice/poster.jpg", alt: "Fotograma del reel que produjimos para Gozice: marca de producto", caption: "Gozice — Marca de producto" },
       { type: "h2", text: "Cómo se produce ese volumen sin grabar cada semana" },
       { type: "p", text: "Nadie del equipo graba doce veces al mes para un mismo cliente. Lo que hacemos es concentrar el rodaje en jornadas: una sesión con guion y plan de horarios cerrados antes de llegar da material para tres o cuatro semanas de piezas. Rodamos por bloques y editamos por lotes, así que una sola visita al local de un cliente puede alimentar buena parte del calendario del mes." },
       { type: "p", text: "Cuántas jornadas hacen falta depende del mismo factor que decide el número de piezas: la rotación del negocio. Un restaurante con el plato cambiando cada semana suele necesitar una jornada al mes para no quedarse sin material nuevo. Un negocio con catálogo más estable espacia más las jornadas y cubre las semanas intermedias con lo que ya tiene grabado." },
@@ -1189,6 +1225,7 @@ export const posts: Post[] = [
       { type: "h2", text: "Por qué casi todas las agencias piden un mínimo" },
       { type: "p", text: "Un canal de redes no se mueve en una semana. Antes de publicar nada hay trabajo de arranque: entender la marca, definir una línea visual, planificar el primer rodaje, montar un calendario de contenido. Ese trabajo no se amortiza con un mes de piezas publicadas." },
       { type: "p", text: "Y hay otra razón, más honesta: los primeros datos fiables no llegan en la primera semana ni en la segunda. El alcance de un vídeo depende de cuándo se publica, de cuántos van antes en la cuenta y de si el algoritmo ya ha entendido de qué habla el perfil. Un mes de piezas, muchas veces, es solo el primer ciclo. Decidir si algo funciona con esos datos es decidir a ciegas." },
+      { type: "img", src: "/clients/macala/poster.jpg", alt: "Fotograma del reel que produjimos para Macala: alpargatas hechas en españa", caption: "Macala — Alpargatas hechas en España" },
       { type: "h2", text: "Qué plazo es razonable" },
       { type: "p", text: "No hay un número universal, pero sí un criterio: el mínimo tiene que coincidir con el tiempo que hace falta para tener datos con los que decidir, no con el tiempo que a la agencia le conviene para rentabilizar el arranque sin que puedas salir." },
       { type: "ul", items: [
@@ -1208,6 +1245,7 @@ export const posts: Post[] = [
         "Si el material grabado hasta la fecha de cancelación queda contigo o se queda con la agencia.",
       ] },
       { type: "p", text: "Ese último punto se pasa por alto casi siempre y es el que más disgustos da. Si pagas por un rodaje y luego cancelas, lo lógico es que lo grabado sea tuyo, montado o no. Si el contrato no lo dice, pregúntalo antes de firmar, no cuando ya quieras irte." },
+      { type: "img", src: "/clients/fortuna-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Fortuna Tonino: good luck, better vibes · barcelona", caption: "Fortuna Tonino — Good luck, better vibes · Barcelona" },
       { type: "h2", text: "Señales de que la permanencia no está bien puesta" },
       { type: "p", text: "Un mínimo razonable protege a las dos partes: a la agencia, del cliente que cancela en la segunda semana sin haber dado tiempo a nada; a ti, de quedarte atado a algo que no funciona. Cuando el equilibrio se rompe, se nota en detalles concretos." },
       { type: "ul", items: [
@@ -1241,6 +1279,7 @@ export const posts: Post[] = [
       { type: "h2", text: "Un reel de empresa no es lo mismo que uno personal" },
       { type: "p", text: "En una cuenta personal un reel sale cuando sale: un día grabas, otro no, y si no funciona no pasa nada. Una cuenta de negocio no puede vivir así. Tiene que publicar con constancia, enseñar el producto o el servicio de forma reconocible y mantener un tono que no cambie cada semana según quién haya grabado." },
       { type: "p", text: "Eso cambia la forma de trabajar desde el minuto uno. No se trata de «grabar algo con el móvil cuando haya un rato», sino de planificar una jornada de rodaje que dé piezas para varias semanas, con guion mínimo y un criterio de marca detrás. Sin eso, el perfil se nota irregular y la audiencia lo percibe." },
+      { type: "img", src: "/clients/fortuna-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Fortuna Tonino: good luck, better vibes · barcelona", caption: "Fortuna Tonino — Good luck, better vibes · Barcelona" },
       { type: "h2", text: "¿Quién los graba: alguien del equipo, un freelance o una agencia?" },
       { type: "p", text: "Grabarlo con el equipo interno funciona si de verdad hay alguien con tiempo reservado y oficio de edición. El problema aparece cuando esa persona se va de vacaciones, cambia de puesto o simplemente tiene otras prioridades esa semana: el perfil se para." },
       { type: "p", text: "Un freelance resuelve bien un encargo puntual: un vídeo de lanzamiento, una campaña corta. Para sostener 8 o 12 piezas al mes de forma constante necesitas a alguien con la agenda reservada para ti, no a quien pueda hacerte un hueco entre otros clientes." },
@@ -1255,6 +1294,7 @@ export const posts: Post[] = [
         "De quién son los brutos del rodaje una vez entregado el trabajo.",
       ] },
       { type: "p", text: "En Barcelona esto tiene un matiz extra: si tu negocio tiene local —restauración, retail, servicios con tienda física— que quien grabe esté en la ciudad importa. Permite rodar el mismo día que surge algo que merece grabarse y no pagar desplazamiento en cada factura." },
+      { type: "img", src: "/clients/gran-tonino/poster.jpg", alt: "Fotograma del reel que produjimos para Gran Tonino: piano bar · barcelona", caption: "Gran Tonino — Piano bar · Barcelona" },
       { type: "h2", text: "Con qué cadencia hay que grabar" },
       { type: "p", text: "No hace falta rodar cada semana. Lo habitual es concentrar una jornada de rodaje al mes y sacar de ahí el material para varias piezas: producto, ambiente, equipo trabajando, proceso. Esa variedad es la que permite publicar varias veces por semana sin volver a montar un rodaje cada vez." },
       { type: "p", text: "Lo que sí hay que fijar antes de grabar es cuántas piezas vas a sacar de esa jornada y qué pasa si alguna no sirve al montarla. Si el plan no prevé un margen de piezas de reserva, un mes con mala suerte en el rodaje te deja sin contenido para publicar." },
