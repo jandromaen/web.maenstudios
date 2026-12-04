@@ -161,6 +161,15 @@ export const CONTENIDO: Contenido = {
       }
     ]
   },
+  "jue-24": {
+    "medios": [
+      {
+        "url": "/pitch/donlay-calendario/diciembre/jue-24-reel.mp4",
+        "tipo": "video",
+        "portada": "/pitch/donlay-calendario/diciembre/jue-24-portada.webp"
+      }
+    ]
+  },
   "dom-27": {
     "medios": [
       {
