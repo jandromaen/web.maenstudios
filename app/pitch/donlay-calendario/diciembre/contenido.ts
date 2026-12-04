@@ -5,9 +5,9 @@ export const CONTENIDO: Contenido = {
   "vie-04": {
     "medios": [
       {
-        "url": "/pitch/donlay-calendario/diciembre/jue-03-reel.mp4",
+        "url": "/pitch/donlay-calendario/diciembre/jue-03-reel-v2.mp4",
         "tipo": "video",
-        "portada": "/pitch/donlay-calendario/diciembre/jue-03-portada.webp"
+        "portada": "/pitch/donlay-calendario/diciembre/jue-03-portada-v2.webp"
       }
     ]
   },
