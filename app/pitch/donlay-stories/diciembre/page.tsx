@@ -20,7 +20,7 @@ export default function StoriesDiciembre() {
         <p className="dls-eyebrow">Don Lay · Instagram</p>
         <h1>Stories <em>diciembre</em></h1>
         <p className="dls-intro">
-          Una story al día del 5 al 31, ordenadas por fecha. Los días marcados con <b>+ Navidad</b> llevan además una
+          Una story al día del 4 al 31, ordenadas por fecha. Los días marcados con <b>+ Navidad</b> llevan además una
           story de la campaña festiva. Fines de semana sin enlace de reservas: llevan «Llámanos» o «Contáctanos».
         </p>
         <p className="dls-totales">{STORIES.length} stories · {dias.size} días · {STORIES.filter((s) => s.tipo === "Navidad").length} festivas</p>

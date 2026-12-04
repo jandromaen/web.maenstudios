@@ -2,6 +2,16 @@ export type Story = { dia: number; semana: string; n: number; total: number; tip
 
 export const STORIES: Story[] = [
  {
+  "dia": 4,
+  "semana": "Viernes",
+  "n": 1,
+  "total": 1,
+  "tipo": "Diaria",
+  "titulo": "Esta Navidad, ven a Don Lay",
+  "boton": "Reserva tu mesa",
+  "img": "/pitch/donlay-stories/diciembre/04-1.jpg?v=9b44effa"
+ },
+ {
   "dia": 5,
   "semana": "Sábado",
   "n": 1,
