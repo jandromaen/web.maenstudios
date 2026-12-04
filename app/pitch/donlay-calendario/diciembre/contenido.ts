@@ -55,6 +55,15 @@ export const CONTENIDO: Contenido = {
       }
     ]
   },
+  "jue-10": {
+    "medios": [
+      {
+        "url": "/pitch/donlay-calendario/diciembre/jue-10-reel.mp4",
+        "tipo": "video",
+        "portada": "/pitch/donlay-calendario/diciembre/jue-10-portada.webp"
+      }
+    ]
+  },
   "dom-13": {
     "medios": [
       {
