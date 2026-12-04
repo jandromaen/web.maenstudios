@@ -3,6 +3,7 @@ import { clients } from "../clients";
 import { faqs } from "../site-data";
 import { serviceLandings } from "../service-landings";
 import { localLandings } from "../local-data";
+import { SITE_NAME } from "../seo-config";
 
 /**
  * De qué escribir esta semana.
@@ -56,6 +57,14 @@ export function normalizar(texto: string) {
  * Se comparan las palabras con peso: si dos tercios de las del tema candidato
  * ya están en un artículo existente, se considera cubierto.
  */
+function solapan(candidata: string, otra: string) {
+  const palabras = normalizar(candidata);
+  if (!palabras.length) return true;
+  const suyas = new Set(normalizar(otra));
+  const coinciden = palabras.filter((p) => suyas.has(p)).length;
+  return coinciden / palabras.length >= 0.66;
+}
+
 function yaCubierto(keyword: string) {
   const palabras = normalizar(keyword);
   if (!palabras.length) return true;
@@ -102,9 +111,17 @@ export function candidatos(): Tema[] {
   }
 
   /* 2. Palabras por las que ya compiten las landings. Un artículo que las
-        acompaña refuerza a la landing en vez de competir con ella. */
+        acompaña refuerza a la landing en vez de competir con ella.
+
+        Se usan TODAS las keywords de cada landing, no las dos primeras. El
+        recorte original dejaba 36 de 48 sin tocar y era lo que agotaba el
+        catálogo: en noviembre se quedó en cero temas y el blog estuvo cinco
+        martes sin publicar. Lo que el recorte evitaba de verdad —sacar tres
+        artículos casi iguales de «fotografía gastronómica», la misma más
+        «Barcelona» y la misma más «Madrid»— lo resuelve ahora el filtro de
+        duplicados del final, que es donde corresponde. */
   for (const landing of serviceLandings) {
-    for (const kw of landing.keywords.slice(0, 2)) {
+    for (const kw of landing.keywords) {
       lista.push({
         titulo: `${kw.charAt(0).toUpperCase()}${kw.slice(1)}: lo que hay que saber antes de contratar`,
         keyword: kw,
@@ -135,7 +152,16 @@ export function candidatos(): Tema[] {
     });
   }
 
-  return lista;
+  /* Quita los candidatos que son el mismo artículo con otro nombre. `yaCubierto`
+     solo mira lo ya publicado, así que sin esto dos keywords hermanas de la
+     misma landing pasarían las dos y acabarían compitiendo entre ellas en
+     Google. Gana la primera, que es la que la landing pone por delante. */
+  const unicos: Tema[] = [];
+  for (const tema of lista) {
+    if (unicos.some((u) => solapan(tema.keyword, u.keyword))) continue;
+    unicos.push(tema);
+  }
+  return unicos;
 }
 
 /** El tema de esta semana, o null si ya está todo escrito. */
@@ -191,9 +217,28 @@ export async function consultasATiro(): Promise<ConsultaATiro[]> {
   }
 }
 
+/**
+ * ¿Es una busqueda de marca? Quien escribe «canallita» o «maen studios» no
+ * quiere un articulo: quiere llegar a esa cuenta, y para eso ya aparecemos.
+ * Escribir un texto titulado con el nombre de un cliente no ayuda a nadie y
+ * queda raro en el blog, asi que esas consultas no generan tema por mucho que
+ * esten en la franja 8-20.
+ */
+function esDeMarca(termino: string) {
+  const palabras = normalizar(termino);
+  if (!palabras.length) return true;
+  const propias = new Set([
+    ...normalizar(SITE_NAME),
+    ...clients.flatMap((c) => normalizar(c.name)),
+  ]);
+  const coinciden = palabras.filter((p) => propias.has(p)).length;
+  return coinciden / palabras.length >= 0.5;
+}
+
 export async function temasDeSearchConsole(): Promise<Tema[]> {
   const aTiro = await consultasATiro();
   return [...aTiro]
+      .filter((c) => !esDeMarca(c.termino))
       .sort((a, b) => b.impresiones - a.impresiones)
       .map((c) => ({
         titulo: c.termino.charAt(0).toUpperCase() + c.termino.slice(1),

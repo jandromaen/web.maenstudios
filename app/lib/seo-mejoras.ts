@@ -25,7 +25,12 @@ export type Objetivo = {
   titulo: string;
   /** Por que esta y no otra */
   motivo: string;
-  /** La consulta que hay que responder mejor, si viene de Search Console */
+  /**
+   * La consulta que hay que responder mejor. Normalmente sale de Search
+   * Console; en el modo de respaldo es la keyword principal de la propia
+   * pagina. Nunca viene vacia: sin ella la rutina de los jueves se niega a
+   * tocar nada, que es lo que la tuvo parada.
+   */
   consulta?: string;
   posicion?: number;
   impresiones?: number;
@@ -39,6 +44,8 @@ type Candidata = {
   palabras: Set<string>;
   /** Cuando se reviso por ultima vez */
   revisada?: string;
+  /** Su keyword principal, tal cual esta escrita, para el modo de respaldo */
+  consultaPropia?: string;
 };
 
 /** Todo lo que puede mejorarse: articulos y landings. */
@@ -56,6 +63,7 @@ function paginas(): Candidata[] {
         ...p.keywords.flatMap(normalizar),
       ]),
       revisada: p.updated ?? p.date,
+      consultaPropia: p.keywords[0],
     });
   }
 
@@ -69,6 +77,7 @@ function paginas(): Candidata[] {
         ...normalizar(l.h1),
         ...l.keywords.flatMap(normalizar),
       ]),
+      consultaPropia: l.keywords[0],
     });
   }
 
@@ -82,6 +91,7 @@ function paginas(): Candidata[] {
         ...normalizar(l.city),
         ...(l.keywords ?? []).flatMap(normalizar),
       ]),
+      consultaPropia: (l.keywords ?? [])[0],
     });
   }
 
@@ -153,8 +163,12 @@ export async function objetivoDeLaSemana(): Promise<Objetivo | null> {
     ruta: v.ruta,
     fichero: v.fichero,
     titulo: v.titulo,
+    consulta: v.consultaPropia,
     motivo:
-      `Sin datos de Search Console en este entorno. Es la página que lleva más ` +
-      `tiempo sin revisarse (${v.revisada}): refrescarla también cuenta como señal.`,
+      `Sin datos de Search Console en este entorno, así que no hay posición real ` +
+      `que perseguir. Es la página que lleva más tiempo sin revisarse ` +
+      `(${v.revisada}): refrescarla también cuenta como señal. La consulta es su ` +
+      `keyword principal —para la que la página ya está escrita—, no una búsqueda ` +
+      `medida: sirve para enfocar el repaso, no para prometer que subirá.`,
   };
 }
