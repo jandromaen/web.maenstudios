@@ -40,6 +40,7 @@ EXTRA = {(2026, 12): {2, 4}}
 FUERA = {(2026, 12): {1, 3}}
 # Carpeta de Drive de cada día (vídeo y portada para descargar).
 DRIVE = {(2026, 12): {
+    8: "https://drive.google.com/drive/folders/1NkN0miVKUeHLiXCirKGJQwJFyDyqSGIs",
     2: "https://drive.google.com/drive/folders/14UXnHoHOWZlIqu_yv_uDdrvNaS7wM-e7",
     4: "https://drive.google.com/drive/folders/10AV6Z9rRg3ISPKNfcNNZKPYXjqVD5hGD",
     6: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
@@ -105,10 +106,18 @@ PLAN = {
             "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
             "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
             f"{HASH}")),
-        8: dict(guion=5, copy=(
-            "¿Haces abdominales y solo notas el cuello?\n\n"
-            "Casi siempre es un error de posición. En el vídeo te enseño cuál es y cómo corregirlo.\n\n"
-            "Comenta ABDOMEN y te mando el dead bug, mi ejercicio de abdominales favorito.\n\n"
+        8: dict(montado=True, guion=5, titulo="¿Haces abdominales y te duele el cuello?", sin_serie=True,
+               cortes=["¿Haces", "abdominales", "y te duele", "el cuello?"], foto="/pitch/level-up-calendario/diciembre/foto-mar-08.jpg", fondo="center/cover",
+               # Ajustado al vídeo montado (Lu 5.1 reel normal, Lu 5.2 reel de prueba).
+               gancho="Texto: «¿Haces abdominales y te duele el cuello?» · Reel normal (Lu 5.1): «¿Haces abdominales y solo notas el cuello?» · "
+                      "Reel de prueba (Lu 5.2, 2.º vídeo del carrusel): «Si al hacer abdominales te duele el cuello, para.»",
+               cierre="«Comenta ABDOMEN y te envío mi ejercicio preferido para trabajar los abdominales.»",
+               copy=(
+            "¿Haces abdominales y te duele el cuello?\n\n"
+            "Es el error más común al entrenar el abdomen. Queremos subir demasiado y acabamos tirando con las manos de la cabeza.\n\n"
+            "Para solucionarlo coloca las manos a los lados de la cabeza, despega solo desde las escápulas hacia arriba y suelta el aire al subir. "
+            "Así el trabajo lo hace el abdomen y no el cuello.\n\n"
+            "Comenta ABDOMEN y te envío mi ejercicio preferido para trabajar los abdominales.\n\n"
             "Segundo capítulo de «Si notas…». El tercero, el domingo.\n\n"
             f"#abdominales {HASH}")),
         10: dict(guion=None, titulo="Entreno a −25 °C", serie="Laponia", pilar="Conectar",
