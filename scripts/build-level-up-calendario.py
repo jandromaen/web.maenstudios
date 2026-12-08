@@ -107,7 +107,7 @@ PLAN = {
             "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
             f"{HASH}")),
         8: dict(montado=True, guion=5, titulo="¿Haces abdominales y te duele el cuello?", sin_serie=True,
-               cortes=["¿Haces", "abdominales", "y te duele", "el cuello?"], foto="/pitch/level-up-calendario/diciembre/foto-mar-08.jpg", fondo="center/cover",
+               cortes=["¿Haces", "abdominales", "y te duele", "el cuello?"], foto="/pitch/level-up-calendario/diciembre/foto-mar-08.jpg?v=2", fondo="70% 0%/auto 125%",
                # Ajustado al vídeo montado (Lu 5.1 reel normal, Lu 5.2 reel de prueba).
                gancho="Texto: «¿Haces abdominales y te duele el cuello?» · Reel normal (Lu 5.1): «¿Haces abdominales y solo notas el cuello?» · "
                       "Reel de prueba (Lu 5.2, 2.º vídeo del carrusel): «Si al hacer abdominales te duele el cuello, para.»",

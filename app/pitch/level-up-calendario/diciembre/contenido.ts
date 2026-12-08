@@ -8,13 +8,13 @@ export const CONTENIDO: Contenido = {
         "url": "/pitch/level-up-calendario/diciembre/mar-08-1.mp4",
         "tipo": "video",
         "alPulsar": true,
-        "portada": "/pitch/level-up-calendario/diciembre/mar-08-portada.jpg"
+        "portada": "/pitch/level-up-calendario/diciembre/mar-08-portada.jpg?v=2"
       },
       {
         "url": "/pitch/level-up-calendario/diciembre/mar-08-2.mp4",
         "tipo": "video",
         "alPulsar": true,
-        "portada": "/pitch/level-up-calendario/diciembre/mar-08-2-portada.jpg"
+        "portada": "/pitch/level-up-calendario/diciembre/mar-08-2-portada.jpg?v=2"
       }
     ]
   },
