@@ -287,21 +287,6 @@ diapo("testimonios", "Testimonios del equipo", f'''<section id="testimonios" cla
 {foot("Pequeños testimonios del personal")}
 </section>''')
 
-# 13 · Material y equipo
-diapo("material", "Material y reparto", f'''<section id="material" data-transition="fade">
-{icono("lai", 1300, 320)}
-<p class="eyebrow rise" style="--i:0;">Producción</p>
-<div class="rule"></div>
-<h2 class="rise" style="--i:1;">Material y <i>reparto</i></h2>
-<div class="cards" style="margin-top:56px; width:1660px;">
-<div class="card rise" style="--i:2;"><h3>Cámaras</h3><ul><li>Cámara de vídeo en mano</li><li>Cámara de foto</li><li>Segunda cámara fija para el time-lapse de sala</li></ul></div>
-<div class="card rise" style="--i:3;"><h3>Soporte y luz</h3><ul><li>Dos trípodes: uno para la cocina y otro fijo en sala</li><li>Foco con difusor, solo en cocina</li><li>En sala, la luz del restaurante</li></ul></div>
-<div class="card rise" style="--i:4;"><h3>Sonido y extras</h3><ul><li>Micrófono de solapa para los testimonios</li><li>Baterías y tarjetas de repuesto</li><li>Ropa oscura y discreta</li></ul></div>
-</div>
-<div class="firma rise" style="width:1660px; margin-top:48px; box-sizing:border-box; --i:5;"><p class="label">Reparto</p><p class="txt">Una persona en vídeo y otra en foto, en paralelo; la cámara fija trabaja sola.</p></div>
-{foot("Maen Studios × Don Lay")}
-</section>''')
-
 # 14 · A tener en cuenta
 diapo("normas", "Durante el servicio", f'''<section id="normas" class="red" data-transition="fade">
 {icono("yi", 1300, 320)}
