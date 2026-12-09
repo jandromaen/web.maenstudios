@@ -266,23 +266,27 @@ diapo("servicio-ref", "El estilo de la noche", f'''<section id="servicio-ref" cl
 </section>''')
 
 # 12 · Testimonios
-diapo("testimonios", "La noche, contada por el equipo", f'''<section id="testimonios" class="paper" data-transition="fade">
-<div style="display:flex; gap:88px; align-items:flex-start;">
-<div style="flex:1; min-width:0;">
+diapo("testimonios", "La noche, contada por el equipo", f'''<section id="testimonios" class="paper" data-transition="fade" style="padding-top:0;">
+<img class="photo" src="{P}equipo-donlay.jpg" alt="El equipo de Don Lay al completo en la sala, bajo el arce rojo" style="position:absolute; left:0px; top:0px; width:1920px; height:490px; object-position:50% 42%;">
+<div style="position:absolute; left:0px; top:400px; width:1920px; height:90px; background:linear-gradient(rgba(243,237,228,0), #F3EDE4);"></div>
+<div style="position:absolute; left:128px; top:500px; width:1664px;">
 <p class="eyebrow rise" style="--i:0;">Storytelling · Durante toda la noche</p>
-<div class="rule"></div>
-<h2 class="rise" style="font-size:68px; white-space:nowrap; --i:1;">La noche, <i>contada por el equipo</i></h2>
-<p class="lead rise" style="margin-top:20px; font-size:27px; --i:2;">Preguntas breves que van surgiendo en cada momento, solo cuando se da la oportunidad y sin molestar. Un micrófono conectado al móvil, solo voz, para usarla como hilo de los vídeos.</p>
-<div class="firma rise" style="margin-top:24px; padding:18px 28px; box-sizing:border-box; --i:3;"><p class="label">Clave</p><p class="txt" style="color:#1D1D1B; font-size:28px;">Que respondan repitiendo la pregunta: «Lo que más destaco del servicio de Don Lay es…». Así la frase se entiende sola.</p></div>
-<p class="label rise" style="margin-top:26px; --i:4;">Preguntas de este estilo</p>
-<ol class="rise" style="margin-top:12px; padding-left:40px; font-size:25px; line-height:1.36; color:#3A3631; --i:5;">
+<h2 class="rise" style="font-size:64px; margin-top:12px; --i:1;">La noche, <i>contada por el equipo</i></h2>
+<div style="display:flex; gap:80px; margin-top:28px;">
+<div style="flex:1; min-width:0;">
+<p class="lead rise" style="font-size:26px; --i:2;">Preguntas breves que van surgiendo en cada momento, solo cuando se da la oportunidad y sin molestar. Un micrófono conectado al móvil, solo voz, para usarla como hilo de los vídeos.</p>
+<div class="firma rise" style="margin-top:22px; padding:16px 26px; box-sizing:border-box; --i:3;"><p class="label">Clave</p><p class="txt" style="color:#1D1D1B; font-size:26px;">Que respondan repitiendo la pregunta: «Lo que más destaco del servicio de Don Lay es…». Así la frase se entiende sola.</p></div>
+</div>
+<div style="width:760px; flex:none;">
+<p class="label rise" style="--i:4;">Preguntas de este estilo</p>
+<ol class="rise" style="margin-top:12px; padding-left:40px; font-size:25px; line-height:1.4; color:#3A3631; --i:5;">
 <li style="margin-bottom:6px;">¿Qué es lo que más destacas del servicio de Don Lay?</li>
 <li style="margin-bottom:6px;">¿Qué plato recomiendas para una primera cena en Don Lay?</li>
 <li style="margin-bottom:6px;">¿Qué es lo que más disfrutan los clientes?</li>
 <li>¿Qué tiene de especial cenar en Don Lay en Navidad?</li>
 </ol>
 </div>
-<img class="photo rise" src="{P}mimi-retrato-ref.jpg" alt="Retrato de Mimi, jefa de sala de Don Lay" style="width:480px; height:760px; --i:6;">
+</div>
 </div>
 {foot("Solo voz · Preguntas breves")}
 </section>''')
