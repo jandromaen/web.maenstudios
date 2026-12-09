@@ -291,22 +291,6 @@ diapo("testimonios", "La noche, contada por el equipo", f'''<section id="testimo
 {foot("Solo voz · Preguntas breves")}
 </section>''')
 
-# 15 · A confirmar
-diapo("confirmar", "A confirmar con Don Lay", f'''<section id="confirmar" class="paper" data-transition="fade">
-<p class="eyebrow rise" style="--i:0;">Antes del viernes</p>
-<div class="rule"></div>
-<h2 class="rise" style="--i:1;">A confirmar <i>con Don Lay</i></h2>
-<table class="rise" style="margin-top:48px; font-size:28px; width:1500px; --i:2;">
-{fila("Platos", "Qué dos platos preparan a las 19:30 y quién de cocina se encarga")}
-{fila("Reservas", "Cuántas mesas hay y a qué hora llegan, para saber cuándo se llena la sala")}
-{fila("Pato en mesa", "Si hay una mesa con pato laqueado y a qué hora se corta")}
-{fila("Barra", "Qué cóctel quieren destacar")}
-{fila("Equipo", "Si estarán Mimi y el sumiller, y quién puede responder alguna pregunta breve")}
-{fila("Clientes", "Cómo avisar a los clientes y pedir permiso para salir en cámara")}
-</table>
-{foot("Maen Studios × Don Lay")}
-</section>''')
-
 # 16 · Cierre
 diapo("cierre", "Cierre", f'''<section id="cierre" class="deep" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:128px;">
 <img class="fade" src="{P}icon.png" alt="Icono Don Lay" style="width:96px; height:104px; object-fit:contain; margin-bottom:48px; --i:0;">
