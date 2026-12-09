@@ -291,21 +291,6 @@ diapo("testimonios", "La noche, contada por el equipo", f'''<section id="testimo
 {foot("Solo voz · Preguntas breves")}
 </section>''')
 
-# 14 · A tener en cuenta
-diapo("normas", "Durante el servicio", f'''<section id="normas" class="red" data-transition="fade">
-{icono("yi", 1300, 320)}
-<p class="eyebrow rise" style="--i:0;">Durante el servicio</p>
-<div class="rule"></div>
-<h2 class="rise" style="--i:1;">Grabar <i>sin que se note</i></h2>
-<div class="cards" style="margin-top:56px; width:1660px;">
-<div class="card rise" style="--i:2;"><p class="num">01</p><p class="txt">Nunca cortamos el paso del personal ni frenamos un plato. Si hay que repetir algo, se repite en cocina, no en sala.</p></div>
-<div class="card rise" style="--i:3;"><p class="num">02</p><p class="txt">Nada de foco en sala: grabamos con la luz cálida del restaurante, que es la que define la noche.</p></div>
-<div class="card rise" style="--i:4;"><p class="num">03</p><p class="txt">Clientes: solo reconocibles si dan su permiso. Si no, manos, copas, espaldas y planos generales.</p></div>
-<div class="card rise" style="--i:5;"><p class="num">04</p><p class="txt">Sala avisada de que estamos grabando, y un aviso cuando salga la mesa del pato.</p></div>
-</div>
-{foot("Maen Studios × Don Lay")}
-</section>''')
-
 # 15 · A confirmar
 diapo("confirmar", "A confirmar con Don Lay", f'''<section id="confirmar" class="paper" data-transition="fade">
 <p class="eyebrow rise" style="--i:0;">Antes del viernes</p>
