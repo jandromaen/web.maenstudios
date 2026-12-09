@@ -103,13 +103,13 @@ diapo("ficha", "La sesión", f'''<section id="ficha" class="paper" data-transiti
 # 4 · Planning por horas
 H = [
     ("19:00", "Llegada y montaje", "Reconocimiento del espacio, luz y sonido. Set y foco en cocina. Repaso rápido con cocina y sala: platos, reservas y la mesa del pato.", ""),
-    ("19:15", "Testimonios del equipo", "Preguntas cortas a dos o tres personas del equipo, con la sala aún vacía y sin ruido.", "Antes del servicio"),
+    ("19:15", "Primeras preguntas al equipo", "Preguntas breves, solo voz, con micrófono al móvil. Seguirán surgiendo durante la noche cuando haya ocasión.", "Sin interrumpir"),
     ("19:30", "Pilar 01 · Cocina en vídeo", "Los dos platos, de principio a fin. Cámara fija en trípode para clips acelerados.", "45 min"),
     ("20:15", "Pilar 01 · Cocina en foto", "Maestros del wok y del dim sum, ingredientes, texturas y momentos entre cocineros. Se retira el foco.", "Fuera de cocina a las 20:30"),
     ("20:30", "Pilar 02 · Barra", "Cócteles en vídeo y después en foto. Primeros clientes con su copa.", "Arranca el time-lapse de sala"),
     ("21:00", "Pilar 03 · Servicio en vídeo", "Planos estáticos y planos con movimiento. Pato laqueado cortado en mesa.", "Sala llena"),
     ("21:30", "Pilar 03 · Servicio en foto", "Ambiente, mesas, brindis y el equipo en acción.", ""),
-    ("22:00", "Cierre", "Se recoge el time-lapse, últimos testimonios si el equipo puede, y recogida.", ""),
+    ("22:00", "Cierre", "Se recoge el time-lapse, últimas preguntas si el equipo puede, y recogida.", ""),
 ]
 filas = "".join(
     f'<tr class="rise" style="--i:{n + 2};"><td style="width:150px; font-family:var(--serif); font-size:34px; color:var(--gold); vertical-align:top; padding-top:12px; padding-bottom:12px;">{h}</td>'
@@ -266,25 +266,25 @@ diapo("servicio-ref", "El estilo de la noche", f'''<section id="servicio-ref" cl
 </section>''')
 
 # 12 · Testimonios
-diapo("testimonios", "Testimonios del equipo", f'''<section id="testimonios" class="paper" data-transition="fade">
-<div style="display:flex; gap:96px; align-items:flex-start;">
+diapo("testimonios", "La noche, contada por el equipo", f'''<section id="testimonios" class="paper" data-transition="fade">
+<div style="display:flex; gap:88px; align-items:flex-start;">
 <div style="flex:1; min-width:0;">
-<p class="eyebrow rise" style="--i:0;">Storytelling · 19:15 y 22:00</p>
+<p class="eyebrow rise" style="--i:0;">Storytelling · Durante toda la noche</p>
 <div class="rule"></div>
-<h2 class="rise" style="--i:1;">La noche, <i>contada por el equipo</i></h2>
-<p class="lead rise" style="margin-top:24px; --i:2;">Preguntas rápidas a varias personas del equipo, de 20 a 30 segundos cada respuesta, para usarlas como hilo de los vídeos. Mejor antes del servicio, con la sala tranquila y buen sonido.</p>
-<p class="label rise" style="margin-top:40px; --i:3;">Preguntas de partida</p>
-<ol class="rise" style="margin-top:14px; padding-left:40px; font-size:28px; line-height:1.45; color:#3A3631; --i:4;">
-<li style="margin-bottom:8px;">¿Cómo cambia Don Lay cuando llega la noche?</li>
-<li style="margin-bottom:8px;">¿Qué plato recomendarías a alguien que viene por primera vez a cenar?</li>
-<li style="margin-bottom:8px;">¿Cuál es tu momento favorito del servicio?</li>
-<li style="margin-bottom:8px;">¿Qué te gusta ver en las mesas en estas fechas?</li>
-<li>Define Don Lay en una palabra.</li>
+<h2 class="rise" style="font-size:68px; white-space:nowrap; --i:1;">La noche, <i>contada por el equipo</i></h2>
+<p class="lead rise" style="margin-top:20px; font-size:27px; --i:2;">Preguntas breves que van surgiendo en cada momento, solo cuando se da la oportunidad y sin molestar. Un micrófono conectado al móvil, solo voz, para usarla como hilo de los vídeos.</p>
+<div class="firma rise" style="margin-top:24px; padding:18px 28px; box-sizing:border-box; --i:3;"><p class="label">Clave</p><p class="txt" style="color:#1D1D1B; font-size:28px;">Que respondan repitiendo la pregunta: «Lo que más destaco del servicio de Don Lay es…». Así la frase se entiende sola.</p></div>
+<p class="label rise" style="margin-top:26px; --i:4;">Preguntas de este estilo</p>
+<ol class="rise" style="margin-top:12px; padding-left:40px; font-size:25px; line-height:1.36; color:#3A3631; --i:5;">
+<li style="margin-bottom:6px;">¿Qué es lo que más destacas del servicio de Don Lay?</li>
+<li style="margin-bottom:6px;">¿Qué plato recomiendas para una primera cena en Don Lay?</li>
+<li style="margin-bottom:6px;">¿Qué es lo que más disfrutan los clientes?</li>
+<li>¿Qué tiene de especial cenar en Don Lay en Navidad?</li>
 </ol>
 </div>
-<img class="photo rise" src="{P}mimi-retrato-ref.jpg" alt="Retrato de Mimi, jefa de sala de Don Lay" style="width:520px; height:740px; --i:5;">
+<img class="photo rise" src="{P}mimi-retrato-ref.jpg" alt="Retrato de Mimi, jefa de sala de Don Lay" style="width:480px; height:760px; --i:6;">
 </div>
-{foot("Pequeños testimonios del personal")}
+{foot("Solo voz · Preguntas breves")}
 </section>''')
 
 # 14 · A tener en cuenta
@@ -312,7 +312,7 @@ diapo("confirmar", "A confirmar con Don Lay", f'''<section id="confirmar" class=
 {fila("Reservas", "Cuántas mesas hay y a qué hora llegan, para saber cuándo se llena la sala")}
 {fila("Pato en mesa", "Si hay una mesa con pato laqueado y a qué hora se corta")}
 {fila("Barra", "Qué cóctel quieren destacar")}
-{fila("Equipo", "Quién atiende los testimonios, si estarán Mimi y el sumiller")}
+{fila("Equipo", "Si estarán Mimi y el sumiller, y quién puede responder alguna pregunta breve")}
 {fila("Clientes", "Cómo avisar a los clientes y pedir permiso para salir en cámara")}
 </table>
 {foot("Maen Studios × Don Lay")}
