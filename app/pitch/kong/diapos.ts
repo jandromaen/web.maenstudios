@@ -10,7 +10,7 @@ export const DIAPOS: DiapoHtml[] = [
   {
     "id": "portada",
     "titulo": "KONG · Plan de acción",
-    "html": "<section style=\"background:#151515;color:#F4F4F4;--rosa:#E2552E\"><img class=\"abs a\" src=\"/pitch/kong/portada.jpg\" alt=\"\" style=\"left:1180px;top:120px;width:560px;height:840px;object-fit:cover;border-radius:20px;--d:1\"><p class=\"abs a pm-eyebrow\" style=\"left:128px;top:170px;--d:0\">Plan de acción · Pre-apertura</p><img class=\"abs a\" src=\"/pitch/kong/logo-kong.png\" alt=\"KONG Japanese Restaurant\" style=\"left:128px;top:330px;width:760px;--d:1\"><p class=\"abs a \" style=\"left:128px;top:640px;width:820px;font-size:40px;line-height:1.4;font-weight:800;--d:2\">De la obra a la apertura.</p><p class=\"abs a soft\" style=\"left:128px;top:710px;width:820px;font-size:28px;line-height:1.4;--d:3\">Apertura prevista: febrero–marzo 2027 · El Born, Barcelona</p></section>"
+    "html": "<section style=\"background:#151515;color:#F4F4F4;--rosa:#E2552E\"><img class=\"abs a\" src=\"/pitch/kong/portada.jpg\" alt=\"\" style=\"left:1180px;top:120px;width:560px;height:840px;object-fit:cover;border-radius:20px;--d:1\"><p class=\"abs a pm-eyebrow\" style=\"left:128px;top:170px;--d:0\">Plan de acción · Pre-apertura</p><img class=\"abs a\" src=\"/pitch/kong/logo-kong.png\" alt=\"KONG Japanese Kitchen & Bar\" style=\"left:128px;top:360px;width:600px;--d:1\"><p class=\"abs a \" style=\"left:128px;top:640px;width:820px;font-size:40px;line-height:1.4;font-weight:800;--d:2\">De la obra a la apertura.</p><p class=\"abs a soft\" style=\"left:128px;top:710px;width:820px;font-size:28px;line-height:1.4;--d:3\">Apertura prevista: febrero–marzo 2027 · El Born, Barcelona</p></section>"
   },
   {
     "id": "partida",

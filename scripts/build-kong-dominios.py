@@ -91,8 +91,8 @@ def add(id_, tit, html):
 n += 1
 add("portada", "KONG · Dominios y perfiles", sec(
     eyebrow("Fase 1 · Captación de dominios", top=170)
-    + '<img class="abs a" src="/pitch/kong/logo-kong.png" alt="KONG Japanese Restaurant" '
-    'style="left:128px;top:330px;width:760px;--d:1">'
+    + '<img class="abs a" src="/pitch/kong/logo-kong.png" alt="KONG Japanese Kitchen & Bar" '
+    'style="left:128px;top:360px;width:600px;--d:1">'
     + p("Dominio web y perfil de Instagram", 128, 640, 1100, size=40, d=2, cls="", extra="font-weight:800;")
     + p(f"Propuesta de nombre · {FECHA}", 128, 710, 1100, size=28, d=3)
 ))
@@ -152,7 +152,7 @@ navegador = (
     '<span style="margin-left:18px;flex:1;background:#151515;border-radius:30px;padding:12px 24px;'
     'font-size:24px;color:#F4F4F4">🔒 kongbarcelona.com</span></div>'
     '<div style="height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px">'
-    '<img src="/pitch/kong/logo-kong.png" alt="" style="width:420px">'
+    '<img src="/pitch/kong/logo-kong.png" alt="" style="width:360px">'
     '<span style="font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:#B9B6B1">Record Bar · Omakase · El Born</span>'
     '</div></div>'
 )
@@ -160,11 +160,11 @@ perfil = (
     '<div class="abs pm-card a" style="left:996px;top:330px;width:796px;height:560px;--d:2"></div>'
     '<div class="abs a" style="left:1046px;top:380px;width:150px;height:150px;border-radius:50%;'
     'background:#0B0B0B;border:3px solid var(--rosa);display:flex;align-items:center;justify-content:center;--d:2">'
-    '<img src="/pitch/kong/logo-kong.png" alt="" style="width:112px"></div>'
+    '<img src="/pitch/kong/logo-kong.png" alt="" style="width:96px"></div>'
     '<p class="abs a" style="left:1230px;top:400px;font-size:36px;font-weight:800;--d:2">kongbarcelona</p>'
     '<p class="abs a soft" style="left:1230px;top:458px;font-size:23px;--d:3">0 publicaciones · próximamente</p>'
     '<p class="abs a" style="left:1046px;top:580px;width:700px;font-size:25px;line-height:1.5;--d:3">'
-    '<b>KONG</b><br>Japanese Restaurant · Record Bar<br>El Born, Barcelona<br>'
+    '<b>KONG</b><br>Japanese Kitchen &amp; Bar<br>El Born, Barcelona<br>'
     '<span class="rosa">kongbarcelona.com</span></p>'
 )
 add("recomendacion", "Nuestra recomendación", sec(

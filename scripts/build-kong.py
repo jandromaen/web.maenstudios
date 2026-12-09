@@ -100,8 +100,8 @@ n += 1
 add("portada", "KONG · Plan de acción", sec(
     img("/pitch/kong/portada.jpg", 1180, 120, 560, 840, d=1)
     + eyebrow("Plan de acción · Pre-apertura", top=170)
-    + '<img class="abs a" src="/pitch/kong/logo-kong.png" alt="KONG Japanese Restaurant" '
-    'style="left:128px;top:330px;width:760px;--d:1">'
+    + '<img class="abs a" src="/pitch/kong/logo-kong.png" alt="KONG Japanese Kitchen & Bar" '
+    'style="left:128px;top:360px;width:600px;--d:1">'
     + p("De la obra a la apertura.", 128, 640, 820, size=40, d=2, cls="",
         extra="font-weight:800;")
     + p("Apertura prevista: febrero–marzo 2027 · El Born, Barcelona", 128, 710, 820, size=28, d=3)
