@@ -166,10 +166,10 @@ diapo("cocina-ref", "Paso a paso", f'''<section id="cocina-ref" class="deep" dat
 <h2 class="rise" style="--i:1;">Cada paso, <i>un plano</i></h2>
 <div style="display:grid; grid-template-columns:repeat(5, 312px); gap:24px; margin-top:48px;">
 {video("noche-cocina", "Vídeo de referencia: elaboración de un plato paso a paso en cocina", "width:312px; height:420px;", 2)}
-{foto("wok-paso-5.jpg", "Referencia: ingredientes en el aire durante el volteo del wok", "width:312px; height:420px;", 3)}
-{foto("wok-paso-2.jpg", "Referencia: fideos levantados con el cazo sobre el wok", "width:312px; height:420px;", 4)}
-{foto("wok-paso-6.jpg", "Referencia: salteado en el wok visto desde arriba", "width:312px; height:420px;", 5)}
-{foto("wok-paso-4.jpg", "Referencia: cocinero emplatando entre las baldas de la cocina", "width:312px; height:420px;", 6)}
+{foto("paso-producto.jpg", "Referencia: cocinero preparando lomos de pescado sobre la tabla", "width:312px; height:420px;", 3)}
+{foto("wok-paso-5.jpg", "Referencia: ingredientes en el aire durante el volteo del wok", "width:312px; height:420px;", 4)}
+{foto("paso-sazonar.jpg", "Referencia: mano sazonando una sartén al fuego", "width:312px; height:420px;", 5)}
+{foto("paso-pase.jpg", "Referencia: emplatado en el pase, bajo la lámpara de calor", "width:312px; height:420px;", 6)}
 </div>
 <p class="body rise" style="margin-top:32px; width:1500px; --i:7;">El primer clip es la referencia: el plato paso a paso, con planos limpios y cámara fija. Producto · mise en place · fuego o vapor · punto final · emplatado.</p>
 {foot("Referencias de estilo, no de plato")}
