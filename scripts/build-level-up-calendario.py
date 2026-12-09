@@ -42,6 +42,7 @@ FUERA = {(2026, 12): {1, 3, 6}}
 DRIVE = {(2026, 12): {
     8: "https://drive.google.com/drive/folders/1NkN0miVKUeHLiXCirKGJQwJFyDyqSGIs",
     13: "https://drive.google.com/drive/folders/1Vedfm6BA6Sk1iv957YXFL4BhRExv_4lk",
+    17: "https://drive.google.com/drive/folders/1Bymm4UXYSH5CDYWMsjlV6VKm5Zr-RWkV",
     2: "https://drive.google.com/drive/folders/14UXnHoHOWZlIqu_yv_uDdrvNaS7wM-e7",
     4: "https://drive.google.com/drive/folders/10AV6Z9rRg3ISPKNfcNNZKPYXjqVD5hGD",
     10: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
@@ -141,11 +142,19 @@ PLAN = {
             "Sobre todo a partir de los 35-40 y en la transición a la menopausia.\n\n"
             "Si nunca lo has hecho, comenta NIVEL0 y te enseño a empezar.\n\n"
             f"#mujeres35 #menopausia {HASH}")),
-        17: dict(guion=None, titulo="Entreno a −25 °C", serie="Laponia", pilar="Conectar",
-                 objetivo="Envíos y seguidoras", foto="salto",
-                 gancho="Lo decide Lucía con lo que grabe allí.",
-                 cierre="Mensaje: no hay excusas para no entrenar, aunque estés de viaje.",
-                 copy=""),
+        17: dict(montado=True, guion=None, titulo="3 cosas que no sabías de Laponia", serie="Laponia", pilar="Conectar", sin_serie=True,
+                 cortes=["3 cosas que", "no sabías", "de Laponia"], foto="/pitch/level-up-calendario/diciembre/foto-jue-17.jpg", fondo="center/cover",
+                 objetivo="Comentarios y cercanía",
+                 # Vídeo editado por Lucía; nosotros solo añadimos los subtítulos (Lu Laponia).
+                 gancho="«Os explico las tres cosas más curiosas que he aprendido en Laponia, y con la última aún estoy alucinando un poco.»",
+                 cierre="«¿Sabíais todo esto? Decidme que lo de las auroras boreales no lo sabíais.»",
+                 copy=(
+            "Tres cosas que he aprendido en Laponia y que no sabía.\n\n"
+            "Los renos de Papá Noel son hembras. Los machos pierden los cuernos a finales de otoño, así que Rodolfo es Rodolfa.\n\n"
+            "La casa de verdad de Papá Noel está en Korvatunturi, justo en la frontera entre Finlandia y Rusia.\n\n"
+            "Y las auroras boreales casi nunca se ven así a simple vista. Pones el móvil y aparecen.\n\n"
+            "¿Cuál de las tres no sabías? Te leo en comentarios.\n\n"
+            "#laponia #auroraboreal #viajarenfamilia #navidad")),
         20: dict(guion=9, copy=(
             "¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?\n\n"
             "Nos obsesiona perder barriga, cartucheras o peso, y se nos olvida lo importante que es ganar fuerza. "
@@ -198,7 +207,7 @@ def info(anio, mes, d):
         return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
                     objetivo=g["obj"], foto=p.get("foto", g["foto"]), fondo=p.get("fondo"), gancho=p.get("gancho", g["gancho"]),
                     cierre=p.get("cierre", g["cierre"]), copy=p["copy"])
-    return dict(montado=p.get("montado", False), num="", **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
+    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
 
 
 def t(s):
