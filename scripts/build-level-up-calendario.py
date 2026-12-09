@@ -143,7 +143,7 @@ PLAN = {
             "Si nunca lo has hecho, comenta NIVEL0 y te enseño a empezar.\n\n"
             f"#mujeres35 #menopausia {HASH}")),
         17: dict(montado=True, guion=None, titulo="3 cosas que no sabías de Laponia", serie="Laponia", pilar="Conectar", sin_serie=True,
-                 cortes=["3 cosas que", "no sabías", "de Laponia"], foto="/pitch/level-up-calendario/diciembre/foto-jue-17.jpg", fondo="center/cover",
+                 cortes=["3 cosas que", "no sabías", "de Laponia"], foto="/pitch/level-up-calendario/diciembre/foto-jue-17.jpg?v=2", fondo="center/cover",
                  objetivo="Comentarios y cercanía",
                  # Vídeo editado por Lucía; nosotros solo añadimos los subtítulos (Lu Laponia).
                  gancho="«Os explico las tres cosas más curiosas que he aprendido en Laponia, y con la última aún estoy alucinando un poco.»",
