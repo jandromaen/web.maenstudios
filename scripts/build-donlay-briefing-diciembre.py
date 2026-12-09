@@ -31,6 +31,11 @@ def foto(src, alt, estilo, i=0, clase="photo rise"):
     return f'<img class="{clase}" src="{P}{src}" alt="{alt}" style="{estilo} --i:{i};">'
 
 
+def video(nombre, alt, estilo, i=0):
+    return (f'<video class="rise" src="{P}{nombre}.mp4" poster="{P}{nombre}.jpg" aria-label="{alt}" autoplay muted loop playsinline '
+            f'preload="metadata" style="{estilo} object-fit:cover; --i:{i};"></video>')
+
+
 def lista(items, i0=0, size=28):
     lis = "".join(f'<li style="margin-bottom:10px;">{t}</li>' for t in items)
     return f'<ul class="rise" style="margin-top:14px; padding-left:36px; font-size:{size}px; line-height:1.42; color:#C9BFAF; --i:{i0};">{lis}</ul>'
@@ -160,13 +165,13 @@ diapo("cocina-ref", "Paso a paso", f'''<section id="cocina-ref" class="deep" dat
 <div class="rule"></div>
 <h2 class="rise" style="--i:1;">Cada paso, <i>un plano</i></h2>
 <div style="display:grid; grid-template-columns:repeat(5, 312px); gap:24px; margin-top:48px;">
-{foto("wok-paso-1.jpg", "Referencia: cocinero en su estación con el wok al fuego", "width:312px; height:420px;", 2)}
+{video("noche-cocina", "Vídeo de referencia: elaboración de un plato paso a paso en cocina", "width:312px; height:420px;", 2)}
 {foto("wok-paso-5.jpg", "Referencia: ingredientes en el aire durante el volteo del wok", "width:312px; height:420px;", 3)}
 {foto("wok-paso-2.jpg", "Referencia: fideos levantados con el cazo sobre el wok", "width:312px; height:420px;", 4)}
 {foto("wok-paso-6.jpg", "Referencia: salteado en el wok visto desde arriba", "width:312px; height:420px;", 5)}
 {foto("wok-paso-4.jpg", "Referencia: cocinero emplatando entre las baldas de la cocina", "width:312px; height:420px;", 6)}
 </div>
-<p class="body rise" style="margin-top:32px; width:1500px; --i:7;">Producto · mise en place · fuego o vapor · punto final · emplatado. Alternamos los clips en movimiento con los acelerados de la cámara fija.</p>
+<p class="body rise" style="margin-top:32px; width:1500px; --i:7;">El primer clip es la referencia: el plato paso a paso, con planos limpios y cámara fija. Producto · mise en place · fuego o vapor · punto final · emplatado.</p>
 {foot("Referencias de estilo, no de plato")}
 </section>''')
 
@@ -186,7 +191,7 @@ diapo("barra", "Pilar 02 · La barra", f'''<section id="barra" data-transition="
 </div>
 <div style="display:flex; gap:20px; flex:none;">
 {foto("donlay-bar-arbol.jpg", "La barra de Don Lay bajo el arce rojo, con el bartender preparando un cóctel", "width:300px; height:600px;", 5)}
-{foto("compartir-3.jpg", "Referencia: brindis con cócteles sobre una mesa llena de dim sum", "width:300px; height:600px; margin-top:80px;", 6)}
+{video("noche-coctel", "Vídeo de referencia: bartender preparando un cóctel en barra", "width:300px; height:600px; margin-top:80px;", 6)}
 </div>
 </div>
 {foot("Propuesta líquida · Vídeo y foto")}
@@ -216,6 +221,27 @@ diapo("servicio-videos", "Dos vídeos de la noche", f'''<section id="servicio-vi
 {foot("Servicio y experiencia")}
 </section>''')
 
+
+# 10b · Pilar 03 vídeos de referencia
+diapo("servicio-referencias", "Los vídeos de referencia", f'''<section id="servicio-referencias" class="deep" data-transition="fade">
+<div style="display:flex; gap:72px; align-items:flex-start;">
+<div style="flex:1; min-width:0;">
+<p class="eyebrow rise" style="--i:0;">Pilar 03 · Referencias en vídeo</p>
+<div class="rule"></div>
+<h2 class="rise" style="font-size:72px; --i:1;">Así queremos <i>que se vea</i></h2>
+<div style="margin-top:36px; display:flex; flex-direction:column; gap:28px;">
+<div class="rise" style="border-top:2px solid var(--gold); padding-top:22px; --i:2;"><p class="num" style="font-family:var(--serif); font-size:44px; color:var(--gold);">A</p><h3 style="font-size:40px;">Estático y cinematográfico</h3><p class="body" style="margin-top:10px;">Cámara quieta, el restaurante en movimiento delante: la entrada, la cocina, la sala, el producto.</p></div>
+<div class="rise" style="border-top:2px solid var(--gold); padding-top:22px; --i:3;"><p class="num" style="font-family:var(--serif); font-size:44px; color:var(--gold);">B</p><h3 style="font-size:40px;">Dinámico · el vídeo de Don Lay</h3><p class="body" style="margin-top:10px;">El vídeo nocturno que publicó Don Lay y que funcionó muy bien. Es el estilo que seguimos: ritmo, clips cortos, la barra, el vino y el equipo.</p></div>
+</div>
+</div>
+<div style="display:flex; gap:28px; flex:none;">
+<div style="display:flex; flex-direction:column; gap:14px;">{video("noche-estatico", "Vídeo de referencia A: restaurante grabado con planos estáticos", "width:340px; height:604px;", 4)}<p class="label">A · Estático</p></div>
+<div style="display:flex; flex-direction:column; gap:14px;">{video("noche-donlay", "Vídeo de referencia B: cobertura nocturna publicada por Don Lay", "width:340px; height:604px;", 5)}<p class="label">B · Don Lay de noche</p></div>
+</div>
+</div>
+{foot("Referencias de vídeo")}
+</section>''')
+
 # 11 · Pilar 03 referencias
 diapo("servicio-ref", "El estilo de la noche", f'''<section id="servicio-ref" class="deep" data-transition="fade">
 <div style="display:flex; gap:64px; align-items:flex-start;">
@@ -223,17 +249,17 @@ diapo("servicio-ref", "El estilo de la noche", f'''<section id="servicio-ref" cl
 <p class="eyebrow rise" style="--i:0;">Pilar 03 · Referencia visual</p>
 <div class="rule"></div>
 <h2 class="rise" style="font-size:76px; --i:1;">Luz cálida, <i>sala viva</i></h2>
-<p class="lead rise" style="margin-top:28px; --i:2;">Seguimos el estilo del vídeo de cobertura nocturna que Don Lay ya publicó y que funcionó muy bien: mesas llenas, manos, copas y el movimiento real del servicio, sin posados.</p>
+<p class="lead rise" style="margin-top:28px; --i:2;">Mesas llenas, manos, copas y el movimiento real del servicio, sin posados.</p>
 <p class="label rise" style="margin-top:40px; --i:3;">Foto · 21:30</p>
 <p class="body rise" style="margin-top:12px; --i:4;">La misma dinámica que en vídeo, buscando momentos que muestren fielmente el ambiente.</p>
 </div>
 <div style="display:grid; grid-template-columns:repeat(3, 330px); gap:20px;">
-{foto("carrusel-2.jpg", "Referencia: mesas de noche vistas a través de un marco de madera", "width:330px; height:430px;", 3)}
-{foto("carrusel-3.jpg", "Referencia: comensales charlando y riendo en la mesa", "width:330px; height:430px;", 4)}
-{foto("carrusel-4.jpg", "Referencia: pato laqueado servido con vaporeras de dim sum", "width:330px; height:430px;", 5)}
-{foto("compartir-2.jpg", "Referencia: varias manos con palillos compartiendo platos al centro", "width:330px; height:430px;", 6)}
-{foto("sala-servicio.jpg", "La sala de Don Lay durante el servicio", "width:330px; height:430px;", 7)}
-{foto("pato-maestro.jpg", "El maestro del pato de Don Lay con los patos laqueados", "width:330px; height:430px;", 8)}
+{foto("carrusel-2.jpg", "Referencia: mesas de noche vistas a través de un marco de madera", "width:330px; height:400px;", 3)}
+{foto("carrusel-3.jpg", "Referencia: comensales charlando y riendo en la mesa", "width:330px; height:400px;", 4)}
+{foto("carrusel-4.jpg", "Referencia: pato laqueado servido con vaporeras de dim sum", "width:330px; height:400px;", 5)}
+{foto("compartir-2.jpg", "Referencia: varias manos con palillos compartiendo platos al centro", "width:330px; height:400px;", 6)}
+{foto("sala-servicio.jpg", "La sala de Don Lay durante el servicio", "width:330px; height:400px;", 7)}
+{foto("pato-maestro.jpg", "El maestro del pato de Don Lay con los patos laqueados", "width:330px; height:400px;", 8)}
 </div>
 </div>
 {foot("Referencias de ambiente")}
