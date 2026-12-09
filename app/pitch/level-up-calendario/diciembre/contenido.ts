@@ -50,7 +50,7 @@ export const CONTENIDO: Contenido = {
       }
     ]
   },
-  "dom-06": {
+  "jue-10": {
     "medios": [
       {
         "url": "/pitch/level-up-calendario/diciembre/dom-06-1.mp4",

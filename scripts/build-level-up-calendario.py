@@ -37,14 +37,14 @@ REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
 EXTRA = {(2026, 12): {2, 4}}
 # Días fijos que ese mes no llevan reel.
-FUERA = {(2026, 12): {1, 3}}
+FUERA = {(2026, 12): {1, 3, 6}}
 # Carpeta de Drive de cada día (vídeo y portada para descargar).
 DRIVE = {(2026, 12): {
     8: "https://drive.google.com/drive/folders/1NkN0miVKUeHLiXCirKGJQwJFyDyqSGIs",
     13: "https://drive.google.com/drive/folders/1Vedfm6BA6Sk1iv957YXFL4BhRExv_4lk",
     2: "https://drive.google.com/drive/folders/14UXnHoHOWZlIqu_yv_uDdrvNaS7wM-e7",
     4: "https://drive.google.com/drive/folders/10AV6Z9rRg3ISPKNfcNNZKPYXjqVD5hGD",
-    6: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
+    10: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
 }}
 
 WEB = "https://levelup.luciaentrenadorapersonal.com/wp-content/uploads/"
@@ -69,7 +69,7 @@ PRUEBA = "👇 Prueba Level Up 5 días gratis: enlace en mi bio."
 # día -> dict(guion=nº o None, titulo/serie si no hay guion, copy)
 PLAN = {
     (2026, 12): {
-        # Esta semana, los tres reels ya montados (miércoles 2, viernes 4 y domingo 6, con un día de margen entre uno y otro); después, el resto en el orden acordado.
+        # Semana 1: miércoles 2 y viernes 4. El del domingo 6 (Lu 11) no se subió y pasa al jueves 10. Después, primero los reels ya grabados y luego los que faltan por grabar.
         4: dict(montado=True, guion=2, titulo="Entreno completo en 15 minutos", sin_serie=True, cortes=["Entreno completo", "en 15 minutos"], foto="/pitch/level-up-calendario/diciembre/foto-vie-04b.jpg", fondo="center/cover",
                # Ajustado al vídeo montado (Lu 2.2, hook 2).
                gancho="Texto: «¿15 minutos dan para entrenar?» · Reel normal (Lu 2.2): «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?» · "
@@ -94,19 +94,6 @@ PLAN = {
             "o pasa a una versión más complicada del ejercicio que ya dominas.\n\n"
             "¿Tú tenías esto en cuenta a la hora de entrenar? ¿Conoces alguna otra clave? Te leo en comentarios.\n\n"
             "#entrenamientoencasa #entrenamientoprincipiantes #entrenamientomujeres #levelupworkout")),
-        6: dict(montado=True, guion=11, titulo="Cambia tu rutina con un plan de ejercicios personalizados", sin_serie=True,
-               cortes=["Cambia tu rutina", "con un plan", "de ejercicios", "personalizados"], foto="/pitch/level-up-calendario/diciembre/foto-dom-06.jpg?v=2", fondo="center 100%/auto 117%",
-               # Ajustado al vídeo montado (Lu 11): cierra con la palabra clave PLANIFICACIÓN.
-               gancho="Texto: «¿No tienes tiempo para entrenar?» · Voz: «Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.»",
-               cierre="«¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout? Pues escríbeme en comentarios y te lo envío.» En pantalla: «PLANIFICACIÓN»",
-               copy=(
-            "Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.\n\n"
-            "Una hora buscando qué entreno hacer, cambiando de idea cada vez que aparece un vídeo nuevo. "
-            "O 20 minutos con un plan: sabes lo que toca y lo haces.\n\n"
-            "No te falta tiempo, te falta un plan.\n\n"
-            "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
-            "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
-            f"{HASH}")),
         8: dict(montado=True, guion=5, titulo="¿Haces abdominales y te duele el cuello?", sin_serie=True,
                cortes=["¿Haces", "abdominales", "y te duele", "el cuello?"], foto="/pitch/level-up-calendario/diciembre/foto-mar-08.jpg?v=2", fondo="70% 0%/auto 125%",
                # Ajustado al vídeo montado (Lu 5.1 reel normal, Lu 5.2 reel de prueba).
@@ -121,11 +108,6 @@ PLAN = {
             "Comenta ABDOMEN y te envío mi ejercicio preferido para trabajar los abdominales.\n\n"
             "Segundo capítulo de «Si notas…». El tercero, el domingo.\n\n"
             f"#abdominales {HASH}")),
-        10: dict(guion=None, titulo="Entreno a −25 °C", serie="Laponia", pilar="Conectar",
-                 objetivo="Envíos y seguidoras", foto="salto",
-                 gancho="Lo decide Lucía con lo que grabe allí.",
-                 cierre="Mensaje: no hay excusas para no entrenar, aunque estés de viaje.",
-                 copy=""),
         13: dict(montado=True, guion=4, titulo="¿Haces sentadillas y no notas el glúteo?", sin_serie=True,
                cortes=["¿Haces", "sentadillas y no", "notas el glúteo?"], foto="/pitch/level-up-calendario/diciembre/foto-dom-13.jpg", fondo="center/cover",
                # Ajustado al vídeo montado (Lu 4.1 reel normal, Lu 4.2 reel de prueba). Es el «tercero» que anuncia el copy del martes 8.
@@ -140,32 +122,50 @@ PLAN = {
             "Guárdalo y pruébalo en tu próximo entreno.\n\n"
             "Tercer capítulo de «Si notas…».\n\n"
             f"#sentadillas #gluteos {HASH}")),
+        10: dict(montado=True, guion=11, titulo="Cambia tu rutina con un plan de ejercicios personalizados", sin_serie=True,
+               cortes=["Cambia tu rutina", "con un plan", "de ejercicios", "personalizados"], foto="/pitch/level-up-calendario/diciembre/foto-dom-06.jpg?v=2", fondo="center 100%/auto 117%",
+               # Ajustado al vídeo montado (Lu 11): cierra con la palabra clave PLANIFICACIÓN.
+               gancho="Texto: «¿No tienes tiempo para entrenar?» · Voz: «Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.»",
+               cierre="«¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout? Pues escríbeme en comentarios y te lo envío.» En pantalla: «PLANIFICACIÓN»",
+               copy=(
+            "Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.\n\n"
+            "Una hora buscando qué entreno hacer, cambiando de idea cada vez que aparece un vídeo nuevo. "
+            "O 20 minutos con un plan: sabes lo que toca y lo haces.\n\n"
+            "No te falta tiempo, te falta un plan.\n\n"
+            "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
+            "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
+            f"{HASH}")),
         15: dict(guion=12, copy=(
             "¿Por qué es tan importante que las mujeres entrenemos fuerza?\n\n"
             "Para mantener la masa muscular, mejorar la salud ósea y conservar nuestra autonomía. "
             "Sobre todo a partir de los 35-40 y en la transición a la menopausia.\n\n"
             "Si nunca lo has hecho, comenta NIVEL0 y te enseño a empezar.\n\n"
             f"#mujeres35 #menopausia {HASH}")),
-        17: dict(guion=17, copy=(
-            "Cuando por fin tengo 20 minutos para entrenar…\n\n"
-            "Madres que entrenan, esto va por vosotras. Etiqueta a otra madre que lo entienda.\n\n"
-            "#madresqueentrenan #maternidad #entrenamientoencasa #levelupworkout")),
+        17: dict(guion=None, titulo="Entreno a −25 °C", serie="Laponia", pilar="Conectar",
+                 objetivo="Envíos y seguidoras", foto="salto",
+                 gancho="Lo decide Lucía con lo que grabe allí.",
+                 cierre="Mensaje: no hay excusas para no entrenar, aunque estés de viaje.",
+                 copy=""),
         20: dict(guion=9, copy=(
             "¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?\n\n"
             "Nos obsesiona perder barriga, cartucheras o peso, y se nos olvida lo importante que es ganar fuerza. "
             "Mantener nuestras capacidades físicas mejora nuestro físico y nuestra salud.\n\n"
             "¿Deberíamos hablar más de ganar fuerza y menos de perder kilos? Te leo.\n\n"
             f"#mujeresfuertes {HASH}")),
-        22: dict(guion=18, copy=(
-            "Mi mayor motivación cuando salgo a correr.\n\n"
-            "Si eres madre, lo entiendes. ¿Te suena?\n\n"
-            "#madresqueentrenan #correr #maternidad #levelupworkout")),
-        27: dict(guion=6, copy=(
+        22: dict(guion=6, copy=(
             "¿Haces puente de glúteo y te cargan las lumbares?\n\n"
             "El error: arquear demasiado la espalda. Te enseño a controlar la pelvis y las costillas, "
             "y una alternativa con un recorrido más corto.\n\n"
             "Si quieres un entreno de glúteo para empezar desde cero, comenta NIVEL0 y te lo mando.\n\n"
             f"#gluteos {HASH}")),
+        27: dict(guion=17, copy=(
+            "Cuando por fin tengo 20 minutos para entrenar…\n\n"
+            "Madres que entrenan, esto va por vosotras. Etiqueta a otra madre que lo entienda.\n\n"
+            "#madresqueentrenan #maternidad #entrenamientoencasa #levelupworkout")),
+        29: dict(guion=18, copy=(
+            "Mi mayor motivación cuando salgo a correr.\n\n"
+            "Si eres madre, lo entiendes. ¿Te suena?\n\n"
+            "#madresqueentrenan #correr #maternidad #levelupworkout")),
     },
 }
 
