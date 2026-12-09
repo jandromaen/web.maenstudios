@@ -2,6 +2,22 @@ import type { Contenido } from "../../medios/Medios";
 
 /** Vídeos montados de cada reel de diciembre: se añaden a medida que están listos. */
 export const CONTENIDO: Contenido = {
+  "dom-13": {
+    "medios": [
+      {
+        "url": "/pitch/level-up-calendario/diciembre/dom-13-1.mp4",
+        "tipo": "video",
+        "alPulsar": true,
+        "portada": "/pitch/level-up-calendario/diciembre/dom-13-portada.jpg"
+      },
+      {
+        "url": "/pitch/level-up-calendario/diciembre/dom-13-2.mp4",
+        "tipo": "video",
+        "alPulsar": true,
+        "portada": "/pitch/level-up-calendario/diciembre/dom-13-2-portada.jpg"
+      }
+    ]
+  },
   "mar-08": {
     "medios": [
       {

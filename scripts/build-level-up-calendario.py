@@ -41,6 +41,7 @@ FUERA = {(2026, 12): {1, 3}}
 # Carpeta de Drive de cada día (vídeo y portada para descargar).
 DRIVE = {(2026, 12): {
     8: "https://drive.google.com/drive/folders/1NkN0miVKUeHLiXCirKGJQwJFyDyqSGIs",
+    13: "https://drive.google.com/drive/folders/1Vedfm6BA6Sk1iv957YXFL4BhRExv_4lk",
     2: "https://drive.google.com/drive/folders/14UXnHoHOWZlIqu_yv_uDdrvNaS7wM-e7",
     4: "https://drive.google.com/drive/folders/10AV6Z9rRg3ISPKNfcNNZKPYXjqVD5hGD",
     6: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
@@ -125,12 +126,20 @@ PLAN = {
                  gancho="Lo decide Lucía con lo que grabe allí.",
                  cierre="Mensaje: no hay excusas para no entrenar, aunque estés de viaje.",
                  copy=""),
-        13: dict(guion=6, copy=(
-            "¿Haces puente de glúteo y te cargan las lumbares?\n\n"
-            "El error: arquear demasiado la espalda. Te enseño a controlar la pelvis y las costillas, "
-            "y una alternativa con un recorrido más corto.\n\n"
-            "Si quieres un entreno de glúteo para empezar desde cero, comenta NIVEL0 y te lo mando.\n\n"
-            f"#gluteos {HASH}")),
+        13: dict(montado=True, guion=4, titulo="¿Haces sentadillas y no notas el glúteo?", sin_serie=True,
+               cortes=["¿Haces", "sentadillas y no", "notas el glúteo?"], foto="/pitch/level-up-calendario/diciembre/foto-dom-13.jpg", fondo="center/cover",
+               # Ajustado al vídeo montado (Lu 4.1 reel normal, Lu 4.2 reel de prueba). Es el «tercero» que anuncia el copy del martes 8.
+               gancho="Texto: «¿Haces sentadillas y no notas el glúteo?» · Reel normal (Lu 4.1): «Si haces sentadillas y solo lo notas en los cuádriceps, mira esto.» · "
+                      "Reel de prueba (Lu 4.2, 2.º vídeo del carrusel): «¿Haces sentadillas y no notas que trabajen los glúteos? Mira esto.»",
+               cierre="«Guárdalo y pruébalo en tu próximo entreno.»",
+               copy=(
+            "¿Haces sentadillas y no notas que trabajen los glúteos?\n\n"
+            "Para que el glúteo trabaje en la sentadilla tienes que bajar la cadera por debajo de las rodillas. "
+            "O lo que es lo mismo, hacer una sentadilla profunda.\n\n"
+            "¿No llegas a bajar tanto? Coloca unos libros en el suelo y apoya los talones encima. Te ayudará a bajar un poquito más.\n\n"
+            "Guárdalo y pruébalo en tu próximo entreno.\n\n"
+            "Tercer capítulo de «Si notas…».\n\n"
+            f"#sentadillas #gluteos {HASH}")),
         15: dict(guion=12, copy=(
             "¿Por qué es tan importante que las mujeres entrenemos fuerza?\n\n"
             "Para mantener la masa muscular, mejorar la salud ósea y conservar nuestra autonomía. "
@@ -151,6 +160,12 @@ PLAN = {
             "Mi mayor motivación cuando salgo a correr.\n\n"
             "Si eres madre, lo entiendes. ¿Te suena?\n\n"
             "#madresqueentrenan #correr #maternidad #levelupworkout")),
+        27: dict(guion=6, copy=(
+            "¿Haces puente de glúteo y te cargan las lumbares?\n\n"
+            "El error: arquear demasiado la espalda. Te enseño a controlar la pelvis y las costillas, "
+            "y una alternativa con un recorrido más corto.\n\n"
+            "Si quieres un entreno de glúteo para empezar desde cero, comenta NIVEL0 y te lo mando.\n\n"
+            f"#gluteos {HASH}")),
     },
 }
 
