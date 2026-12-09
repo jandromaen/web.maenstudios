@@ -42,10 +42,10 @@ FUERA = {(2026, 12): {1, 3, 6}}
 DRIVE = {(2026, 12): {
     8: "https://drive.google.com/drive/folders/1NkN0miVKUeHLiXCirKGJQwJFyDyqSGIs",
     13: "https://drive.google.com/drive/folders/1Vedfm6BA6Sk1iv957YXFL4BhRExv_4lk",
-    17: "https://drive.google.com/drive/folders/1Bymm4UXYSH5CDYWMsjlV6VKm5Zr-RWkV",
+    10: "https://drive.google.com/drive/folders/1Bymm4UXYSH5CDYWMsjlV6VKm5Zr-RWkV",
     2: "https://drive.google.com/drive/folders/14UXnHoHOWZlIqu_yv_uDdrvNaS7wM-e7",
     4: "https://drive.google.com/drive/folders/10AV6Z9rRg3ISPKNfcNNZKPYXjqVD5hGD",
-    10: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
+    15: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
 }}
 
 WEB = "https://levelup.luciaentrenadorapersonal.com/wp-content/uploads/"
@@ -70,7 +70,7 @@ PRUEBA = "👇 Prueba Level Up 5 días gratis: enlace en mi bio."
 # día -> dict(guion=nº o None, titulo/serie si no hay guion, copy)
 PLAN = {
     (2026, 12): {
-        # Semana 1: miércoles 2 y viernes 4. El del domingo 6 (Lu 11) no se subió y pasa al jueves 10. Después, primero los reels ya grabados y luego los que faltan por grabar.
+        # Semana 1: miércoles 2 y viernes 4. El del domingo 6 (Lu 11) no se subió y pasa al martes 15; el jueves 10 va Laponia, recién llegado. Después, primero los reels ya grabados y luego los que faltan por grabar.
         4: dict(montado=True, guion=2, titulo="Entreno completo en 15 minutos", sin_serie=True, cortes=["Entreno completo", "en 15 minutos"], foto="/pitch/level-up-calendario/diciembre/foto-vie-04b.jpg", fondo="center/cover",
                # Ajustado al vídeo montado (Lu 2.2, hook 2).
                gancho="Texto: «¿15 minutos dan para entrenar?» · Reel normal (Lu 2.2): «¿Tienes 15 minutos y piensas que no te va a dar tiempo a entrenar?» · "
@@ -123,38 +123,6 @@ PLAN = {
             "Guárdalo y pruébalo en tu próximo entreno.\n\n"
             "Tercer capítulo de «Si notas…».\n\n"
             f"#sentadillas #gluteos {HASH}")),
-        10: dict(montado=True, guion=11, titulo="Cambia tu rutina con un plan de ejercicios personalizados", sin_serie=True,
-               cortes=["Cambia tu rutina", "con un plan", "de ejercicios", "personalizados"], foto="/pitch/level-up-calendario/diciembre/foto-dom-06.jpg?v=2", fondo="center 100%/auto 117%",
-               # Ajustado al vídeo montado (Lu 11): cierra con la palabra clave PLANIFICACIÓN.
-               gancho="Texto: «¿No tienes tiempo para entrenar?» · Voz: «Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.»",
-               cierre="«¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout? Pues escríbeme en comentarios y te lo envío.» En pantalla: «PLANIFICACIÓN»",
-               copy=(
-            "Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.\n\n"
-            "Una hora buscando qué entreno hacer, cambiando de idea cada vez que aparece un vídeo nuevo. "
-            "O 20 minutos con un plan: sabes lo que toca y lo haces.\n\n"
-            "No te falta tiempo, te falta un plan.\n\n"
-            "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
-            "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
-            f"{HASH}")),
-        15: dict(guion=12, copy=(
-            "¿Por qué es tan importante que las mujeres entrenemos fuerza?\n\n"
-            "Para mantener la masa muscular, mejorar la salud ósea y conservar nuestra autonomía. "
-            "Sobre todo a partir de los 35-40 y en la transición a la menopausia.\n\n"
-            "Si nunca lo has hecho, comenta NIVEL0 y te enseño a empezar.\n\n"
-            f"#mujeres35 #menopausia {HASH}")),
-        17: dict(montado=True, guion=None, titulo="3 cosas que no sabías de Laponia", serie="Laponia", pilar="Conectar", sin_serie=True,
-                 cortes=["3 cosas que", "no sabías", "de Laponia"], foto="/pitch/level-up-calendario/diciembre/foto-jue-17.jpg?v=2", fondo="center/cover",
-                 objetivo="Comentarios y cercanía",
-                 # Vídeo editado por Lucía; nosotros solo añadimos los subtítulos (Lu Laponia).
-                 gancho="«Os explico las tres cosas más curiosas que he aprendido en Laponia, y con la última aún estoy alucinando un poco.»",
-                 cierre="«¿Sabíais todo esto? Decidme que lo de las auroras boreales no lo sabíais.»",
-                 copy=(
-            "Tres cosas que he aprendido en Laponia y que no sabía.\n\n"
-            "Los renos de Papá Noel son hembras. Los machos pierden los cuernos a finales de otoño, así que Rodolfo es Rodolfa.\n\n"
-            "La casa de verdad de Papá Noel está en Korvatunturi, justo en la frontera entre Finlandia y Rusia.\n\n"
-            "Y las auroras boreales casi nunca se ven así a simple vista. Pones el móvil y aparecen.\n\n"
-            "¿Cuál de las tres no sabías? Te leo en comentarios.\n\n"
-            "#laponia #auroraboreal #viajarenfamilia #navidad")),
         20: dict(guion=9, copy=(
             "¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?\n\n"
             "Nos obsesiona perder barriga, cartucheras o peso, y se nos olvida lo importante que es ganar fuerza. "
@@ -175,6 +143,38 @@ PLAN = {
             "Mi mayor motivación cuando salgo a correr.\n\n"
             "Si eres madre, lo entiendes. ¿Te suena?\n\n"
             "#madresqueentrenan #correr #maternidad #levelupworkout")),
+        10: dict(montado=True, guion=None, titulo="3 cosas que no sabías de Laponia", serie="Laponia", pilar="Conectar", sin_serie=True,
+                 cortes=["3 cosas que", "no sabías", "de Laponia"], foto="/pitch/level-up-calendario/diciembre/foto-jue-17.jpg?v=2", fondo="center/cover",
+                 objetivo="Comentarios y cercanía",
+                 # Vídeo editado por Lucía; nosotros solo añadimos los subtítulos (Lu Laponia).
+                 gancho="«Os explico las tres cosas más curiosas que he aprendido en Laponia, y con la última aún estoy alucinando un poco.»",
+                 cierre="«¿Sabíais todo esto? Decidme que lo de las auroras boreales no lo sabíais.»",
+                 copy=(
+            "Tres cosas que he aprendido en Laponia y que no sabía.\n\n"
+            "Los renos de Papá Noel son hembras. Los machos pierden los cuernos a finales de otoño, así que Rodolfo es Rodolfa.\n\n"
+            "La casa de verdad de Papá Noel está en Korvatunturi, justo en la frontera entre Finlandia y Rusia.\n\n"
+            "Y las auroras boreales casi nunca se ven así a simple vista. Pones el móvil y aparecen.\n\n"
+            "¿Cuál de las tres no sabías? Te leo en comentarios.\n\n"
+            "#laponia #auroraboreal #viajarenfamilia #navidad")),
+        15: dict(montado=True, guion=11, titulo="Cambia tu rutina con un plan de ejercicios personalizados", sin_serie=True,
+               cortes=["Cambia tu rutina", "con un plan", "de ejercicios", "personalizados"], foto="/pitch/level-up-calendario/diciembre/foto-dom-06.jpg?v=2", fondo="center 100%/auto 117%",
+               # Ajustado al vídeo montado (Lu 11): cierra con la palabra clave PLANIFICACIÓN.
+               gancho="Texto: «¿No tienes tiempo para entrenar?» · Voz: «Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.»",
+               cierre="«¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout? Pues escríbeme en comentarios y te lo envío.» En pantalla: «PLANIFICACIÓN»",
+               copy=(
+            "Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.\n\n"
+            "Una hora buscando qué entreno hacer, cambiando de idea cada vez que aparece un vídeo nuevo. "
+            "O 20 minutos con un plan: sabes lo que toca y lo haces.\n\n"
+            "No te falta tiempo, te falta un plan.\n\n"
+            "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
+            "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
+            f"{HASH}")),
+        17: dict(guion=12, copy=(
+            "¿Por qué es tan importante que las mujeres entrenemos fuerza?\n\n"
+            "Para mantener la masa muscular, mejorar la salud ósea y conservar nuestra autonomía. "
+            "Sobre todo a partir de los 35-40 y en la transición a la menopausia.\n\n"
+            "Si nunca lo has hecho, comenta NIVEL0 y te enseño a empezar.\n\n"
+            f"#mujeres35 #menopausia {HASH}")),
     },
 }
 
