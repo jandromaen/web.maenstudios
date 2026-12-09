@@ -149,6 +149,7 @@ diapo("cocina", "Dos platos, de principio a fin", f'''<section id="cocina" data-
 </div>
 <div style="width:520px; flex:none;">
 <p class="label rise" style="--i:5;">Platos a confirmar</p>
+<p class="rise" style="font-family:var(--serif-it); font-size:26px; line-height:1.3; color:var(--cream); margin-top:10px; --i:5;">Los recomendados de esta temporada: aún no tenemos ni foto ni vídeo de ellos.</p>
 <div class="rise" style="margin-top:20px; display:flex; flex-direction:column; gap:22px; --i:6;">
 <div style="border-top:2px solid var(--gold); padding-top:18px;"><p style="font-family:var(--serif); font-size:34px; color:var(--cream);">Cordero al wok con cinco especias</p><p class="han" style="font-size:24px; color:var(--gold); letter-spacing:0.25em; margin-top:6px;">葱爆孜然羊肉</p><p style="font-size:22px; color:#C9BFAF; margin-top:6px;">Fuego, volteo y wok hei: el plato más visual.</p></div>
 <div style="border-top:2px solid var(--gold); padding-top:18px;"><p style="font-family:var(--serif); font-size:34px; color:var(--cream);">Hakao de cigala y alga nori</p><p class="han" style="font-size:24px; color:var(--gold); letter-spacing:0.25em; margin-top:6px;">紫菜鳌虾饺</p><p style="font-size:22px; color:#C9BFAF; margin-top:6px;">Masa, relleno y pliegue a mano.</p></div>
