@@ -108,8 +108,8 @@ H = [
     ("19:30", "Pilar 01 · Ambiente", "La sala vestida para las fiestas: mesas montadas, velas, el arce, la barra. Vídeo y foto.", "Sala aún vacía"),
     ("20:00", "Pilar 01 · Llegadas", "La entrada, el recibimiento y las primeras mesas. Arranca el time-lapse de la sala.", ""),
     ("20:30", "Pilar 02 · Celebrar", "Cócteles en barra, brindis y mesas de grupo. Vídeo y después foto.", ""),
-    ("21:00", "Suplemento · Guiño a la cocina", "Si hay ocasión, quince minutos desde el pase: platos saliendo, vapor, el fuego del wok.", "Opcional"),
-    ("21:15", "Pilar 03 · Servicio en vídeo", "Planos estáticos y con movimiento. Pato cortado en mesa, Mimi, el sumiller.", "Sala llena"),
+    ("21:00", "Suplemento · Guiño a la cocina", "Si hay ocasión, quince minutos desde fuera: la zona de dim sum, los cocineros al fuego y el pase.", "Opcional"),
+    ("21:15", "Pilar 03 · Servicio en vídeo", "Planos estáticos y con movimiento. Pato cortado en mesa, Mimi en sala, Marco con los vinos.", "Sala llena"),
     ("21:40", "Pilar 03 · Servicio en foto", "Ambiente, mesas, brindis y el equipo en acción.", ""),
     ("22:00", "Cierre", "Se recoge el time-lapse, últimas preguntas si el equipo puede, y recogida.", ""),
 ]
@@ -189,6 +189,34 @@ diapo("bloque-servicio", "Pilar 03 · Servicio y experiencia", f'''<section id="
 {foot("Don Lay", 704)}
 </section>''')
 
+# 9b · Pieza principal: rock and roll
+TOMAS = [
+    "Gente disfrutando: comiendo, riendo, hablando",
+    "Mimi llevando la sala: con clientes, con Nieves si está, con camareros y cocineros",
+    "Marco gestionando los vinos en bodega y explicándolos a clientes y compañeros",
+    "El pato laqueado cortándose",
+    "Camareros arriba y abajo",
+    "Clientes recibidos en la puerta y acompañados a la mesa",
+    "La zona de dim sum trabajando, desde fuera",
+    "Los cocineros cocinando, desde fuera",
+]
+lis = "".join(f'<li style="margin-bottom:12px;">{t}</li>' for t in TOMAS)
+diapo("rock-and-roll", "La pieza: rock and roll", f'''<section id="rock-and-roll" class="red" data-transition="fade">
+{icono("dong", 1340, 420, 600, 560)}
+<p class="eyebrow rise" style="--i:0;">Pilar 03 · La pieza principal</p>
+<div class="rule"></div>
+<h2 class="rise" style="--i:1;">Todo servicio, <i>rock and roll</i></h2>
+<p class="lead rise" style="width:1560px; margin-top:24px; --i:2;">Un reel hecho solo con tomas de servicio, al estilo de la <a href="https://www.instagram.com/reel/DdHHuzejSM3/" target="_blank" rel="noreferrer" style="color:var(--gold); text-decoration:underline;">referencia que nos han pasado</a>: música muy rápida, cortes rápidos y tomas en movimiento.</p>
+<div style="display:flex; gap:80px; margin-top:44px;">
+<div style="flex:1; min-width:0;">
+<p class="label rise" style="--i:3;">Tomas que no pueden faltar</p>
+<ul class="rise" style="margin-top:16px; padding-left:34px; font-size:26px; line-height:1.36; color:#F1E4DA; column-count:2; column-gap:64px; --i:4;">{lis}</ul>
+</div>
+</div>
+<div class="firma rise" style="width:1660px; margin-top:28px; box-sizing:border-box; --i:5;"><p class="label">En todos los recursos</p><p class="txt">Planos detalle, planos medios y planos generales.</p></div>
+{foot("Música rápida · cortes rápidos · tomas en movimiento")}
+</section>''')
+
 # 10 · Pilar 03 dos vídeos
 diapo("servicio-videos", "Dos vídeos de la noche", f'''<section id="servicio-videos" class="red" data-transition="fade">
 {icono("dong", 1340, 380, 600, 560)}
@@ -197,7 +225,7 @@ diapo("servicio-videos", "Dos vídeos de la noche", f'''<section id="servicio-vi
 <h2 class="rise" style="--i:1;">Dos vídeos, <i>dos ritmos</i></h2>
 <div class="cards" style="margin-top:56px; width:1660px;">
 <div class="card rise" style="--i:2;"><p class="num">A</p><h3>Estático y cinematográfico</h3><ul><li>Cámara fija en distintos puntos: entrada, barra, mesas, el pase</li><li>Planos largos y limpios, el servicio pasa por delante</li><li>El pato laqueado cortado en mesa por el chef</li><li>Time-lapse de la sala llenándose desde las 20:00</li></ul></div>
-<div class="card rise" style="--i:3;"><p class="num">B</p><h3>Dinámico y con movimiento</h3><ul><li>Gente brindando por las fiestas</li><li>Platos llegando al centro de la mesa</li><li>Mimi recomendando la carta</li><li>El sumiller sirviendo los vinos</li></ul></div>
+<div class="card rise" style="--i:3;"><p class="num">B</p><h3>Dinámico · rock and roll</h3><ul><li>Gente brindando por las fiestas</li><li>Platos llegando al centro de la mesa</li><li>Mimi llevando la sala</li><li>Marco con los vinos, de la bodega a la mesa</li></ul></div>
 </div>
 <div class="firma rise" style="width:1660px; margin-top:44px; box-sizing:border-box; --i:4;"><p class="label">Plano firma</p><p class="txt">El chef cortando el pato laqueado en mesa, con la sala llena detrás.</p></div>
 {foot("Servicio y experiencia")}
@@ -254,9 +282,9 @@ diapo("guino-cocina", "Un guiño a la cocina", f'''<section id="guino-cocina" cl
 <p class="eyebrow rise" style="--i:0;">Suplemento · 21:00 · Si hay ocasión</p>
 <div class="rule"></div>
 <h2 class="rise" style="--i:1;">Un guiño <i>a la cocina</i></h2>
-<p class="lead rise" style="margin-top:24px; --i:2;">Un extra, no un pilar. No grabamos la preparación de platos ni entramos a molestar: solo unos planos desde el pase, si el servicio lo permite, para que la historia tenga sentido de la cocina a la mesa.</p>
+<p class="lead rise" style="margin-top:24px; --i:2;">Un extra, no un pilar. No grabamos la preparación de platos ni entramos a molestar: solo tomas externas de la zona de dim sum y de los cocineros, si el servicio lo permite, para que la historia tenga sentido de la cocina a la mesa.</p>
 <div class="cards" style="margin-top:48px;">
-<div class="card rise" style="--i:3;"><h3>Qué grabamos</h3><ul><li>Platos saliendo del pase</li><li>El vapor de las vaporeras</li><li>El fuego del wok, de lejos</li></ul></div>
+<div class="card rise" style="--i:3;"><h3>Qué grabamos</h3><ul><li>La zona de dim sum trabajando</li><li>Los cocineros al fuego</li><li>Platos saliendo del pase</li></ul></div>
 <div class="card rise" style="--i:4;"><h3>Cómo</h3><ul><li>Desde fuera de la cocina</li><li>Sin pedir platos ni repeticiones</li><li>Con la luz que haya, sin foco</li></ul></div>
 </div>
 </div>
