@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Plan de producción de Flamenco de Leones
+
+   Usa el visor de Barkita (.bk) con el tema .bk--fdl: granate, crema y dorado
+   de la cuenta, Limelight (Google Fonts, la enlaza page.tsx) para los títulos
+   en lugar de Hatton, y Gill Sans con Lato de respaldo para el texto. El fondo
+   .tiles es el azulejo dibujado para las stories de Navidad.
+   ========================================================================== */
+
+.bk.bk--fdl { background: #1a0509; color: #f4ecde; }
+.bk--fdl .bk-hud { font-family: "Gill Sans", "Gill Sans MT", Lato, system-ui, sans-serif; }
+.bk--fdl .bk-marco { border-radius: 2px; }
+.bk--fdl .bk-hud-nav button { border-color: rgba(216, 180, 110, 0.4); }
+.bk--fdl .bk-progreso span { background: #d8b46e; }
+
+.bk--fdl .bk-lienzo section {
+  --bg: #2a0810;
+  --bg2: #3d0c17;
+  --card: #4a1220;
+  --ink: #f4ecde;
+  --mute: #cdb9a8;
+  --gold: #d8b46e;
+  --line: rgba(216, 180, 110, 0.35);
+  --title: Limelight, "Gill Sans", Georgia, serif;
+  --sans: "Gill Sans", "Gill Sans MT", Lato, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  padding: 112px 128px 140px;
+  font-family: var(--sans);
+}
+.bk--fdl .bk-lienzo section.alt { background: var(--bg2); }
+.bk--fdl .bk-lienzo section.crema { background: #f4ecde; color: #2a0810; }
+
+.bk--fdl .bk-lienzo h1,
+.bk--fdl .bk-lienzo h2,
+.bk--fdl .bk-lienzo h3 {
+  font-family: var(--title);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink);
+}
+.bk--fdl .bk-lienzo h1 { font-size: 136px; }
+.bk--fdl .bk-lienzo h2 { font-size: 84px; }
+.bk--fdl .bk-lienzo h3 { font-size: 40px; }
+.bk--fdl .bk-lienzo section.crema h2,
+.bk--fdl .bk-lienzo section.crema h3 { color: #2a0810; }
+
+.bk--fdl .bk-lienzo .eyebrow {
+  font-size: 24px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600;
+}
+.bk--fdl .bk-lienzo section.crema .eyebrow { color: #8a2a3c; }
+.bk--fdl .bk-lienzo .rule { width: 72px; border-top: 2px solid var(--gold); margin: 24px 0 36px; }
+.bk--fdl .bk-lienzo .lead { font-size: 32px; line-height: 1.45; color: var(--mute); }
+.bk--fdl .bk-lienzo .body { font-size: 27px; line-height: 1.5; color: var(--mute); }
+.bk--fdl .bk-lienzo .logo {
+  font-family: var(--title); font-size: 34px; line-height: 1.05; letter-spacing: 0.08em; color: var(--ink);
+}
+
+/* Azulejo de fondo */
+.bk--fdl .bk-lienzo .tiles {
+  position: absolute; inset: 0; background-size: 180px 180px; pointer-events: none;
+}
+
+/* Etiquetas */
+.bk--fdl .bk-lienzo .tags { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 26px; }
+.bk--fdl .bk-lienzo .tag {
+  font-size: 21px; border: 1px solid var(--line); border-radius: 99px; padding: 6px 20px;
+  color: var(--mute); white-space: nowrap; letter-spacing: 0.04em;
+}
+.bk--fdl .bk-lienzo .tag.date { border-color: var(--gold); color: var(--gold); }
+
+/* Lista de lo que necesitamos, con rombo dorado */
+.bk--fdl .bk-lienzo .need-t {
+  font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin: 30px 0 14px; font-weight: 600;
+}
+.bk--fdl .bk-lienzo ul.need { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.bk--fdl .bk-lienzo ul.need li { position: relative; padding-left: 34px; font-size: 26px; line-height: 1.38; color: var(--ink); }
+.bk--fdl .bk-lienzo ul.need li::before {
+  content: ""; position: absolute; left: 4px; top: 0.55em; width: 11px; height: 11px; background: var(--gold); transform: rotate(45deg);
+}
+
+/* Foto con marco fino */
+.bk--fdl .bk-lienzo .photo { object-fit: cover; border: 1px solid var(--line); }
+.bk--fdl .bk-lienzo .bn { filter: grayscale(1) contrast(1.08); }
+.bk--fdl .bk-lienzo .pie { font-size: 19px; color: var(--mute); margin-top: 12px; font-style: italic; }
+
+/* Palos */
+.bk--fdl .bk-lienzo .palos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+.bk--fdl .bk-lienzo .palo { border-top: 2px solid var(--gold); padding-top: 26px; }
+.bk--fdl .bk-lienzo .palo .pct { font-family: var(--title); font-size: 120px; line-height: 1; color: var(--gold); }
+.bk--fdl .bk-lienzo .palo h3 { font-size: 38px; margin-top: 18px; }
+.bk--fdl .bk-lienzo .palo p { font-size: 24px; line-height: 1.45; color: var(--mute); margin-top: 14px; }
+
+/* Tarjetas de carrusel */
+.bk--fdl .bk-lienzo .cars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.bk--fdl .bk-lienzo .car { background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.bk--fdl .bk-lienzo .car img { width: 100%; height: 360px; object-fit: cover; }
+.bk--fdl .bk-lienzo .car > div { padding: 26px 30px 30px; }
+.bk--fdl .bk-lienzo .car .k { font-size: 19px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+.bk--fdl .bk-lienzo .car h3 { font-size: 36px; margin: 10px 0 12px; }
+.bk--fdl .bk-lienzo .car p { font-size: 22px; line-height: 1.45; color: var(--mute); }
+
+/* Índice y calendario */
+.bk--fdl .bk-lienzo .col-t { font-family: var(--title); font-size: 34px; color: var(--gold); margin-bottom: 16px; }
+.bk--fdl .bk-lienzo .fila { display: flex; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); padding: 13px 0; font-size: 25px; }
+.bk--fdl .bk-lienzo .fila span { color: var(--mute); white-space: nowrap; }
+.bk--fdl .bk-lienzo .fila b { font-weight: 400; }
+.bk--fdl .bk-lienzo .semanas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-top: 2px solid var(--gold); }
+.bk--fdl .bk-lienzo .sem { padding: 26px 26px 0 0; border-right: 1px solid var(--line); margin-right: 26px; }
+.bk--fdl .bk-lienzo .sem:last-child { border-right: 0; margin-right: 0; }
+.bk--fdl .bk-lienzo .sem h3 { font-size: 32px; color: var(--gold); }
+.bk--fdl .bk-lienzo .sem ul { list-style: none; padding: 0; margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.bk--fdl .bk-lienzo .sem li { font-size: 23px; line-height: 1.35; }
+.bk--fdl .bk-lienzo .sem li span { display: block; color: var(--mute); font-size: 19px; }
+
+/* Imprescindibles */
+.bk--fdl .bk-lienzo .imp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 56px; }
+.bk--fdl .bk-lienzo .imp > div { border-top: 1px solid var(--line); padding-top: 22px; }
+.bk--fdl .bk-lienzo .imp h3 { font-size: 36px; }
+.bk--fdl .bk-lienzo .imp p { font-size: 23px; line-height: 1.45; color: var(--mute); margin-top: 10px; }
+
+/* Pie */
+.bk--fdl .bk-lienzo .foot {
+  position: absolute !important; left: 128px; right: 128px; bottom: 56px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 19px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mute);
+}
+.bk--fdl .bk-lienzo .foot .logo { font-size: 22px; letter-spacing: 0.08em; text-transform: none; color: var(--gold); }
+
+/* Entradas */
+@keyframes fdl-rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes fdl-fade { from { opacity: 0; } to { opacity: 1; } }
+.bk--fdl .bk-lienzo .rise { animation: fdl-rise 700ms cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+.bk--fdl .bk-lienzo .fade { animation: fdl-fade 1200ms ease both; animation-delay: calc(var(--i, 0) * 110ms); }
+@media (prefers-reduced-motion: reduce) {
+  .bk--fdl .bk-lienzo .rise,
+  .bk--fdl .bk-lienzo .fade { animation: none; }
+}
