@@ -46,6 +46,12 @@ export type ServiceLanding = {
   clientsIntro: string;
   faqs: { q: string; a: string }[];
   formTitle: string;
+  /**
+   * Artículo del blog que responde a la búsqueda informativa de la que parte
+   * esta landing comercial. Opcional: solo cuando existe un post que encaja
+   * de verdad, no uno genérico.
+   */
+  relatedPost?: { slug: string; label: string };
 };
 
 export const serviceLandings: ServiceLanding[] = [
@@ -167,6 +173,10 @@ export const serviceLandings: ServiceLanding[] = [
       },
     ],
     formTitle: "Cuéntanos qué necesitas rodar",
+    relatedPost: {
+      slug: "preparar-local-dia-de-rodaje",
+      label: "Cómo preparar tu negocio para un día de rodaje",
+    },
   },
 
   {

@@ -762,6 +762,7 @@ export const posts: Post[] = [
       "Checklist para que una jornada de grabación en tu local salga bien: qué preparar, cuándo grabar, qué necesita el equipo y cómo sacar contenido para semanas.",
     category: "Producción",
     date: "2026-08-06",
+    updated: "2026-12-10",
     readingMinutes: 5,
     keywords: [
       "día de rodaje contenido",
@@ -771,10 +772,14 @@ export const posts: Post[] = [
     ],
     excerpt:
       "Una jornada bien preparada da material para un mes. Una improvisada da tres vídeos y un mal recuerdo. Esta es nuestra checklist.",
+    relatedLanding: {
+      href: "/productora-audiovisual-barcelona",
+      label: "Ver productora audiovisual en Barcelona",
+    },
     content: [
       {
         type: "p",
-        text: "El día de rodaje es donde se decide casi todo. Si llega bien preparado, salen de él tres o cuatro semanas de contenido; si se improvisa, se va la mañana en resolver cosas que se podían haber previsto por WhatsApp. Esto es lo que pedimos a nuestros clientes antes de cada jornada.",
+        text: "Un día de rodaje de contenido es la jornada en la que se graba, por bloques, el material de fotos y vídeo que después alimenta varias semanas de publicaciones en redes: no se improvisa sobre la marcha, se planifica antes para aprovechar cada hora. El día de rodaje es donde se decide casi todo: si llega bien preparado, salen de él tres o cuatro semanas de contenido; si se improvisa, se va la mañana en resolver cosas que se podían haber previsto por WhatsApp. Esto es lo que pedimos a nuestros clientes antes de cada jornada.",
       },
       { type: "h2", text: "Antes del rodaje" },
       {
@@ -807,6 +812,24 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "Rodamos en Barcelona y Madrid cada semana. Si quieres ver cómo sería una jornada en tu local, escríbenos.",
+      },
+    ],
+    faq: [
+      {
+        q: "¿Qué es un día de rodaje de contenido?",
+        a: "Es la jornada en la que se graba, por bloques, el material de fotos y vídeo que luego se monta y se publica durante varias semanas. No es grabar una pieza suelta: es aprovechar una sola visita para dejar producto, proceso, ambiente y recursos sueltos listos para todo el calendario.",
+      },
+      {
+        q: "¿Qué tengo que tener listo en mi negocio antes del rodaje?",
+        a: "Sobre todo: elegir la franja con menos afluencia, avisar al equipo de quién sale a cámara, tener el producto en buen estado, revisar el espacio (orden, luz natural, enchufes) y tener claro qué se puede mostrar y qué no.",
+      },
+      {
+        q: "¿Qué necesita el equipo de grabación al llegar a mi local?",
+        a: "Poca cosa, pero importa: un sitio donde dejar el material, acceso a corriente y alguien del negocio disponible para decisiones rápidas, como mover una mesa o abrir una persiana sin tener que esperar.",
+      },
+      {
+        q: "¿Qué pasa con el material después del día de rodaje?",
+        a: "No se queda parado: empieza el montaje por lotes y las piezas se entregan con una cadencia acordada, no todas de golpe, para que la publicación siga un calendario y se pueda dar más recorrido a lo que mejor funcione.",
       },
     ],
   },

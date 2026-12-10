@@ -282,6 +282,14 @@ export default function ServiceLanding({
                   {l.metaTitle}
                 </Link>
               ))}
+              {landing.relatedPost ? (
+                <Link
+                  className="btn btn-ghost"
+                  href={`/blog/${landing.relatedPost.slug}`}
+                >
+                  {landing.relatedPost.label}
+                </Link>
+              ) : null}
             </div>
           </div>
         </section>
