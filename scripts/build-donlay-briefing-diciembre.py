@@ -172,8 +172,9 @@ diapo("celebrar", "Pilar 02 · Celebrar", f'''<section id="celebrar" data-transi
 </div>
 </div>
 <div style="display:flex; gap:20px; flex:none;">
-{foto("compartir-3.jpg", "Referencia: brindis con cócteles sobre una mesa llena de dim sum", "width:300px; height:600px;", 5)}
-{video("noche-coctel", "Vídeo de referencia: bartender preparando un cóctel en barra", "width:300px; height:600px; margin-top:80px;", 6)}
+{foto("compartir-3.jpg", "Referencia: brindis con cócteles sobre una mesa llena de dim sum", "width:250px; height:500px;", 5)}
+{video("noche-coctel", "Vídeo de referencia: bartender preparando un cóctel en barra", "width:250px; height:500px; margin-top:70px;", 6)}
+{video("noche-barra", "Vídeo de referencia: barra de noche con luz cálida, lámparas y clientes", "width:250px; height:500px; margin-top:140px;", 7)}
 </div>
 </div>
 {foot("Navidad y fin de año")}
