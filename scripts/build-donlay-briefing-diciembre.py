@@ -58,7 +58,7 @@ diapo("cover", "Portada", f'''<section id="cover" class="deep" data-transition="
 <img class="fade" src="{P}wordmark.png" alt="Don Lay 東來" style="position:relative; width:900px; height:77px; object-fit:contain; --i:2;">
 <div class="rule" style="position:relative; margin:56px auto 40px;"></div>
 <p class="rise" style="position:relative; font-family:var(--serif); font-size:56px; color:var(--cream); --i:4;">Briefing de rodaje · <i style="color:var(--gold);">Cobertura nocturna</i></p>
-<p class="rise lead" style="position:relative; margin-top:20px; --i:5;">Viernes 11 de diciembre · 19:00 a 22:00 · Cocina, barra y servicio de cenas</p>
+<p class="rise lead" style="position:relative; margin-top:20px; --i:5;">Viernes 11 de diciembre · 19:00 a 22:00 · Ambiente, servicio y celebración</p>
 <p style="position:absolute; left:128px; bottom:72px; width:600px; text-align:left; font-size:24px; color:#8C857A;">@donlayrestaurante</p>
 <p style="position:absolute; left:1192px; bottom:72px; width:600px; text-align:right; font-family:var(--serif-it); font-size:28px; color:var(--gold);">Don Lay, de noche</p>
 </section>''')
@@ -69,11 +69,11 @@ diapo("enfoque", "Don Lay, de noche", f'''<section id="enfoque" class="red" data
 <p class="eyebrow rise" style="--i:0;">Cobertura nocturna · Enfoque</p>
 <div class="rule"></div>
 <h2 class="rise" style="--i:1;">Don Lay, <i>de noche</i></h2>
-<p class="lead rise" style="width:1240px; margin-top:32px; --i:2;">Hasta ahora siempre hemos grabado en horario de comidas. Esta vez entramos en el servicio de cenas: el foco está en la experiencia completa, el ambiente de la sala llena y el ritmo de la noche, más que en el plato aislado.</p>
+<p class="lead rise" style="width:1240px; margin-top:32px; --i:2;">Por primera vez grabamos el servicio de cenas. El foco está en el ambiente nocturno y en el momento de celebrar: las cenas de Navidad, los brindis y la llegada de fin de año. La cocina no se interrumpe: solo un breve guiño desde fuera.</p>
 <div class="cards" style="margin-top:72px;">
-<div class="card rise" style="--i:3;"><p class="num">01</p><h3>Cocina</h3><p class="txt">El proceso íntegro de dos platos, del producto fresco al emplatado, antes de que empiece el servicio.</p></div>
-<div class="card rise" style="--i:4;"><p class="num">02</p><h3>Barra</h3><p class="txt">La propuesta líquida: cócteles en preparación y servidos, mezclados con el movimiento de la noche.</p></div>
-<div class="card rise" style="--i:5;"><p class="num">03</p><h3>Servicio y experiencia</h3><p class="txt">La sala llenándose, el equipo atendiendo, el pato cortado en mesa y los brindis.</p></div>
+<div class="card rise" style="--i:3;"><p class="num">01</p><h3>Ambiente</h3><p class="txt">La sala vestida para las fiestas y la llegada de los primeros clientes.</p></div>
+<div class="card rise" style="--i:4;"><p class="num">02</p><h3>Celebrar</h3><p class="txt">Cócteles, brindis y mesas de grupo: el espíritu de Navidad y fin de año.</p></div>
+<div class="card rise" style="--i:5;"><p class="num">03</p><h3>Servicio y experiencia</h3><p class="txt">La sala llena, el equipo atendiendo y el pato cortado en mesa.</p></div>
 </div>
 {foot("Maen Studios × Don Lay")}
 </section>''')
@@ -91,8 +91,9 @@ diapo("ficha", "La sesión", f'''<section id="ficha" class="paper" data-transiti
 {fila("Horario", "Llegada a las 19:00 · Rodaje de 19:30 a 22:00")}
 {fila("Lugar", "Don Lay · Calle de Castelló 117, Madrid")}
 {fila("Formato", "Vídeo y foto en paralelo")}
-{fila("Para qué", "Reels de la experiencia nocturna, carruseles, un time-lapse de la sala y testimonios del equipo")}
-{fila("Regla de oro", "No interrumpir el servicio en ningún momento")}
+{fila("Tono", "Celebrar las fiestas: cenas de Navidad, brindis y fin de año")}
+{fila("Para qué", "Reels de la experiencia nocturna, carruseles, un time-lapse de la sala y la voz del equipo")}
+{fila("Regla de oro", "No interrumpir el servicio ni la cocina")}
 </table>
 </div>
 <img class="photo rise" src="{P}donlay-sala-lamparas.jpg" alt="La sala de Don Lay con sus lámparas de globo, montada para el servicio" style="width:560px; height:760px; --i:3;">
@@ -102,18 +103,19 @@ diapo("ficha", "La sesión", f'''<section id="ficha" class="paper" data-transiti
 
 # 4 · Planning por horas
 H = [
-    ("19:00", "Llegada y montaje", "Reconocimiento del espacio, luz y sonido. Set y foco en cocina. Repaso rápido con cocina y sala: platos, reservas y la mesa del pato.", ""),
-    ("19:15", "Primeras preguntas al equipo", "Preguntas breves, solo voz, con micrófono al móvil. Seguirán surgiendo durante la noche cuando haya ocasión.", "Sin interrumpir"),
-    ("19:30", "Pilar 01 · Cocina en vídeo", "Los dos platos, de principio a fin. Cámara fija en trípode para clips acelerados.", "45 min"),
-    ("20:15", "Pilar 01 · Cocina en foto", "Maestros del wok y del dim sum, ingredientes, texturas y momentos entre cocineros. Se retira el foco.", "Fuera de cocina a las 20:30"),
-    ("20:30", "Pilar 02 · Barra", "Cócteles en vídeo y después en foto. Primeros clientes con su copa.", "Arranca el time-lapse de sala"),
-    ("21:00", "Pilar 03 · Servicio en vídeo", "Planos estáticos y planos con movimiento. Pato laqueado cortado en mesa.", "Sala llena"),
-    ("21:30", "Pilar 03 · Servicio en foto", "Ambiente, mesas, brindis y el equipo en acción.", ""),
+    ("19:00", "Llegada y montaje", "Reconocimiento del espacio, luz y sonido. Repaso rápido con sala: reservas, mesas de grupo y la mesa del pato.", ""),
+    ("19:15", "Primeras preguntas al equipo", "Preguntas breves, solo voz, con micrófono al móvil. Seguirán surgiendo durante la noche.", "Sin interrumpir"),
+    ("19:30", "Pilar 01 · Ambiente", "La sala vestida para las fiestas: mesas montadas, velas, el arce, la barra. Vídeo y foto.", "Sala aún vacía"),
+    ("20:00", "Pilar 01 · Llegadas", "La entrada, el recibimiento y las primeras mesas. Arranca el time-lapse de la sala.", ""),
+    ("20:30", "Pilar 02 · Celebrar", "Cócteles en barra, brindis y mesas de grupo. Vídeo y después foto.", ""),
+    ("21:00", "Suplemento · Guiño a la cocina", "Si hay ocasión, quince minutos desde el pase: platos saliendo, vapor, el fuego del wok.", "Opcional"),
+    ("21:15", "Pilar 03 · Servicio en vídeo", "Planos estáticos y con movimiento. Pato cortado en mesa, Mimi, el sumiller.", "Sala llena"),
+    ("21:40", "Pilar 03 · Servicio en foto", "Ambiente, mesas, brindis y el equipo en acción.", ""),
     ("22:00", "Cierre", "Se recoge el time-lapse, últimas preguntas si el equipo puede, y recogida.", ""),
 ]
 filas = "".join(
-    f'<tr class="rise" style="--i:{n + 2};"><td style="width:150px; font-family:var(--serif); font-size:34px; color:var(--gold); vertical-align:top; padding-top:12px; padding-bottom:12px;">{h}</td>'
-    f'<td style="vertical-align:top; padding-top:12px; padding-bottom:12px;"><p style="font-family:var(--serif); font-size:28px; color:var(--cream); line-height:1.15;">{t}</p>'
+    f'<tr class="rise" style="--i:{n + 2};"><td style="width:150px; font-family:var(--serif); font-size:34px; color:var(--gold); vertical-align:top; padding-top:9px; padding-bottom:9px;">{h}</td>'
+    f'<td style="vertical-align:top; padding-top:9px; padding-bottom:9px;"><p style="font-family:var(--serif); font-size:28px; color:var(--cream); line-height:1.15;">{t}</p>'
     f'<p style="font-size:21px; line-height:1.35; margin-top:4px;">{d}</p></td>'
     f'<td style="width:300px; text-align:right; vertical-align:top; padding-top:16px; font-size:18px; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);">{x}</td></tr>'
     for n, (h, t, d, x) in enumerate(H))
@@ -124,84 +126,63 @@ diapo("horario", "Planning por horas", f'''<section id="horario" data-transition
 </section>''')
 
 # 5 · Bloque Pilar 01
-diapo("bloque-cocina", "Pilar 01 · Cocina", f'''<section id="bloque-cocina" class="deep" data-transition="fade" style="display:flex; flex-direction:column; justify-content:center;">
-<img class="photo" src="{P}donlay-wok-fuego.jpg" alt="El maestro del wok de Don Lay en su estación, con la llama encendida" style="position:absolute; left:960px; top:0px; width:960px; height:1080px;">
+diapo("bloque-ambiente", "Pilar 01 · Ambiente", f'''<section id="bloque-ambiente" class="deep" data-transition="fade" style="display:flex; flex-direction:column; justify-content:center;">
+<img class="photo" src="{P}donlay-arbol-rojo.jpg" alt="El arce rojo de Don Lay sobre la barra, con la luz cálida de la noche" style="position:absolute; left:960px; top:0px; width:960px; height:1080px;">
 <p class="eyebrow rise" style="--i:0;">Pilar 01 · 19:30 – 20:30</p>
 <div class="rule"></div>
-<h1 class="rise" style="--i:1;">Cocina</h1>
-<p class="lead rise" style="width:700px; margin-top:32px; --i:2;">Dos platos contados de principio a fin, antes de que la cocina entre en el ritmo del servicio.</p>
+<h1 class="rise" style="--i:1;">Ambiente</h1>
+<p class="lead rise" style="width:700px; margin-top:32px; --i:2;">Don Lay vestido para las fiestas, antes y durante la llegada de los primeros clientes.</p>
 {foot("Don Lay", 704)}
 </section>''')
 
 # 6 · Pilar 01 detalle
-diapo("cocina", "Dos platos, de principio a fin", f'''<section id="cocina" data-transition="fade">
+diapo("ambiente", "La sala, lista para celebrar", f'''<section id="ambiente" data-transition="fade">
 {icono("chuan", 1280, 300)}
 <div style="display:flex; gap:72px; align-items:flex-start;">
 <div style="flex:1; min-width:0;">
-<p class="eyebrow rise" style="--i:0;">Pilar 01 · Cocina</p>
+<p class="eyebrow rise" style="--i:0;">Pilar 01 · Ambiente</p>
 <div class="rule"></div>
-<h2 class="rise" style="--i:1;">Dos platos, <i>de principio a fin</i></h2>
-<p class="lead rise" style="margin-top:24px; --i:2;">Grabamos el proceso entero de dos platos de las nuevas sugerencias de temporada: del producto fresco al plato montado, cada paso bien grabado para enseñarlo tal cual es.</p>
+<h2 class="rise" style="--i:1;">La sala, <i>lista para celebrar</i></h2>
+<p class="lead rise" style="margin-top:24px; --i:2;">Aprovechamos la media hora con la sala vacía para los planos de detalle, y luego contamos cómo se va llenando.</p>
 <div class="cards" style="margin-top:48px;">
-<div class="card rise" style="--i:3;"><h3>19:30 · Vídeo</h3><ul><li>El proceso completo de cada plato</li><li>Cámara fija en trípode para clips acelerados en posproducción</li><li>Foco en cocina, solo hasta las 20:30</li><li>Sonido real: el fuego, el wok, el cuchillo</li></ul></div>
-<div class="card rise" style="--i:4;"><h3>20:15 · Foto</h3><ul><li>Maestros del wok y del dim sum</li><li>Ingredientes y texturas en detalle</li><li>Momentos genuinos entre cocineros</li><li>Material para carruseles</li></ul></div>
+<div class="card rise" style="--i:3;"><h3>19:30 · Sala vacía</h3><ul><li>Decoración de fiestas y luz de noche</li><li>Mesas montadas, copas y velas</li><li>El arce rojo y la barra</li><li>Planos fijos para el vídeo estático</li></ul></div>
+<div class="card rise" style="--i:4;"><h3>20:00 · Llegadas</h3><ul><li>La puerta y el recibimiento</li><li>Abrigos, primeras copas, primeras mesas</li><li>Arranca el time-lapse de la sala</li><li>Fotos de ambiente general</li></ul></div>
 </div>
 </div>
-<div style="width:520px; flex:none;">
-<p class="label rise" style="--i:5;">Platos a confirmar</p>
-<p class="rise" style="font-family:var(--serif-it); font-size:26px; line-height:1.3; color:var(--cream); margin-top:10px; --i:5;">Los recomendados de esta temporada: aún no tenemos ni foto ni vídeo de ellos.</p>
-<div class="rise" style="margin-top:20px; display:flex; flex-direction:column; gap:22px; --i:6;">
-<div style="border-top:2px solid var(--gold); padding-top:18px;"><p style="font-family:var(--serif); font-size:34px; color:var(--cream);">Cordero al wok con cinco especias</p><p class="han" style="font-size:24px; color:var(--gold); letter-spacing:0.25em; margin-top:6px;">葱爆孜然羊肉</p><p style="font-size:22px; color:#C9BFAF; margin-top:6px;">Fuego, volteo y wok hei: el plato más visual.</p></div>
-<div style="border-top:2px solid var(--gold); padding-top:18px;"><p style="font-family:var(--serif); font-size:34px; color:var(--cream);">Hakao de cigala y alga nori</p><p class="han" style="font-size:24px; color:var(--gold); letter-spacing:0.25em; margin-top:6px;">紫菜鳌虾饺</p><p style="font-size:22px; color:#C9BFAF; margin-top:6px;">Masa, relleno y pliegue a mano.</p></div>
-<div style="border-top:2px solid rgba(212,189,143,0.4); padding-top:18px;"><p style="font-family:var(--serif); font-size:30px; color:#C9BFAF;">Alternativa: cazuela de Black Angus al estilo Sichuan</p><p class="han" style="font-size:22px; color:var(--gold); letter-spacing:0.25em; margin-top:6px;">水煮安格斯牛肉</p></div>
+<div style="display:flex; gap:20px; flex:none;">
+{foto("navidad-velas.jpg", "Mesa de Don Lay con velas y detalles navideños", "width:300px; height:600px;", 5)}
+{foto("donlay-sala-reservado.jpg", "El reservado de Don Lay, montado para una celebración", "width:300px; height:600px; margin-top:80px;", 6)}
 </div>
 </div>
-</div>
-{foot("Del producto fresco al plato montado")}
+{foot("Antes y durante la llegada")}
 </section>''')
 
-# 7 · Pilar 01 referencias
-diapo("cocina-ref", "Paso a paso", f'''<section id="cocina-ref" class="deep" data-transition="fade">
-<p class="eyebrow rise" style="--i:0;">Pilar 01 · Referencia visual</p>
-<div class="rule"></div>
-<h2 class="rise" style="--i:1;">Cada paso, <i>un plano</i></h2>
-<div style="display:grid; grid-template-columns:repeat(5, 312px); gap:24px; margin-top:48px;">
-{video("noche-cocina", "Vídeo de referencia: elaboración de un plato paso a paso en cocina", "width:312px; height:420px;", 2)}
-{foto("paso-producto.jpg", "Referencia: cocinero preparando lomos de pescado sobre la tabla", "width:312px; height:420px;", 3)}
-{foto("wok-paso-5.jpg", "Referencia: ingredientes en el aire durante el volteo del wok", "width:312px; height:420px;", 4)}
-{foto("paso-sazonar.jpg", "Referencia: mano sazonando una sartén al fuego", "width:312px; height:420px;", 5)}
-{foto("paso-pase.jpg", "Referencia: emplatado en el pase, bajo la lámpara de calor", "width:312px; height:420px;", 6)}
-</div>
-<p class="body rise" style="margin-top:32px; width:1500px; --i:7;">El primer clip es la referencia: el plato paso a paso, con planos limpios y cámara fija. Producto · mise en place · fuego o vapor · punto final · emplatado.</p>
-{foot("Referencias de estilo, no de plato")}
-</section>''')
-
-# 8 · Pilar 02 cócteles
-diapo("barra", "Pilar 02 · La barra", f'''<section id="barra" data-transition="fade">
+# 8 · Pilar 02 celebrar
+diapo("celebrar", "Pilar 02 · Celebrar", f'''<section id="celebrar" data-transition="fade">
 {icono("jia", 1300, 340)}
 <div style="display:flex; gap:72px; align-items:flex-start;">
 <div style="flex:1; min-width:0;">
 <p class="eyebrow rise" style="--i:0;">Pilar 02 · 20:30 – 21:00</p>
 <div class="rule"></div>
-<h2 class="rise" style="--i:1;">La barra, <i>en plena noche</i></h2>
-<p class="lead rise" style="margin-top:24px; --i:2;">La preparación del cóctel al que el equipo quiera dar más protagonismo, al ritmo de la barra. Primero en vídeo y después en foto.</p>
+<h2 class="rise" style="--i:1;">Celebrar, <i>en plena noche</i></h2>
+<p class="lead rise" style="margin-top:24px; --i:2;">El momento fiestas: cenas de Navidad, grupos y la cuenta atrás hacia fin de año. La barra nos apoya con el cóctel: primero en vídeo y después en foto.</p>
 <div class="cards" style="margin-top:48px;">
-<div class="card rise" style="--i:3;"><h3>Cómo lo grabamos</h3><ul><li>Partes de la preparación, sin necesidad de ir paso a paso</li><li>Mezclado con el ajetreo del servicio</li></ul></div>
-<div class="card rise" style="--i:4;"><h3>Momentos clave</h3><ul><li>El cóctel servido en mesa o en barra</li><li>Un cliente con su copa</li><li>El primer brindis de la noche</li></ul></div>
+<div class="card rise" style="--i:3;"><h3>En la barra</h3><ul><li>El bartender prepara el cóctel que quieran destacar</li><li>Copas servidas en barra y en mesa</li></ul></div>
+<div class="card rise" style="--i:4;"><h3>En la mesa</h3><ul><li>Brindis y copas en alto</li><li>Mesas de grupo y cenas de empresa</li><li>Risas y platos al centro</li></ul></div>
 </div>
 </div>
 <div style="display:flex; gap:20px; flex:none;">
-{foto("donlay-bar-arbol.jpg", "La barra de Don Lay bajo el arce rojo, con el bartender preparando un cóctel", "width:300px; height:600px;", 5)}
+{foto("compartir-3.jpg", "Referencia: brindis con cócteles sobre una mesa llena de dim sum", "width:300px; height:600px;", 5)}
 {video("noche-coctel", "Vídeo de referencia: bartender preparando un cóctel en barra", "width:300px; height:600px; margin-top:80px;", 6)}
 </div>
 </div>
-{foot("Propuesta líquida · Vídeo y foto")}
+{foot("Navidad y fin de año")}
 </section>''')
 
 # 9 · Bloque Pilar 03
 diapo("bloque-servicio", "Pilar 03 · Servicio y experiencia", f'''<section id="bloque-servicio" class="deep" data-transition="fade" style="display:flex; flex-direction:column; justify-content:center;">
 <img class="photo" src="{P}carrusel-1.jpg" alt="Referencia: sala llena de comensales de noche, vista desde arriba" style="position:absolute; left:960px; top:0px; width:960px; height:1080px;">
-<p class="eyebrow rise" style="--i:0;">Pilar 03 · 21:00 – 22:00</p>
+<p class="eyebrow rise" style="--i:0;">Pilar 03 · 21:15 – 22:00</p>
 <div class="rule"></div>
 <h1 class="rise" style="font-size:120px; --i:1;">Servicio<br>y <i>experiencia</i></h1>
 <p class="lead rise" style="width:700px; margin-top:32px; --i:2;">Lo más importante de la noche: la sala llena, el equipo atendiendo y el ambiente nocturno de Don Lay.</p>
@@ -215,8 +196,8 @@ diapo("servicio-videos", "Dos vídeos de la noche", f'''<section id="servicio-vi
 <div class="rule"></div>
 <h2 class="rise" style="--i:1;">Dos vídeos, <i>dos ritmos</i></h2>
 <div class="cards" style="margin-top:56px; width:1660px;">
-<div class="card rise" style="--i:2;"><p class="num">A</p><h3>Estático y cinematográfico</h3><ul><li>Cámara fija en distintos puntos: cocina, entrada, mesas, barra</li><li>Planos largos y limpios, el servicio pasa por delante</li><li>El pato laqueado cortado en mesa por el chef</li><li>Time-lapse de la sala llenándose desde las 20:30</li></ul></div>
-<div class="card rise" style="--i:3;"><p class="num">B</p><h3>Dinámico y con movimiento</h3><ul><li>Clips cortos y rápidos de la gastronomía</li><li>Gente brindando, platos llegando al centro</li><li>Mimi recomendando la carta</li><li>El sumiller sirviendo los vinos</li></ul></div>
+<div class="card rise" style="--i:2;"><p class="num">A</p><h3>Estático y cinematográfico</h3><ul><li>Cámara fija en distintos puntos: entrada, barra, mesas, el pase</li><li>Planos largos y limpios, el servicio pasa por delante</li><li>El pato laqueado cortado en mesa por el chef</li><li>Time-lapse de la sala llenándose desde las 20:00</li></ul></div>
+<div class="card rise" style="--i:3;"><p class="num">B</p><h3>Dinámico y con movimiento</h3><ul><li>Gente brindando por las fiestas</li><li>Platos llegando al centro de la mesa</li><li>Mimi recomendando la carta</li><li>El sumiller sirviendo los vinos</li></ul></div>
 </div>
 <div class="firma rise" style="width:1660px; margin-top:44px; box-sizing:border-box; --i:4;"><p class="label">Plano firma</p><p class="txt">El chef cortando el pato laqueado en mesa, con la sala llena detrás.</p></div>
 {foot("Servicio y experiencia")}
@@ -231,7 +212,7 @@ diapo("servicio-referencias", "Los vídeos de referencia", f'''<section id="serv
 <div class="rule"></div>
 <h2 class="rise" style="font-size:72px; --i:1;">Así queremos <i>que se vea</i></h2>
 <div style="margin-top:36px; display:flex; flex-direction:column; gap:28px;">
-<div class="rise" style="border-top:2px solid var(--gold); padding-top:22px; --i:2;"><p class="num" style="font-family:var(--serif); font-size:44px; color:var(--gold);">A</p><h3 style="font-size:40px;">Estático y cinematográfico</h3><p class="body" style="margin-top:10px;">Cámara quieta, el restaurante en movimiento delante: la entrada, la cocina, la sala, el producto.</p></div>
+<div class="rise" style="border-top:2px solid var(--gold); padding-top:22px; --i:2;"><p class="num" style="font-family:var(--serif); font-size:44px; color:var(--gold);">A</p><h3 style="font-size:40px;">Estático y cinematográfico</h3><p class="body" style="margin-top:10px;">Cámara quieta, el restaurante en movimiento delante: la entrada, el pase, la sala, las mesas.</p></div>
 <div class="rise" style="border-top:2px solid var(--gold); padding-top:22px; --i:3;"><p class="num" style="font-family:var(--serif); font-size:44px; color:var(--gold);">B</p><h3 style="font-size:40px;">Dinámico · el vídeo de Don Lay</h3><p class="body" style="margin-top:10px;">El vídeo nocturno que publicó Don Lay y que funcionó muy bien. Es el estilo que seguimos: ritmo, clips cortos, la barra, el vino y el equipo.</p></div>
 </div>
 </div>
@@ -251,7 +232,7 @@ diapo("servicio-ref", "El estilo de la noche", f'''<section id="servicio-ref" cl
 <div class="rule"></div>
 <h2 class="rise" style="font-size:76px; --i:1;">Luz cálida, <i>sala viva</i></h2>
 <p class="lead rise" style="margin-top:28px; --i:2;">Mesas llenas, manos, copas y el movimiento real del servicio, sin posados.</p>
-<p class="label rise" style="margin-top:40px; --i:3;">Foto · 21:30</p>
+<p class="label rise" style="margin-top:40px; --i:3;">Foto · 21:40</p>
 <p class="body rise" style="margin-top:12px; --i:4;">La misma dinámica que en vídeo, buscando momentos que muestren fielmente el ambiente.</p>
 </div>
 <div style="display:grid; grid-template-columns:repeat(3, 330px); gap:20px;">
@@ -264,6 +245,27 @@ diapo("servicio-ref", "El estilo de la noche", f'''<section id="servicio-ref" cl
 </div>
 </div>
 {foot("Referencias de ambiente")}
+</section>''')
+
+# 11b · Guiño a la cocina
+diapo("guino-cocina", "Un guiño a la cocina", f'''<section id="guino-cocina" class="deep" data-transition="fade">
+<div style="display:flex; gap:72px; align-items:flex-start;">
+<div style="flex:1; min-width:0;">
+<p class="eyebrow rise" style="--i:0;">Suplemento · 21:00 · Si hay ocasión</p>
+<div class="rule"></div>
+<h2 class="rise" style="--i:1;">Un guiño <i>a la cocina</i></h2>
+<p class="lead rise" style="margin-top:24px; --i:2;">Un extra, no un pilar. No grabamos la preparación de platos ni entramos a molestar: solo unos planos desde el pase, si el servicio lo permite, para que la historia tenga sentido de la cocina a la mesa.</p>
+<div class="cards" style="margin-top:48px;">
+<div class="card rise" style="--i:3;"><h3>Qué grabamos</h3><ul><li>Platos saliendo del pase</li><li>El vapor de las vaporeras</li><li>El fuego del wok, de lejos</li></ul></div>
+<div class="card rise" style="--i:4;"><h3>Cómo</h3><ul><li>Desde fuera de la cocina</li><li>Sin pedir platos ni repeticiones</li><li>Con la luz que haya, sin foco</li></ul></div>
+</div>
+</div>
+<div style="display:flex; gap:20px; flex:none;">
+{foto("paso-pase.jpg", "Referencia: platos en el pase bajo la lámpara de calor", "width:300px; height:600px;", 5)}
+{foto("donlay-wok-fuego.jpg", "El maestro del wok de Don Lay con la llama encendida", "width:300px; height:600px; margin-top:80px;", 6)}
+</div>
+</div>
+{foot("De la cocina a la mesa")}
 </section>''')
 
 # 12 · Testimonios
@@ -282,9 +284,9 @@ diapo("testimonios", "La noche, contada por el equipo", f'''<section id="testimo
 <p class="label rise" style="--i:4;">Preguntas de este estilo</p>
 <ol class="rise" style="margin-top:12px; padding-left:40px; font-size:25px; line-height:1.4; color:#3A3631; --i:5;">
 <li style="margin-bottom:6px;">¿Qué es lo que más destacas del servicio de Don Lay?</li>
-<li style="margin-bottom:6px;">¿Qué plato recomiendas para una primera cena en Don Lay?</li>
+<li style="margin-bottom:6px;">¿Qué es lo que más se celebra en Don Lay en estas fechas?</li>
 <li style="margin-bottom:6px;">¿Qué es lo que más disfrutan los clientes?</li>
-<li>¿Qué tiene de especial cenar en Don Lay en Navidad?</li>
+<li>¿Cómo se vive la llegada de fin de año en Don Lay?</li>
 </ol>
 </div>
 </div>
