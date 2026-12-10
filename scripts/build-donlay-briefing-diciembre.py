@@ -239,15 +239,16 @@ diapo("servicio-referencias", "Los vídeos de referencia", f'''<section id="serv
 <div style="flex:1; min-width:0;">
 <p class="eyebrow rise" style="--i:0;">Pilar 03 · Referencias en vídeo</p>
 <div class="rule"></div>
-<h2 class="rise" style="font-size:72px; --i:1;">Así queremos <i>que se vea</i></h2>
+<h2 class="rise" style="font-size:58px; white-space:nowrap; --i:1;">Así queremos <i>que se vea</i></h2>
 <div style="margin-top:36px; display:flex; flex-direction:column; gap:28px;">
 <div class="rise" style="border-top:2px solid var(--gold); padding-top:22px; --i:2;"><p class="num" style="font-family:var(--serif); font-size:44px; color:var(--gold);">A</p><h3 style="font-size:40px;">Estático y cinematográfico</h3><p class="body" style="margin-top:10px;">Cámara quieta, el restaurante en movimiento delante: la entrada, el pase, la sala, las mesas.</p></div>
-<div class="rise" style="border-top:2px solid var(--gold); padding-top:22px; --i:3;"><p class="num" style="font-family:var(--serif); font-size:44px; color:var(--gold);">B</p><h3 style="font-size:40px;">Dinámico · el vídeo de Don Lay</h3><p class="body" style="margin-top:10px;">El vídeo nocturno que publicó Don Lay y que funcionó muy bien. Es el estilo que seguimos: ritmo, clips cortos, la barra, el vino y el equipo.</p></div>
+<div class="rise" style="border-top:2px solid var(--gold); padding-top:22px; --i:3;"><p class="num" style="font-family:var(--serif); font-size:44px; color:var(--gold);">B · C</p><h3 style="font-size:40px;">Dinámico y celebración</h3><p class="body" style="margin-top:10px;">El vídeo nocturno que publicó Don Lay, que funcionó muy bien, y una noche de celebración con la cocina a la vista: ritmo, clips cortos, brindis, la barra y el equipo.</p></div>
 </div>
 </div>
 <div style="display:flex; gap:28px; flex:none;">
-<div style="display:flex; flex-direction:column; gap:14px;">{video("noche-estatico", "Vídeo de referencia A: restaurante grabado con planos estáticos", "width:340px; height:604px;", 4)}<p class="label">A · Estático</p></div>
-<div style="display:flex; flex-direction:column; gap:14px;">{video("noche-donlay", "Vídeo de referencia B: cobertura nocturna publicada por Don Lay", "width:340px; height:604px;", 5)}<p class="label">B · Don Lay de noche</p></div>
+<div style="display:flex; flex-direction:column; gap:14px; width:262px;">{video("noche-estatico", "Vídeo de referencia A: restaurante grabado con planos estáticos", "width:262px; height:466px;", 4)}<p class="label">A · Estático</p></div>
+<div style="display:flex; flex-direction:column; gap:14px; width:262px;">{video("noche-donlay", "Vídeo de referencia B: cobertura nocturna publicada por Don Lay", "width:262px; height:466px;", 5)}<p class="label">B · Don Lay de noche</p></div>
+<div style="display:flex; flex-direction:column; gap:14px; width:262px;">{video("noche-celebracion", "Vídeo de referencia C: noche de celebración en un restaurante con cocina abierta", "width:262px; height:466px;", 6)}<p class="label">C · Celebración</p></div>
 </div>
 </div>
 {foot("Referencias de vídeo")}
@@ -283,14 +284,14 @@ diapo("guino-cocina", "Un guiño a la cocina", f'''<section id="guino-cocina" cl
 <p class="eyebrow rise" style="--i:0;">Suplemento · 21:00 · Si hay ocasión</p>
 <div class="rule"></div>
 <h2 class="rise" style="--i:1;">Un guiño <i>a la cocina</i></h2>
-<p class="lead rise" style="margin-top:24px; --i:2;">Un extra, no un pilar. No grabamos la preparación de platos ni entramos a molestar: solo tomas externas de la zona de dim sum y de los cocineros, si el servicio lo permite, para que la historia tenga sentido de la cocina a la mesa.</p>
+<p class="lead rise" style="margin-top:24px; --i:2;">Un extra, no un pilar. No grabamos la preparación de platos ni entramos a molestar: solo tomas externas de la zona de dim sum y de los cocineros, si el servicio lo permite, para que la historia tenga sentido de la cocina a la mesa, como en el vídeo de referencia.</p>
 <div class="cards" style="margin-top:48px;">
 <div class="card rise" style="--i:3;"><h3>Qué grabamos</h3><ul><li>La zona de dim sum trabajando</li><li>Los cocineros al fuego</li><li>Platos saliendo del pase</li></ul></div>
 <div class="card rise" style="--i:4;"><h3>Cómo</h3><ul><li>Desde fuera de la cocina</li><li>Sin pedir platos ni repeticiones</li><li>Con la luz que haya, sin foco</li></ul></div>
 </div>
 </div>
 <div style="display:flex; gap:20px; flex:none;">
-{foto("paso-pase.jpg", "Referencia: platos en el pase bajo la lámpara de calor", "width:300px; height:600px;", 5)}
+{video("noche-cocina-mesa", "Vídeo de referencia: de la cocina a la mesa, con dim sum, té y la barra", "width:300px; height:600px;", 5)}
 {foto("donlay-wok-fuego.jpg", "El maestro del wok de Don Lay con la llama encendida", "width:300px; height:600px; margin-top:80px;", 6)}
 </div>
 </div>
