@@ -259,17 +259,17 @@ diapo("servicio-ref", "El estilo de la noche", f'''<section id="servicio-ref" cl
 <p class="eyebrow rise" style="--i:0;">Pilar 03 · Referencia visual</p>
 <div class="rule"></div>
 <h2 class="rise" style="font-size:76px; --i:1;">Luz cálida, <i>sala viva</i></h2>
-<p class="lead rise" style="margin-top:28px; --i:2;">Mesas llenas, manos, copas y el movimiento real del servicio, sin posados.</p>
+<p class="lead rise" style="margin-top:28px; --i:2;">Luz de vela, penumbra cálida, mesas llenas y el movimiento real del servicio, sin posados.</p>
 <p class="label rise" style="margin-top:40px; --i:3;">Foto · 21:40</p>
 <p class="body rise" style="margin-top:12px; --i:4;">La misma dinámica que en vídeo, buscando momentos que muestren fielmente el ambiente.</p>
 </div>
 <div style="display:grid; grid-template-columns:repeat(3, 330px); gap:20px;">
-{foto("carrusel-2.jpg", "Referencia: mesas de noche vistas a través de un marco de madera", "width:330px; height:400px;", 3)}
-{foto("carrusel-3.jpg", "Referencia: comensales charlando y riendo en la mesa", "width:330px; height:400px;", 4)}
-{foto("carrusel-4.jpg", "Referencia: pato laqueado servido con vaporeras de dim sum", "width:330px; height:400px;", 5)}
-{foto("compartir-2.jpg", "Referencia: varias manos con palillos compartiendo platos al centro", "width:330px; height:400px;", 6)}
-{foto("sala-servicio.jpg", "La sala de Don Lay durante el servicio", "width:330px; height:400px;", 7)}
-{foto("pato-maestro.jpg", "El maestro del pato de Don Lay con los patos laqueados", "width:330px; height:400px;", 8)}
+{foto("amb-velas-mesa.jpg", "Referencia: comensales charlando a la luz de una vela", "width:330px; height:400px;", 3)}
+{foto("amb-sala-larga.jpg", "Referencia: mesa larga llena de gente con velas encendidas", "width:330px; height:400px;", 4)}
+{foto("amb-sillas-velas.jpg", "Referencia: mesa montada con velas y sillas de madera en penumbra", "width:330px; height:400px;", 5)}
+{foto("amb-camarero-movido.jpg", "Referencia: camarero pasando en movimiento junto a un cliente con su copa", "width:330px; height:400px;", 6)}
+{foto("amb-vino-mesa.jpg", "Referencia: el sumiller presentando una botella de vino en la mesa", "width:330px; height:400px;", 7)}
+{foto("carrusel-3.jpg", "Referencia: comensales charlando y riendo en la mesa, de noche", "width:330px; height:400px;", 8)}
 </div>
 </div>
 {foot("Referencias de ambiente")}
