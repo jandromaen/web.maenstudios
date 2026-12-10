@@ -201,12 +201,12 @@ TOMAS = [
     "Los cocineros cocinando, desde fuera",
 ]
 lis = "".join(f'<li style="margin-bottom:12px;">{t}</li>' for t in TOMAS)
-diapo("rock-and-roll", "La pieza: rock and roll", f'''<section id="rock-and-roll" class="red" data-transition="fade">
+diapo("pieza-servicio", "La pieza principal", f'''<section id="pieza-servicio" class="red" data-transition="fade">
 {icono("dong", 1340, 420, 600, 560)}
 <p class="eyebrow rise" style="--i:0;">Pilar 03 · La pieza principal</p>
 <div class="rule"></div>
-<h2 class="rise" style="--i:1;">Todo servicio, <i>rock and roll</i></h2>
-<p class="lead rise" style="width:1560px; margin-top:24px; --i:2;">Un reel hecho solo con tomas de servicio, al estilo de la <a href="https://www.instagram.com/reel/DdHHuzejSM3/" target="_blank" rel="noreferrer" style="color:var(--gold); text-decoration:underline;">referencia que nos han pasado</a>: música muy rápida, cortes rápidos y tomas en movimiento.</p>
+<h2 class="rise" style="--i:1;">Todo servicio, <i>a todo ritmo</i></h2>
+<p class="lead rise" style="width:1560px; margin-top:24px; --i:2;">Un reel hecho solo con tomas de servicio: música muy rápida, cortes rápidos y tomas en movimiento.</p>
 <div style="display:flex; gap:80px; margin-top:44px;">
 <div style="flex:1; min-width:0;">
 <p class="label rise" style="--i:3;">Tomas que no pueden faltar</p>
@@ -225,7 +225,7 @@ diapo("servicio-videos", "Dos vídeos de la noche", f'''<section id="servicio-vi
 <h2 class="rise" style="--i:1;">Dos vídeos, <i>dos ritmos</i></h2>
 <div class="cards" style="margin-top:56px; width:1660px;">
 <div class="card rise" style="--i:2;"><p class="num">A</p><h3>Estático y cinematográfico</h3><ul><li>Cámara fija en distintos puntos: entrada, barra, mesas, el pase</li><li>Planos largos y limpios, el servicio pasa por delante</li><li>El pato laqueado cortado en mesa por el chef</li><li>Time-lapse de la sala llenándose desde las 20:00</li></ul></div>
-<div class="card rise" style="--i:3;"><p class="num">B</p><h3>Dinámico · rock and roll</h3><ul><li>Gente brindando por las fiestas</li><li>Platos llegando al centro de la mesa</li><li>Mimi llevando la sala</li><li>Marco con los vinos, de la bodega a la mesa</li></ul></div>
+<div class="card rise" style="--i:3;"><p class="num">B</p><h3>Dinámico y con movimiento</h3><ul><li>Gente brindando por las fiestas</li><li>Platos llegando al centro de la mesa</li><li>Mimi llevando la sala</li><li>Marco con los vinos, de la bodega a la mesa</li></ul></div>
 </div>
 <div class="firma rise" style="width:1660px; margin-top:44px; box-sizing:border-box; --i:4;"><p class="label">Plano firma</p><p class="txt">El chef cortando el pato laqueado en mesa, con la sala llena detrás.</p></div>
 {foot("Servicio y experiencia")}
