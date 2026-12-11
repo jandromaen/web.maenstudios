@@ -52,7 +52,7 @@ def diapo(id_, titulo, html):
 # ── Portada ───────────────────────────────────────────────────────────────
 diapo("portada", "Portada", f"""<section id="portada" data-transition="fade">
 {tiles()}
-<img class="fade" src="{IMG}/ref/035-050.jpg" alt="Referencia: retrato en blanco y negro de una bailaora" style="position:absolute; left:1100px; top:0px; width:820px; height:1080px; object-fit:cover; object-position:50% 35%; --i:0;">
+<img class="fade" src="{IMG}/portada.jpg" alt="Bailaora de Flamenco de Leones girando con su traje de volantes en el escenario" style="position:absolute; left:1100px; top:0px; width:820px; height:1080px; object-fit:cover; object-position:50% 35%; --i:0;">
 <div style="position:absolute; left:1100px; top:0px; width:320px; height:1080px; background:linear-gradient(90deg, #2a0810, rgba(42,8,16,0));"></div>
 <p class="eyebrow" style="position:absolute; left:128px; top:96px;">Maen Studios · Madrid</p>
 <div style="position:absolute; left:128px; top:0px; width:900px; height:1080px; display:flex; flex-direction:column; justify-content:center;">
