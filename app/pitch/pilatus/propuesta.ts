@@ -2,10 +2,10 @@
  * Cifras y contenido de la propuesta para Pilatus (Pilatus Brand: mochilas,
  * fundas y accesorios para trabajar, entrenar y viajar; Madrid).
  *
- * Dos planes, como se habló en la reunión:
- * - Planning Maen: el de siempre. Lo hacemos todo nosotros.
- * - Planning Estratégico: ponemos la estrategia y ellos ejecutan
- *   (graban, editan y publican).
+ * Dos planes, como se habló en la reunión, cada uno en su presentación:
+ * - /pitch/pilatus: Planning Maen, el de siempre. Lo hacemos todo nosotros.
+ * - /pitch/pilatus-estrategico: ponemos la estrategia y ellos ejecutan
+ *   (graban, editan y publican). Sin nada de rodaje nuestro.
  *
  * Todo lo negociable vive aquí y no repartido por el JSX: si cambia un precio
  * o una partida, se toca este archivo y la página entera cuadra. Los totales
@@ -164,8 +164,6 @@ export const ESTRATEGICO = {
   precioMes: DESGLOSE_ESTRATEGICO.reduce((t, l) => t + l.importe, 0),
   horasNuestras: DESGLOSE_ESTRATEGICO.reduce((t, l) => t + l.horas, 0),
   permanencia: 3,
-  /** Si un mes quieren rodaje nuestro: la hora de cliente con cuota. */
-  horaExtra: 100,
 };
 
 /** El reparto del Planning Estratégico, para que nadie dé nada por hecho. */
@@ -210,20 +208,6 @@ export const METODO_ESTRATEGICO = [
   },
 ];
 
-/* ── Comparativa ───────────────────────────────────────────────────────── */
-
-/** true = incluido, false = no; string = matiz. */
-export const COMPARATIVA: { que: string; maen: boolean | string; estr: boolean | string }[] = [
-  { que: "Auditoría y estrategia", maen: true, estr: true },
-  { que: "Ideas y guiones de cada pieza", maen: true, estr: true },
-  { que: "Calendario mensual", maen: true, estr: true },
-  { que: "Informe de resultados", maen: true, estr: true },
-  { que: "Rodaje de foto y vídeo", maen: "1 al mes", estr: "Lo hacéis vosotros" },
-  { que: "Edición", maen: true, estr: "La revisamos" },
-  { que: "Copys", maen: true, estr: false },
-  { que: "Publicación", maen: true, estr: false },
-];
-
 /** Lo que no entra en ninguno de los dos, dicho claro. */
 export const FUERA = [
   {
@@ -233,12 +217,12 @@ export const FUERA = [
   },
   {
     que: "Respuesta a comentarios y mensajes",
-    porque: "La conversación con vuestros clientes la lleváis vosotros, con cualquiera de los dos planes.",
+    porque: "La conversación con vuestros clientes la lleváis vosotros.",
   },
   {
     que: "Publicidad en Meta y TikTok",
     porque:
-      "Se puede sumar a cualquiera de los dos planes: la gestión va aparte y la inversión la pagáis directamente a cada plataforma.",
+      "Se puede sumar más adelante: la gestión va aparte y la inversión la pagáis directamente a cada plataforma.",
   },
 ];
 

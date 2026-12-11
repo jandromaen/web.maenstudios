@@ -4,9 +4,9 @@ import { clients, type Client } from "../../clients";
 import { MUESTRA, PORTADA } from "./propuesta";
 import "../deck.css";
 
-/** Propuesta para Pilatus. Oculta: noindex y /pitch/ fuera de robots. */
+/** Propuesta para Pilatus: Planning Maen. Oculta: noindex y /pitch/ fuera de robots. */
 export const metadata: Metadata = {
-  title: "Propuesta para Pilatus",
+  title: "Propuesta para Pilatus · Planning Maen",
   robots: { index: false, follow: false },
 };
 
@@ -16,5 +16,5 @@ export default function PropuestaPilatus() {
       .map((slug) => clients.find((c) => c.slug === slug))
       .filter((c): c is Client => Boolean(c?.previewVideo));
 
-  return <PilatusDeck muestra={resolver(MUESTRA)} portada={resolver(PORTADA)} />;
+  return <PilatusDeck plan="maen" muestra={resolver(MUESTRA)} portada={resolver(PORTADA)} />;
 }

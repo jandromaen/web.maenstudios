@@ -4,7 +4,6 @@ import LazyVideo from "../../components/LazyVideo";
 import Visor, { useArrastreDeReels, type Diapo } from "../Visor";
 import type { Client } from "../../clients";
 import {
-  COMPARATIVA,
   DESGLOSE_ESTRATEGICO,
   DESGLOSE_MAEN,
   ESTRATEGICO,
@@ -17,18 +16,17 @@ import {
 } from "./propuesta";
 
 /**
- * Propuesta para Pilatus (mochilas y accesorios) con dos planes: el Planning
- * Maen de siempre y un Planning Estratégico en el que ellos ejecutan. Mismo
- * visor y mismas piezas que Marta Balada.
+ * Propuestas para Pilatus (mochilas y accesorios). Una presentación por plan,
+ * con el mismo componente:
+ * - plan="maen": el Planning Maen de siempre (/pitch/pilatus).
+ * - plan="estrategico": ponemos la estrategia y ellos ejecutan
+ *   (/pitch/pilatus-estrategico). Sin nada de rodaje nuestro.
  */
 
 /* En es-ES las cifras de cuatro dígitos no llevan punto («2500»); en un
    presupuesto se lee mejor «2.500». */
 const euros = (n: number) =>
   n.toLocaleString("es-ES", { useGrouping: "always" } as Intl.NumberFormatOptions);
-
-const celda = (v: boolean | string) =>
-  v === true ? "Incluido" : v === false ? "—" : v;
 
 type Linea = {
   readonly concepto: string;
@@ -125,12 +123,15 @@ function Fases({ fases }: { fases: { nombre: string; resumen: string }[] }) {
 }
 
 export default function PilatusDeck({
+  plan,
   muestra,
   portada,
 }: {
+  plan: "maen" | "estrategico";
   muestra: Client[];
   portada: Client[];
 }) {
+  const esMaen = plan === "maen";
   const cogerReel = useArrastreDeReels();
 
   const diapos: Diapo[] = [
@@ -141,15 +142,23 @@ export default function PilatusDeck({
         <div className="dk-portada">
           <div>
             <p className="dk-kicker">Propuesta para Pilatus</p>
-            <h1>
-              <span>Dos formas</span>
-              <span>de trabajar</span>
-              <span className="dk-tenue">juntos</span>
-            </h1>
+            {esMaen ? (
+              <h1>
+                <span>Planning</span>
+                <span>Maen</span>
+                <span className="dk-tenue">lo hacemos todo</span>
+              </h1>
+            ) : (
+              <h1>
+                <span>Planning</span>
+                <span>Estratégico</span>
+                <span className="dk-tenue">vosotros ejecutáis</span>
+              </h1>
+            )}
             <p className="dk-lead">
-              Hola equipo de Pilatus. Como hablamos en la reunión, os dejamos
-              dos opciones: lo hacemos todo nosotros, o ponemos la estrategia y
-              lo ejecutáis vosotros.
+              {esMaen
+                ? "Hola equipo de Pilatus. Esta es la opción completa: estrategia, rodaje, edición, calendario y publicación, todo hecho por nosotros."
+                : "Hola equipo de Pilatus. Esta es la opción estratégica: nosotros decidimos qué contar y cómo, y vosotros lo grabáis, editáis y publicáis."}
             </p>
           </div>
           <div className="dk-baraja" aria-hidden="true">
@@ -194,42 +203,11 @@ export default function PilatusDeck({
       ),
     },
     {
-      id: "planes",
-      titulo: "Los dos planes",
-      render: () => (
-        <div className="dk-centro dk-centro--ancho">
-          <h2>Dos planes, según quién ejecute</h2>
-          <div className="dk-planes">
-            <div>
-              <p className="dk-kicker">Opción 01</p>
-              <h3>{MAEN.nombre}</h3>
-              <p>{MAEN.resumen}</p>
-              <p className="dk-planes-precio">
-                {euros(MAEN.precioMes)} € <span>al mes + IVA</span>
-              </p>
-            </div>
-            <div>
-              <p className="dk-kicker">Opción 02</p>
-              <h3>{ESTRATEGICO.nombre}</h3>
-              <p>{ESTRATEGICO.resumen}</p>
-              <p className="dk-planes-precio">
-                {euros(ESTRATEGICO.precioMes)} € <span>al mes + IVA</span>
-              </p>
-            </div>
-          </div>
-          <p className="dk-pie">
-            La estrategia es la misma en los dos. Lo que cambia es quién graba,
-            edita y publica.
-          </p>
-        </div>
-      ),
-    },
-    {
       id: "maen-cifras",
       titulo: "Planning Maen en cifras",
       render: () => (
         <div className="dk-centro dk-centro--ancho">
-          <p className="dk-kicker">Opción 01 · {MAEN.nombre}</p>
+          <p className="dk-kicker">{MAEN.nombre}</p>
           <h2>Vuestro mes, en cuatro cifras</h2>
           <div className="dk-cifras">
             <div className="dk-cifra-grande">
@@ -292,7 +270,7 @@ export default function PilatusDeck({
       titulo: "Planning Maen: el método",
       render: () => (
         <div className="dk-centro dk-centro--ancho">
-          <p className="dk-kicker">Opción 01 · {MAEN.nombre}</p>
+          <p className="dk-kicker">{MAEN.nombre}</p>
           <h2>Cómo trabajamos, cada mes</h2>
           <p className="dk-sub">
             Cinco fases, siempre las mismas. Vosotros solo entráis en el
@@ -307,7 +285,7 @@ export default function PilatusDeck({
       titulo: "Planning Maen: el precio",
       render: () => (
         <Precio
-          kicker={`Opción 01 · ${MAEN.nombre}`}
+          kicker={MAEN.nombre}
           precio={MAEN.precioMes}
           horas={MAEN.horasNuestras}
           permanencia={MAEN.permanencia}
@@ -320,7 +298,7 @@ export default function PilatusDeck({
       titulo: "Planning Estratégico: quién hace qué",
       render: () => (
         <div className="dk-centro dk-centro--ancho">
-          <p className="dk-kicker">Opción 02 · {ESTRATEGICO.nombre}</p>
+          <p className="dk-kicker">{ESTRATEGICO.nombre}</p>
           <h2>Quién hace qué</h2>
           <div className="dk-dos dk-dos--iguales">
             <div>
@@ -348,7 +326,7 @@ export default function PilatusDeck({
       titulo: "Planning Estratégico: el método",
       render: () => (
         <div className="dk-centro dk-centro--ancho">
-          <p className="dk-kicker">Opción 02 · {ESTRATEGICO.nombre}</p>
+          <p className="dk-kicker">{ESTRATEGICO.nombre}</p>
           <h2>Cómo trabajamos, cada mes</h2>
           <p className="dk-sub">
             Vosotros ponéis las manos; nosotros, el criterio de qué grabar y por
@@ -363,48 +341,12 @@ export default function PilatusDeck({
       titulo: "Planning Estratégico: el precio",
       render: () => (
         <Precio
-          kicker={`Opción 02 · ${ESTRATEGICO.nombre}`}
+          kicker={ESTRATEGICO.nombre}
           precio={ESTRATEGICO.precioMes}
           horas={ESTRATEGICO.horasNuestras}
           permanencia={ESTRATEGICO.permanencia}
           desglose={DESGLOSE_ESTRATEGICO}
-          extra={{
-            dt: "Rodaje nuestro un mes concreto",
-            dd: `${ESTRATEGICO.horaExtra} €/h con edición`,
-          }}
         />
-      ),
-    },
-    {
-      id: "comparativa",
-      titulo: "Los dos planes, lado a lado",
-      render: () => (
-        <div className="dk-centro dk-centro--ancho">
-          <h2>Los dos planes, lado a lado</h2>
-          <table className="dk-comparar">
-            <thead>
-              <tr>
-                <th />
-                <th>{MAEN.nombre}</th>
-                <th>{ESTRATEGICO.nombre}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARATIVA.map((f) => (
-                <tr key={f.que}>
-                  <td>{f.que}</td>
-                  <td>{celda(f.maen)}</td>
-                  <td>{celda(f.estr)}</td>
-                </tr>
-              ))}
-              <tr className="dk-comparar-total">
-                <td>Al mes + IVA</td>
-                <td>{euros(MAEN.precioMes)} €</td>
-                <td>{euros(ESTRATEGICO.precioMes)} €</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
       ),
     },
     {
@@ -430,13 +372,15 @@ export default function PilatusDeck({
       render: () => (
         <div className="dk-cierre">
           <h2>
-            Elegís el plan
-            <span className="dk-tenue"> y arrancamos con la auditoría</span>
+            {esMaen ? "Cerramos el briefing" : "Cerramos fecha"}
+            <span className="dk-tenue">
+              {esMaen ? " y fijamos el primer rodaje" : " y arrancamos con la auditoría"}
+            </span>
           </h2>
           <p className="dk-parrafo">
-            En los dos casos, el primer mes empieza igual: revisamos vuestras
-            cuentas, cerramos los pilares de contenido y os enseñamos el plan
-            del mes.
+            {esMaen
+              ? "El primer mes revisamos vuestras cuentas, cerramos los pilares de contenido y rodamos. A partir de ahí, cada mes igual."
+              : "El primer mes revisamos vuestras cuentas, cerramos los pilares de contenido y os entregamos el primer plan, listo para grabar."}
           </p>
           <p className="dk-firma">
             Maen Studios · Barcelona y Madrid · jandro@maenstudios.com
@@ -446,10 +390,16 @@ export default function PilatusDeck({
     },
   ];
 
+  const SOLO_MAEN = ["maen-cifras", "maen-metodo", "maen-precio"];
+  const SOLO_ESTR = ["estrategico-reparto", "estrategico-metodo", "estrategico-precio"];
+  const visibles = diapos.filter((d) =>
+    esMaen ? !SOLO_ESTR.includes(d.id) : !SOLO_MAEN.includes(d.id),
+  );
+
   return (
     <Visor
       marca="Maen × Pilatus"
-      diapos={diapos}
+      diapos={visibles}
       precargar={muestra.map((c) => c.previewVideo!)}
     />
   );
