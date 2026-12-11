@@ -42,14 +42,14 @@ html{scroll-behavior:smooth}
 <section style="background: #000; padding: 180px 0 72px"><div class="wrap" style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: flex-end">
 <div><p class="eyebrow" style="margin: 0 0 20px; color: #F59D4A">Reservas · 予約</p><h1 class="serif" style="margin: 0; font-size: clamp(56px, 7.5vw, 112px); line-height: .92">Reserva<br><em>tu mesa</em></h1></div>
 <p style="margin: 0; max-width: 380px">Reserva online para la sala, la barra de sushi u omakase. El Record Bar funciona sin reserva, hasta completar aforo.</p></div></section><section style="background: #F4F0E5; color: #000; padding: 128px 0"><div class="wrap" style="display: flex; flex-direction: column; gap: 56px"><div style="display: flex; flex-wrap: wrap; gap: 56px">
-<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px"><div id="cm-modulo" hidden style="background: #000; padding: 8px"><iframe id="cm-iframe" title="Reservas KONG · CoverManager" loading="lazy" style="width: 100%; height: 720px; border: 0; display: block"></iframe></div><div id="cm-maqueta" style="display: flex; flex-direction: column; gap: 28px">
 <p class="eyebrow" style="margin: 0; color: #D11D1E">1 · Elige la experiencia</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px"><button type="button" style="text-align: left; padding: 20px; border: 1px solid #D11D1E; background: rgba(209,29,30,.08); color: #000; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px"><span class="serif" style="font-size: 26px">Sala a la carta</span><span style="font-size: 14px; color: rgba(0,0,0,.7)">Platos para compartir</span></button><button type="button" style="text-align: left; padding: 20px; border: 1px solid rgba(0,0,0,.25); background: transparent; color: #000; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px"><span class="serif" style="font-size: 26px">Barra de sushi</span><span style="font-size: 14px; color: rgba(0,0,0,.7)">Frente al chef</span></button><button type="button" style="text-align: left; padding: 20px; border: 1px solid rgba(0,0,0,.25); background: transparent; color: #000; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px"><span class="serif" style="font-size: 26px">Omakase</span><span style="font-size: 14px; color: rgba(0,0,0,.7)">7 o 10 pases</span></button><button type="button" style="text-align: left; padding: 20px; border: 1px solid rgba(0,0,0,.25); background: transparent; color: #000; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px"><span class="serif" style="font-size: 26px">The Kong Table</span><span style="font-size: 14px; color: rgba(0,0,0,.7)">Mesa privada</span></button></div>
 <p class="eyebrow" style="margin: 0; color: #D11D1E">2 · Día, hora y personas</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px"><div style="display: flex; flex-direction: column; gap: 8px"><label for="r-dia" class="eyebrow">Día</label><select id="r-dia" style="min-height: 52px; padding: 0 16px; border: 1px solid rgba(0,0,0,.35); background: #F4F0E5; color: #000; font: inherit"><option>[Fecha]</option></select></div><div style="display: flex; flex-direction: column; gap: 8px"><label for="r-hora" class="eyebrow">Hora</label><select id="r-hora" style="min-height: 52px; padding: 0 16px; border: 1px solid rgba(0,0,0,.35); background: #F4F0E5; color: #000; font: inherit"><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></div><div style="display: flex; flex-direction: column; gap: 8px"><label for="r-pax" class="eyebrow">Personas</label><select id="r-pax" style="min-height: 52px; padding: 0 16px; border: 1px solid rgba(0,0,0,.35); background: #F4F0E5; color: #000; font: inherit"><option>2 personas</option><option>3 personas</option><option>4 personas</option><option>5 personas</option><option>6 personas</option></select></div></div>
 <button type="button" style="align-self: flex-start; min-height: 52px; padding: 0 32px; border: 0; background: #D11D1E; color: #F4F0E5; font: inherit; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer">Ver disponibilidad</button>
-<p style="margin: 0; font-size: 13px; color: rgba(0,0,0,.65)">Módulo de reservas conectado con CoverManager.</p>
-</div>
+<p style="margin: 0; font-size: 13px; color: rgba(0,0,0,.65)">Vista previa: aquí se carga el módulo de reservas de CoverManager en cuanto KONG tenga su cuenta activa.</p>
+</div></div>
 <div style="flex: 1 1 300px; min-width: 0; background: #000; color: #F4F0E5; padding: 40px; display: flex; flex-direction: column; gap: 20px">
 <span class="serif" style="font-size: 34px; line-height: 1">Antes de venir</span>
 <span style="font-size: 15px; color: rgba(244,240,229,.8)">Indica alergias o intolerancias al reservar, así el chef lo tiene en cuenta.</span>
@@ -84,5 +84,20 @@ html{scroll-behavior:smooth}
 </div>
 </footer>
 </div>
+<script>
+/* CoverManager · motor de reservas de KONG.
+   Cuando KONG tenga su cuenta, pon aquí el identificador del restaurante
+   (el que aparece en su enlace covermanager.com/reserve/module_restaurant/<id>/spanish).
+   Mientras esté vacío se muestra la maqueta de reserva. */
+var COVERMANAGER = { restaurante: "", idioma: "spanish" };
+(function () {
+  if (!COVERMANAGER.restaurante) return;
+  var url = "https://www.covermanager.com/reserve/module_restaurant/" +
+    encodeURIComponent(COVERMANAGER.restaurante) + "/" + COVERMANAGER.idioma;
+  document.getElementById("cm-iframe").src = url;
+  document.getElementById("cm-modulo").hidden = false;
+  document.getElementById("cm-maqueta").hidden = true;
+})();
+</script>
 </body>
 </html>
