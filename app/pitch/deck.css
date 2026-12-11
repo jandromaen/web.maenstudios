@@ -1122,3 +1122,66 @@ body.deck-abierto .theme-toggle {
 @media (min-width: 820px) {
   .dk-dos--iguales { grid-template-columns: 1fr 1fr; }
 }
+
+/* ── De → a (el cambio que proponemos) ──────────────────────────────────── */
+.dk-cambio { list-style: none; margin: 8px 0 0; padding: 0; }
+.dk-cambio li {
+  display: grid;
+  grid-template-columns: 1fr auto 1.25fr;
+  gap: clamp(12px, 2vw, 28px);
+  align-items: baseline;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dk-cambio-de { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line-strong); }
+.dk-cambio-flecha { color: var(--muted); }
+.dk-cambio-a {
+  font-family: var(--font-heading);
+  font-size: clamp(17px, 2vw, 23px);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* ── Insight: una idea grande, sola ─────────────────────────────────────── */
+.dk-insight { max-width: 1000px; }
+.dk-insight-antes {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4.4vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.dk-insight-despues {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4.6vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+/* ── Etiqueta de pilar o día ────────────────────────────────────────────── */
+.dk-tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--line-strong);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  color: var(--fg);
+}
+
+/* El mes en tres columnas (hoja de ruta) y en cinco (formatos) */
+@media (min-width: 820px) {
+  .dk-mes--tres { grid-template-columns: repeat(3, 1fr); }
+  .dk-mes--cinco { grid-template-columns: repeat(5, 1fr); }
+}
+
+/* Cifras con texto («26 mil», «73,5 mil»): sin partir y algo más pequeñas */
+.dk-cifras--largas strong {
+  white-space: nowrap;
+  font-size: clamp(32px, 4.2vw, 58px) !important;
+}

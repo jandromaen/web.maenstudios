@@ -4,6 +4,17 @@ import LazyVideo from "../../components/LazyVideo";
 import Visor, { useArrastreDeReels, type Diapo } from "../Visor";
 import type { Client } from "../../clients";
 import {
+  CAMBIO,
+  ENTREGABLES_ESTRATEGICO,
+  EQUIPO_MAEN,
+  FORMATOS,
+  FORTALEZAS,
+  HOY,
+  INSIGHT,
+  OBJETIVOS,
+  PILARES,
+  RETOS,
+  SEMANA,
   DESGLOSE_ESTRATEGICO,
   DESGLOSE_MAEN,
   ESTRATEGICO,
@@ -157,8 +168,8 @@ export default function PilatusDeck({
             )}
             <p className="dk-lead">
               {esMaen
-                ? "Hola equipo de Pilatus. Esta es la opción completa: estrategia, rodaje, edición, calendario y publicación, todo hecho por nosotros."
-                : "Hola equipo de Pilatus. Esta es la opción estratégica: nosotros decidimos qué contar y cómo, y vosotros lo grabáis, editáis y publicáis."}
+                ? "Hola equipo de Pilatus. Esta es nuestra propuesta para cambiar cómo se cuenta Pilatus en redes: diagnóstico, estrategia nueva y un equipo que lo produce y publica todo in house."
+                : "Hola equipo de Pilatus. Esta es nuestra propuesta para cambiar cómo se cuenta Pilatus en redes: diagnóstico y estrategia nueva, y vuestro equipo la ejecuta con nuestro plan."}
             </p>
           </div>
           <div className="dk-baraja" aria-hidden="true">
@@ -199,6 +210,224 @@ export default function PilatusDeck({
             Designed for work. Built for more. La frase ya la tenéis; lo que
             falta es enseñarla cada semana.
           </p>
+        </div>
+      ),
+    },
+    {
+      id: "diagnostico",
+      titulo: "Pilatus hoy",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">01 · Diagnóstico</p>
+          <h2>Pilatus hoy, en cuatro cifras</h2>
+          <div className="dk-cifras dk-cifras--largas">
+            {HOY.map((h, i) => (
+              <div
+                key={h.que}
+                className={i === 0 ? "dk-cifra-grande" : i === 3 ? "dk-cifra-destacada" : undefined}
+              >
+                <strong>{h.cifra}</strong>
+                <span className="dk-cifra-que">{h.que}</span>
+                <span className="dk-cifra-nota">{h.nota}</span>
+              </div>
+            ))}
+          </div>
+          <p className="dk-pie">
+            Revisado en @pilatusbrand en diciembre de 2026. Una marca con base,
+            imagen y comunidad; lo que falta es que el contenido trabaje igual
+            de bien que el producto.
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: "fortalezas",
+      titulo: "Lo que ya tenéis",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">01 · Diagnóstico</p>
+          <h2>Lo que ya tenéis</h2>
+          <div className="dk-dudas">
+            {FORTALEZAS.map((f) => (
+              <div key={f.titulo}>
+                <h3>{f.titulo}</h3>
+                <p>{f.texto}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "retos",
+      titulo: "Lo que os está frenando",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">01 · Diagnóstico</p>
+          <h2>Lo que os está frenando</h2>
+          <div className="dk-dudas">
+            {RETOS.map((f) => (
+              <div key={f.titulo}>
+                <h3>{f.titulo}</h3>
+                <p>{f.texto}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "insight",
+      titulo: "La idea",
+      render: () => (
+        <div className="dk-insight">
+          <p className="dk-kicker">02 · Estrategia</p>
+          <p className="dk-insight-antes">{INSIGHT.antes}</p>
+          <p className="dk-insight-despues">{INSIGHT.despues}</p>
+          <p className="dk-pie">
+            Todo lo que viene después sale de esta frase: qué se graba, dónde,
+            con quién y en qué orden.
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: "cambio",
+      titulo: "El cambio",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">02 · Estrategia</p>
+          <h2>De dónde partimos y a dónde vamos</h2>
+          <ul className="dk-cambio">
+            {CAMBIO.map((c) => (
+              <li key={c.de}>
+                <span className="dk-cambio-de">{c.de}</span>
+                <span className="dk-cambio-flecha">→</span>
+                <span className="dk-cambio-a">{c.a}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ),
+    },
+    {
+      id: "pilares",
+      titulo: "Los pilares",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">03 · Contenido</p>
+          <h2>Cuatro pilares, una sola mochila</h2>
+          <div className="dk-mes">
+            {PILARES.map((p) => (
+              <div key={p.tag}>
+                <span className="dk-tag">{p.tag}</span>
+                <h3>{p.titulo}</h3>
+                <p>{p.texto}</p>
+              </div>
+            ))}
+          </div>
+          <p className="dk-pie">
+            Los tres primeros son vuestra frase: designed for work, built for
+            more. El cuarto le da al regalo corporativo un sitio propio.
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: "formatos",
+      titulo: "Los formatos",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">03 · Contenido</p>
+          <h2>Series que la gente espera</h2>
+          <p className="dk-sub">
+            Formatos fijos que se repiten. Así se gana alcance sin sorteos: el
+            que ve uno quiere ver el siguiente.
+          </p>
+          <div className="dk-mes dk-mes--cinco">
+            {FORMATOS.map((f, i) => (
+              <div key={f.nombre}>
+                <span className="dk-sem">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{f.nombre}</h3>
+                <p>{f.texto}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "semana",
+      titulo: "La semana tipo",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">03 · Contenido</p>
+          <h2>Así se ve una semana</h2>
+          <div className="dk-mes">
+            {SEMANA.map((d) => (
+              <div key={d.dia}>
+                <span className="dk-tag">{d.tipo}</span>
+                <h3>{d.dia}</h3>
+                <p>{d.texto}</p>
+              </div>
+            ))}
+          </div>
+          <p className="dk-pie">
+            Dos reels y dos carruseles por semana, más stories, en Instagram y
+            TikTok. {esMaen ? "Lo producimos y publicamos nosotros." : "Os lo dejamos guionizado; lo producís y publicáis vosotros."}
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: "objetivos",
+      titulo: "Qué medimos",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">03 · Contenido</p>
+          <h2>Qué medimos cada mes</h2>
+          <div className="dk-dudas">
+            {OBJETIVOS.map((o) => (
+              <div key={o.que}>
+                <h3>{o.que}</h3>
+                <p>{o.texto}</p>
+              </div>
+            ))}
+          </div>
+          <p className="dk-pie">
+            Los seguidores llegan solos cuando estas cuatro suben. Por eso no
+            los ponemos como objetivo.
+          </p>
+        </div>
+      ),
+    },
+    {
+      id: "ruta",
+      titulo: "Los primeros 90 días",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">04 · El plan</p>
+          <h2>Los primeros 90 días</h2>
+          <div className="dk-mes dk-mes--tres">
+            {(esMaen
+              ? [
+                  { m: "Mes 1", t: "Auditoría y primer rodaje", p: "Revisamos las cuentas, cerramos pilares y tono, y rodamos las primeras series en Madrid." },
+                  { m: "Mes 2", t: "Las series en marcha", p: "De 8 a 22, Qué llevo en la mochila y Built for more salen cada semana. Primer informe con datos." },
+                  { m: "Mes 3", t: "Doblamos lo que funciona", p: "Más de lo que se guarda y se comparte, fuera lo que no. Arranca el pilar Business." },
+                ]
+              : [
+                  { m: "Mes 1", t: "Auditoría y primer plan", p: "Revisamos las cuentas, cerramos pilares y tono y os entregamos los primeros 8 guiones." },
+                  { m: "Mes 2", t: "Vuestro equipo graba las series", p: "Con revisión semanal de cada pieza antes de publicarla. Primer informe con datos." },
+                  { m: "Mes 3", t: "Ajustamos con datos", p: "Más de lo que se guarda y se comparte, fuera lo que no. Arranca el pilar Business." },
+                ]
+            ).map((r) => (
+              <div key={r.m}>
+                <span className="dk-sem">{r.m}</span>
+                <h3>{r.t}</h3>
+                <p>{r.p}</p>
+              </div>
+            ))}
+          </div>
         </div>
       ),
     },
@@ -281,6 +510,28 @@ export default function PilatusDeck({
       ),
     },
     {
+      id: "maen-equipo",
+      titulo: "Vuestro equipo",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">{MAEN.nombre}</p>
+          <h2>Cuatro personas, todo in house</h2>
+          <p className="dk-sub">
+            Cuatro oficios distintos y un solo equipo, de la idea a la
+            publicación.
+          </p>
+          <div className="dk-equipo">
+            {EQUIPO_MAEN.map((m) => (
+              <div key={m.rol}>
+                <h3>{m.rol}</h3>
+                <p>{m.hace}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ),
+    },
+    {
       id: "maen-precio",
       titulo: "Planning Maen: el precio",
       render: () => (
@@ -317,6 +568,24 @@ export default function PilatusDeck({
                 ))}
               </ul>
             </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "estrategico-entregables",
+      titulo: "Lo que recibís cada mes",
+      render: () => (
+        <div className="dk-centro dk-centro--ancho">
+          <p className="dk-kicker">{ESTRATEGICO.nombre}</p>
+          <h2>Lo que tenéis en la mano cada mes</h2>
+          <div className="dk-dudas">
+            {ENTREGABLES_ESTRATEGICO.map((e) => (
+              <div key={e.titulo}>
+                <h3>{e.titulo}</h3>
+                <p>{e.texto}</p>
+              </div>
+            ))}
           </div>
         </div>
       ),
@@ -390,8 +659,13 @@ export default function PilatusDeck({
     },
   ];
 
-  const SOLO_MAEN = ["maen-cifras", "maen-metodo", "maen-precio"];
-  const SOLO_ESTR = ["estrategico-reparto", "estrategico-metodo", "estrategico-precio"];
+  const SOLO_MAEN = ["maen-cifras", "maen-metodo", "maen-equipo", "maen-precio"];
+  const SOLO_ESTR = [
+    "estrategico-reparto",
+    "estrategico-entregables",
+    "estrategico-metodo",
+    "estrategico-precio",
+  ];
   const visibles = diapos.filter((d) =>
     esMaen ? !SOLO_ESTR.includes(d.id) : !SOLO_MAEN.includes(d.id),
   );
