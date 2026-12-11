@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, type NextRequest, type NextFetchEvent } from "next/server";
+import { identificar, esAutomatico } from "./app/lib/agentes";
 
 /**
  * Renueva la sesion de Supabase antes de que se pinte la pagina.
@@ -9,14 +10,79 @@ import { NextResponse, type NextRequest } from "next/server";
  * Aqui si se pueden escribir cookies, que es justo lo que no puede hacer un
  * componente de servidor.
  *
- * El matcher cubre SOLO las rutas de la intranet. La web es casi toda estatica
- * y muy buena en Core Web Vitals; pasar cada visita a /clientes o al blog por
- * una funcion seria pagar servidor y latencia por nada.
+ * El matcher cubre ahora todas las paginas, pero el trabajo pesado NO. Para
+ * una visita normal esto es una expresion regular sobre el user-agent y nada
+ * mas: el cliente de Supabase solo se crea en las rutas de la intranet, que es
+ * donde hace falta renovar la sesion. La web sigue siendo casi toda estatica y
+ * no paga servidor por pintarse.
+ *
+ * Por que se ensancho: el contador de visitas vive en el navegador, asi que
+ * solo ve a quien ejecuta JavaScript. Los rastreadores de IA no lo ejecutan,
+ * de modo que ChatGPT o Claude no podian aparecer en las estadisticas aunque
+ * entraran cien veces al dia. El servidor es el unico sitio donde se les ve.
  *
  * En Next 16 este fichero se llama proxy.ts: la convencion middleware.ts esta
  * deprecada.
  */
-export async function proxy(request: NextRequest) {
+/** Rutas de la intranet: las unicas que necesitan sesion de Supabase. */
+function esIntranet(ruta: string) {
+  return (
+    ruta.startsWith("/talents/panel") ||
+    ruta.startsWith("/talents/marca") ||
+    ruta === "/talents/acceso"
+  );
+}
+
+/**
+ * Apunta quien ha entrado, cuando no es una persona.
+ *
+ * Va con waitUntil: la respuesta sale sin esperar a que el CRM conteste, asi
+ * que no le anade un milisegundo a la pagina. Si el CRM no responde se pierde
+ * ese dato y ya esta: contar nunca puede estropear la visita.
+ */
+function apuntarAgente(
+  request: NextRequest,
+  event: NextFetchEvent,
+  ruta: string,
+) {
+  const url = process.env.CRM_VISITAS_URL;
+  const secreto = process.env.CRM_VISITAS_SECRET;
+  if (!url || !secreto) return;
+
+  const agente = identificar(request.headers.get("user-agent"));
+  /* Las personas ya las cuenta ContarVisita desde el navegador, con su ciudad.
+     Contarlas tambien aqui las duplicaria. */
+  if (!esAutomatico(agente)) return;
+
+  const h = request.headers;
+  event.waitUntil(
+    fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-maen-visitas": secreto },
+      body: JSON.stringify({
+        ciudad: h.get("x-vercel-ip-city") ?? "",
+        region: h.get("x-vercel-ip-country-region") ?? "",
+        pais: h.get("x-vercel-ip-country") ?? "",
+        agente: agente.nombre,
+        clase: agente.clase,
+        aPeticion: agente.aPeticion,
+        ruta,
+      }),
+      cache: "no-store",
+      signal: AbortSignal.timeout(4_000),
+    }).catch(() => {}),
+  );
+}
+
+export async function proxy(request: NextRequest, event: NextFetchEvent) {
+  const ruta = request.nextUrl.pathname;
+
+  apuntarAgente(request, event, ruta);
+
+  /* Fuera de la intranet no hay nada mas que hacer: ni cliente de Supabase ni
+     llamada a getUser(). Esto es lo que mantiene la web rapida. */
+  if (!esIntranet(ruta)) return NextResponse.next({ request });
+
   let respuesta = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -49,7 +115,6 @@ export async function proxy(request: NextRequest) {
   /* El panel es privado. Se comprueba aqui ademas de en la pagina: si algun
      dia alguien anade una ruta nueva bajo /talents/panel y olvida el control,
      sigue estando cubierta. */
-  const ruta = request.nextUrl.pathname;
   if (!user && (ruta.startsWith("/talents/panel") || ruta.startsWith("/talents/marca"))) {
     const destino = request.nextUrl.clone();
     destino.pathname = "/talents/acceso";
@@ -63,5 +128,11 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/talents/panel/:path*", "/talents/marca/:path*", "/talents/acceso"],
+  /* Todas las paginas, y nada que no lo sea. Se dejan fuera los estaticos de
+     Next, las imagenes, los videos y las rutas de API: contar la descarga de
+     un .mp4 como una visita multiplicaria la cifra por las piezas que tiene la
+     pagina, que es justo el error que se intenta corregir. */
+  matcher: [
+    "/((?!_next/static|_next/image|api/|favicon|.*\\.(?:png|jpe?g|gif|svg|webp|avif|ico|mp4|webm|txt|xml|json|css|js|woff2?|otf|ttf)$).*)",
+  ],
 };

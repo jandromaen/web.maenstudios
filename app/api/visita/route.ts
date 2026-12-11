@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { identificar, esAutomatico } from "@/app/lib/agentes";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,11 +38,34 @@ export async function POST(request: Request) {
 
   if (!ciudad || !pais) return NextResponse.json({ ok: true, contado: false });
 
+  /*
+    Aquí solo se cuentan PERSONAS.
+
+    Todo lo automático lo apunta el middleware (proxy.ts), que lo ve en el
+    servidor y sabe de quién se trata. Contarlo también aquí lo duplicaría, y
+    con el renderizador de Vercel no es teórico: carga la página con un
+    navegador real tras cada despliegue, ejecuta este JavaScript y era el 92%
+    de las visitas de San Jose, el 36% del total del panel.
+  */
+  const agente = identificar(h.get("user-agent"));
+  if (esAutomatico(agente)) {
+    return NextResponse.json({ ok: true, contado: false, motivo: agente.nombre });
+  }
+
   try {
     await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-maen-visitas": secreto },
-      body: JSON.stringify({ ciudad, region, pais, lat, lon }),
+      body: JSON.stringify({
+        ciudad,
+        region,
+        pais,
+        lat,
+        lon,
+        agente: agente.nombre,
+        clase: agente.clase,
+        aPeticion: agente.aPeticion,
+      }),
       cache: "no-store",
       signal: AbortSignal.timeout(4_000),
     });
