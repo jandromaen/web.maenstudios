@@ -233,7 +233,20 @@ export async function POST(request: Request) {
       ].join("\n"),
     });
 
-    if (!error) {
+    /*
+      La comprobacion de los viernes manda un formulario de VERDAD a
+      proposito: rellenar el señuelo antispam ahorraria el correo, pero
+      entonces la ruta contestaria OK sin intentar el envio y no se probaria
+      nada. El correo, por tanto, se manda.
+
+      Lo que no tiene sentido es que ademas entre en Leads. No es un cliente:
+      es el CRM comprobandose a si mismo. Cada viernes dejaba un
+      «Comprobacion automatica (ignorar)» en el embudo que habia que borrar a
+      mano, y un embudo con basura se deja de mirar.
+    */
+    const esAutocomprobacion = origen === "informe-semanal";
+
+    if (!error && !esAutocomprobacion) {
       await registrarEnCrm({
         nombre,
         apellido,
