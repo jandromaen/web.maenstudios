@@ -94,7 +94,8 @@
 /* Tarjetas de carrusel */
 .bk--fdl .bk-lienzo .cars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .bk--fdl .bk-lienzo .car { background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
-.bk--fdl .bk-lienzo .car img { width: 100%; height: 360px; object-fit: cover; }
+.bk--fdl .bk-lienzo .car .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 0; }
+.bk--fdl .bk-lienzo .car .thumbs img { width: 100%; height: 380px; object-fit: cover; }
 .bk--fdl .bk-lienzo .car > div { padding: 26px 30px 30px; }
 .bk--fdl .bk-lienzo .car .k { font-size: 19px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
 .bk--fdl .bk-lienzo .car h3 { font-size: 36px; margin: 10px 0 12px; }

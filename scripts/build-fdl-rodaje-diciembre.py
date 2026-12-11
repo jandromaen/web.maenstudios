@@ -52,7 +52,7 @@ def diapo(id_, titulo, html):
 # ── Portada ───────────────────────────────────────────────────────────────
 diapo("portada", "Portada", f"""<section id="portada" data-transition="fade">
 {tiles()}
-<img class="fade" src="{IMG}/portada.jpg" alt="Bailaora girando con el vestido en movimiento" style="position:absolute; left:1100px; top:0px; width:820px; height:1080px; object-fit:cover; object-position:50% 35%; --i:0;">
+<img class="fade" src="{IMG}/ref/035-050.jpg" alt="Referencia: retrato en blanco y negro de una bailaora" style="position:absolute; left:1100px; top:0px; width:820px; height:1080px; object-fit:cover; object-position:50% 35%; --i:0;">
 <div style="position:absolute; left:1100px; top:0px; width:320px; height:1080px; background:linear-gradient(90deg, #2a0810, rgba(42,8,16,0));"></div>
 <p class="eyebrow" style="position:absolute; left:128px; top:96px;">Maen Studios · Madrid</p>
 <div style="position:absolute; left:128px; top:0px; width:900px; height:1080px; display:flex; flex-direction:column; justify-content:center;">
@@ -123,7 +123,7 @@ diapo("indice", "Lo que sale del día", f"""<section id="indice" data-transition
 # ── Reels ─────────────────────────────────────────────────────────────────
 REELS = [
     dict(
-        id="reel-1", n="Reel 1", titulo="Villancico en el patio", img="villancico.jpg",
+        id="reel-1", refs=[("016-011.jpg","Zambomba en un patio andaluz"),("016-012.jpg","Celebración entre compañeros"),("016-014.jpg","Patio con azulejos y macetas")], n="Reel 1", titulo="Villancico en el patio", img="villancico.jpg",
         alt="Artistas compartiendo un momento entre compañeros", pie="Referencia de tono: un momento entre compañeros",
         fecha="24 dic", tags=["Eventos", "Edición urgente"],
         texto="Un villancico tradicional tipo zambomba jerezana, más celebración entre compañeros que actuación. Arranca con los artistas llegando, una voz sola a la que se suman palmas, guitarra y el resto, y termina con todos cantando y la felicitación a cámara.",
@@ -135,7 +135,7 @@ REELS = [
         ],
     ),
     dict(
-        id="reel-2", n="Reel 2", titulo="A ti, que todavía no sé quién eres", img="reyes.jpg",
+        id="reel-2", refs=[("reyes.mp4","Vídeo de referencia: entrevista a una bailaora"),("017-015.jpg","Bailaora con traje de lunares"),("030-044.jpg","Escenario a oscuras")], n="Reel 2", titulo="A ti, que todavía no sé quién eres", img="reyes.jpg",
         alt="Bailaora en un momento cercano y natural", pie="La bailaora, cercana y real",
         fecha="2-3 ene", tags=["Reyes", "Edición urgente"],
         texto="Una bailaora sentada en el escenario vacío habla de su relación con el flamenco y de su ilusión de pequeña, y después se dirige a cámara a quien vendrá a verla. Se apagan las luces, suena el primer taconazo y entra un fragmento del espectáculo. Cierre: «Hay regalos que se abren. Y otros que se viven.»",
@@ -147,7 +147,7 @@ REELS = [
         ],
     ),
     dict(
-        id="reel-3", n="Reel 3", titulo="La cocina, en clave de cine", img=None,
+        id="reel-3", refs=[("../ref-cocina.mp4","Vídeo de referencia: montaje cinematográfico de cocina"),("cocina-22.jpg","Fuego en la sartén"),("032-046.jpg","Cóctel servido en barra")], n="Reel 3", titulo="La cocina, en clave de cine", img=None,
         fecha="Enero · semana 1", tags=["Gastronomía"],
         texto="Montaje cinematográfico centrado solo en lo gastronómico, como la referencia: fuego, manos, salsas que caen, el último toque antes del pase, la barra y el plato que sale hacia la mesa. Sin voz; el ritmo lo marcan el sonido de cocina y una guitarra.",
         need=[
@@ -159,7 +159,7 @@ REELS = [
         ],
     ),
     dict(
-        id="reel-4", n="Reel 4", titulo="Entrevista al chef en cocina", img="chef.jpg",
+        id="reel-4", refs=[("flambe.mp4","Vídeo de referencia: plato flambeado"),("cocina-6.jpg","Chef en su cocina"),("cocina-14.jpg","Salsa sobre el plato")], n="Reel 4", titulo="Entrevista al chef en cocina", img="chef.jpg",
         alt="Platos listos en el pase de cocina", pie="El pase con los platos listos",
         fecha="Enero · semana 3", tags=["Gastronomía", "Personal"],
         texto="En la línea de la entrevista que mejor ha funcionado en la cuenta: el chef habla mientras cocina, con subtítulos, intercalado con planos de los platos.",
@@ -171,7 +171,7 @@ REELS = [
         ],
     ),
     dict(
-        id="reel-5", n="Reel 5", titulo="Una noche en Flamenco de Leones", img="exp1.jpg",
+        id="reel-5", refs=[("028-040.jpg","Puerta de Alcalá de noche"),("022-027.jpg","Entrada de restaurante de noche"),("026-035.jpg","Audio guiño a Camarón")], n="Reel 5", titulo="Una noche en Flamenco de Leones", img="exp1.jpg",
         alt="El escenario de Flamenco de Leones con el mural detrás", pie="El escenario y el mural",
         fecha="Semana de agencias", tags=["Experiencia", "Subtítulos en inglés"],
         texto="La experiencia completa de principio a fin, para agencias y público internacional: la llegada frente a la Puerta de Alcalá, la cena, el espectáculo y los aplausos. Puede abrir con el audio guiño a Camarón, lejano y con eco.",
@@ -183,7 +183,7 @@ REELS = [
         ],
     ),
     dict(
-        id="reel-6", n="Reel 6", titulo="La noche desde la mesa, al compás", img="exp2.jpg",
+        id="reel-6", refs=[("palmas.mp4","Vídeo de referencia: palmas en primer plano"),("024-030.jpg","Bailaora dando palmas"),("025-031.jpg","Detalle de tacón y volante")], n="Reel 6", titulo="La noche desde la mesa, al compás", img="exp2.jpg",
         alt="Vista de la noche desde una mesa del tablao", pie="La noche vista desde la mesa",
         fecha="Enero · semana 4", tags=["Experiencia"],
         texto="La experiencia contada desde el punto de vista del cliente y montada al compás de las palmas: en cada golpe entra un clip (una copa, un plato, la escalera, un cuadro, un tacón, el público). El ritmo acelera y termina con la bailaora dando la última palma y mirando a cámara.",
@@ -198,19 +198,23 @@ REELS = [
 
 for k, r in enumerate(REELS):
     clase = ' class="alt"' if k % 2 else ""
-    if r["img"]:
-        visual = f"""<div class="rise" style="width:600px; flex:none; --i:1;">
-<img class="photo" src="{IMG}/{r['img']}" alt="{r['alt']}" style="width:600px; height:760px;">
-<p class="pie">{r['pie']}</p>
-</div>"""
-    else:
-        visual = f"""<div class="rise" style="width:600px; flex:none; --i:1;">
-<video src="{IMG}/ref-cocina.mp4" poster="{IMG}/ref-cocina.jpg" aria-label="Vídeo de referencia: montaje cinematográfico de cocina" autoplay muted loop playsinline preload="metadata" style="width:428px; height:760px; object-fit:cover; border:1px solid var(--line);"></video>
-<p class="pie">Referencia de formato: montaje cinematográfico de cocina</p>
+    def media(arch, alt, w, h, i):
+        src = f"{IMG}/ref/{arch}"
+        if arch.endswith(".mp4"):
+            return (f'<video src="{src}" poster="{src[:-4]}.jpg" aria-label="{alt}" autoplay muted loop playsinline preload="metadata" '
+                    f'style="width:{w}px; height:{h}px; object-fit:cover; border:1px solid var(--line);"></video>')
+        return f'<img class="photo" src="{src}" alt="Referencia: {alt}" style="width:{w}px; height:{h}px;">'
+    (m, ma), (a1, aa1), (a2, aa2) = r["refs"]
+    visual = f"""<div class="rise" style="width:680px; flex:none; --i:1;">
+<div style="display:flex; gap:16px;">
+{media(m, ma, 420, 760, 0)}
+<div style="display:flex; flex-direction:column; gap:16px;">{media(a1, aa1, 244, 372, 1)}{media(a2, aa2, 244, 372, 2)}</div>
+</div>
+<p class="pie">Referencias visuales</p>
 </div>"""
     html = f"""<section id="{r['id']}"{clase} data-transition="fade">
 {tiles()}
-<div style="display:flex; gap:96px; align-items:flex-start;">
+<div style="display:flex; gap:80px; align-items:flex-start;">
 {visual}
 <div style="flex:1; min-width:0;">
 <p class="eyebrow rise" style="--i:0;">{r['n']} · Vídeo</p>
@@ -237,17 +241,17 @@ for k, r in enumerate(REELS):
 
 # ── Carruseles ────────────────────────────────────────────────────────────
 CARS = [
-    ("c_bn.jpg", True, "Carrusel 1 · 27-30 dic", "Navidad y Reyes en blanco y negro",
+    (("020-022.jpg","020-024.jpg","020-026.jpg"), True, "Carrusel 1 · 27-30 dic", "Navidad y Reyes en blanco y negro",
      "Retrato del cantaor, volantes en movimiento, mesa con flores antes del show, guitarrista y bailaora, retrato de la bailaora y cuadro completo con un texto breve para regalar la experiencia."),
-    ("c_ret.jpg", False, "Carrusel 2 · Enero", "Retratos fuera del escenario",
+    (("033-047.jpg","007-006.jpg","030-043.jpg"), False, "Carrusel 2 · Enero", "Retratos fuera del escenario",
      "La bailaora entre azulejos en el patio, el cantaor en el reservado, el artista ante el mural y el espejo del camerino. Mirada, vestuario, manos, flor, pendientes y zapatos."),
-    ("c_cuadro.jpg", False, "Carrusel 3 · Enero", "Del cuadro a la vida",
+    (("035-048.jpg","019-016.jpg","019-021.jpg"), False, "Carrusel 3 · Enero", "Del cuadro a la vida",
      "Cada artista imita la postura, el gesto o la mirada del cuadro o mural que tiene al lado, en la entrada, la escalera y las salas. En analógico."),
-    ("c_guit.jpg", False, "Carrusel 4 · Enero", "El guitarrista",
+    (("036-052.jpg","036-055.jpg","036-056.jpg"), False, "Carrusel 4 · Enero", "El guitarrista",
      "Retratos simbólicos con su guitarra en el camerino o en la sala reservada, junto a una flor, un cuadro o una botella de vino."),
-    ("c_gastro.jpg", False, "Carrusel 5 · Enero", "La mesa de Leones",
+    (("028-036.jpg","cocina-26.jpg","cocina-18.jpg"), False, "Carrusel 5 · Enero", "La mesa de Leones",
      "5-6 platos tipo bodegón con luz cuidada, el chef emplatando, la mesa servida y las copas. Sale del bloque de cocina."),
-    ("c_exp.jpg", False, "Carrusel 6 · Agencias", "La experiencia / The experience",
+    (("028-040.jpg","028-037.jpg","022-027.jpg"), False, "Carrusel 6 · Agencias", "La experiencia / The experience",
      "En español e inglés: frente a la Puerta de Alcalá, cena, espectáculo, el arte del espacio, grupos y eventos. Sala llena, mesas de grupo, escenario, brindis."),
 ]
 
@@ -256,8 +260,9 @@ def tarjetas(xs, base):
     out = []
     for n, (img, bn, k, t, d) in enumerate(xs):
         cls = "bn" if bn else ""
+        thumbs = "".join(f'<img class="{cls}" src="{IMG}/ref/{x}" alt="Referencia para {t}">' for x in img)
         out.append(
-            f'<div class="car rise" style="--i:{base + n};"><img class="{cls}" src="{IMG}/{img}" alt="{t}">'
+            f'<div class="car rise" style="--i:{base + n};"><div class="thumbs">{thumbs}</div>'
             f'<div><p class="k">{k}</p><h3>{t}</h3><p>{d}</p></div></div>'
         )
     return "".join(out)
@@ -265,7 +270,7 @@ def tarjetas(xs, base):
 
 diapo("fotografia", "Fotografía", f"""<section id="fotografia" class="alt" data-transition="fade" style="display:flex; flex-direction:column; justify-content:center;">
 {tiles()}
-<img class="photo fade" src="{IMG}/c_ret.jpg" alt="Retrato de artista en uno de los espacios del local" style="position:absolute; left:1100px; top:0px; width:820px; height:1080px; border:0; --i:0;">
+<img class="photo fade" src="{IMG}/ref/035-049.jpg" alt="Referencia: retrato pictórico de una bailaora con mantón" style="position:absolute; left:1100px; top:0px; width:820px; height:1080px; border:0; --i:0;">
 <p class="eyebrow rise" style="--i:0;">Fotografía · Seis carruseles</p>
 <div class="rule"></div>
 <h1 class="rise" style="width:900px; font-size:112px; --i:1;">Fuera del escenario</h1>
