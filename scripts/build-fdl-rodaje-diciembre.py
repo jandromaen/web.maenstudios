@@ -290,48 +290,6 @@ diapo("carruseles-2", "Carruseles 4-6", f"""<section id="carruseles-2" data-tran
 {pie()}
 </section>""")
 
-# ── Calendario ────────────────────────────────────────────────────────────
-SEMANAS = [
-    ("Diciembre", [("Reel 1 · Villancico", "24 dic"), ("Carrusel 1 · Blanco y negro", "27-30 dic")]),
-    ("Enero · sem. 1", [("Reel 2 · Reyes", "2-3 ene"), ("Reel 3 · Cocina de cine", ""), ("Carrusel 2 · Retratos", "")]),
-    ("Enero · sem. 2", [("Carrusel 5 · La mesa de Leones", ""), ("Carrusel 3 · Del cuadro a la vida", "")]),
-    ("Agencias", [("Reel 5 · Una noche en Leones", ""), ("Carrusel 6 · La experiencia", ""), ("Stories", "Agenda abierta para febrero")]),
-    ("Enero · sem. 3-4", [("Reel 4 · Entrevista al chef", ""), ("Reel 6 · La noche desde la mesa", ""), ("Carrusel 4 · El guitarrista", "")]),
-]
-sem_html = "".join(
-    f'<div class="sem rise" style="--i:{n + 2};"><h3>{t}</h3><ul>'
-    + "".join(f"<li>{a}{f'<span>{b}</span>' if b else ''}</li>" for a, b in items)
-    + "</ul></div>"
-    for n, (t, items) in enumerate(SEMANAS)
-)
-diapo("calendario", "Calendario orientativo", f"""<section id="calendario" class="alt" data-transition="fade">
-{tiles()}
-<p class="eyebrow rise" style="--i:0;">Calendario orientativo</p>
-<div class="rule"></div>
-<h2 class="rise" style="--i:1;">Qué sale y cuándo</h2>
-<div class="semanas" style="margin-top:64px;">{sem_html}</div>
-<p class="body rise" style="margin-top:56px; font-size:24px; --i:8;">La semana de agencias se coloca cuando tengamos la fecha; el resto se reordena alrededor.</p>
-{pie()}
-</section>""")
-
-# ── Imprescindible ────────────────────────────────────────────────────────
-IMP = [
-    ("Artistas pronto", "Todos en el local con tiempo, vestidos y maquillados, para el villancico, la pieza de Reyes y los retratos antes de abrir puertas."),
-    ("Dos ediciones urgentes", "El villancico montado antes del 22 y el reel de Reyes antes del 30."),
-    ("Cocina preparada", "5-6 platos listos para grabar y fotografiar, y el chef disponible antes del servicio."),
-    ("Una mesa propia", "Amigos o equipo para los planos cercanos de cena, o permisos de imagen de los clientes."),
-    ("Equipo", "Dos operadores de vídeo y un fotógrafo, con carrete analógico para Del cuadro a la vida."),
-    ("Audio", "Micro dedicado para el villancico, solapa para el chef y la bailaora, sonido ambiente de cocina."),
-]
-imp_html = "".join(f'<div class="rise" style="--i:{n + 2};"><h3>{t}</h3><p>{d}</p></div>' for n, (t, d) in enumerate(IMP))
-diapo("imprescindible", "Imprescindible para el día", f"""<section id="imprescindible" data-transition="fade">
-<p class="eyebrow rise" style="--i:0;">Miércoles 16</p>
-<div class="rule"></div>
-<h2 class="rise" style="--i:1;">Imprescindible para el día</h2>
-<div class="imp" style="margin-top:64px;">{imp_html}</div>
-{pie()}
-</section>""")
-
 # ── Cierre ────────────────────────────────────────────────────────────────
 diapo("cierre", "Cierre", f"""<section id="cierre" class="alt" data-transition="fade" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
 {tiles()}
