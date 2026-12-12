@@ -110,7 +110,7 @@ PLAN = {
             "Segundo capítulo de «Si notas…». El tercero, el domingo.\n\n"
             f"#abdominales {HASH}")),
         13: dict(montado=True, guion=4, titulo="¿Haces sentadillas y no notas el glúteo?", sin_serie=True,
-               cortes=["¿Haces", "sentadillas y no", "notas el glúteo?"], foto="/pitch/level-up-calendario/diciembre/foto-dom-13.jpg", fondo="center/cover",
+               cortes=["¿Haces", "sentadillas y no", "notas el glúteo?"], foto="/pitch/level-up-calendario/diciembre/foto-dom-13.jpg?v=2", fondo="center/cover",
                # Ajustado al vídeo montado (Lu 4.1 reel normal, Lu 4.2 reel de prueba). Es el «tercero» que anuncia el copy del martes 8.
                gancho="Texto: «¿Haces sentadillas y no notas el glúteo?» · Reel normal (Lu 4.1): «Si haces sentadillas y solo lo notas en los cuádriceps, mira esto.» · "
                       "Reel de prueba (Lu 4.2, 2.º vídeo del carrusel): «¿Haces sentadillas y no notas que trabajen los glúteos? Mira esto.»",
