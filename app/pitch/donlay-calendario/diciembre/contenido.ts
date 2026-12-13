@@ -75,7 +75,7 @@ export const CONTENIDO: Contenido = {
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/dom-20-3.webp",
+        "url": "/pitch/donlay-calendario/diciembre/dom-20-3-v2.webp",
         "tipo": "imagen"
       },
       {
