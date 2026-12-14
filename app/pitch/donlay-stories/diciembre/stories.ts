@@ -269,7 +269,7 @@ export const STORIES: Story[] = [
   "tipo": "Diaria",
   "titulo": "Solsticio de invierno · 冬至",
   "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
-  "img": "/pitch/donlay-stories/diciembre/22-1.jpg?v=20fc34d3"
+  "img": "/pitch/donlay-stories/diciembre/22-1.jpg?v=53b2c7cd"
  },
  {
   "dia": 23,
