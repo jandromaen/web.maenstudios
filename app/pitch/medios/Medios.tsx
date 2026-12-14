@@ -12,6 +12,8 @@ export type Medio = {
   portada?: string;
   /** Vídeos: no arrancan solos; se ve la portada hasta pulsar play (con sonido) */
   alPulsar?: boolean;
+  /** Vídeos aún sin aprobar: solo se ve la portada con un aviso, no se puede reproducir */
+  bloqueado?: boolean;
 };
 export type Contenido = Record<string, { medios: Medio[]; drive?: string }>;
 
@@ -97,6 +99,18 @@ export function CapaMedios({
 function Pieza({ medio, portada }: { medio: Medio; portada?: boolean }) {
   const estilo = { width: "100%", height: "100%", objectFit: (portada ? "cover" : (medio.ajuste ?? "cover")) as "cover" | "contain", display: "block" };
   if (medio.tipo === "video") {
+    if (medio.bloqueado) {
+      return (
+        <div style={{ position: "relative", width: "100%", height: "100%" }}>
+          {medio.portada && <img src={medio.portada} alt="" draggable={false} decoding="async" style={estilo} />}
+          {!portada && (
+            <div style={{ position: "absolute", left: "50%", bottom: 40, transform: "translateX(-50%)", whiteSpace: "nowrap", padding: "14px 26px", borderRadius: 999, background: "rgba(29,29,27,0.72)", color: "#FFFFFF", fontSize: 26, fontWeight: 600, letterSpacing: 0.2 }}>
+              Pendiente de aprobación
+            </div>
+          )}
+        </div>
+      );
+    }
     if (portada && medio.portada) {
       return <img src={medio.portada} alt="" draggable={false} decoding="async" style={estilo} />;
     }
@@ -302,8 +316,8 @@ function Pantalla({ medios }: { medios: Medio[] }) {
           transition: arrastre ? "none" : "transform 380ms cubic-bezier(0.22, 0.61, 0.36, 1)",
         }}
       >
-        {medios.map((m) => (
-          <div key={m.url} style={{ flex: "0 0 100%", height: "100%" }}>
+        {medios.map((m, k) => (
+          <div key={`${k}-${m.url}`} style={{ flex: "0 0 100%", height: "100%" }}>
             <Pieza medio={m} />
           </div>
         ))}
