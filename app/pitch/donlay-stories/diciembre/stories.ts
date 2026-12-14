@@ -8,7 +8,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Esta Navidad, ven a Don Lay",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/04-1.jpg?v=c3f68ebe"
  },
  {
@@ -58,7 +58,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Dos días de paciencia",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/07-1.jpg?v=0ee0f9ce"
  },
  {
@@ -68,7 +68,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Tu mesa para las fiestas",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/07-2.jpg?v=4bb65794"
  },
  {
@@ -78,7 +78,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "El maestro del pato",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/08-1.jpg?v=2fe712d5"
  },
  {
@@ -88,7 +88,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Entero, al centro",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/09-1.jpg?v=129046f8"
  },
  {
@@ -98,7 +98,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Una mesa para brindar",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/09-2.jpg?v=0c1bd14a"
  },
  {
@@ -108,7 +108,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Cócteles de autor",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/10-1.jpg?v=8ead5b15"
  },
  {
@@ -118,7 +118,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Pato laqueado",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/10-2.jpg?v=543327e2"
  },
  {
@@ -128,7 +128,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Una sala con luz propia",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/11-1.jpg?v=30c5567d"
  },
  {
@@ -168,7 +168,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "La cocina, a la vista",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/14-1.jpg?v=24f175ad"
  },
  {
@@ -178,7 +178,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Recién salido, a tu mesa",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/15-1.jpg?v=4d5efcac"
  },
  {
@@ -188,7 +188,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Una sala para celebrar",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/15-2.jpg?v=aa113a69"
  },
  {
@@ -198,7 +198,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Una Navidad para dos",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/16-1.jpg?v=6ec651ab"
  },
  {
@@ -208,7 +208,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Xiao long bao de Shanghái",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/17-1.jpg?v=2953f036"
  },
  {
@@ -218,7 +218,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Celebra en la mesa",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/17-2.jpg?v=daabacbe"
  },
  {
@@ -258,7 +258,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Crujiente, al wok",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/21-1.jpg?v=022c4ddf"
  },
  {
@@ -268,7 +268,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Solsticio de invierno · 冬至",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/22-1.jpg?v=249bb96c"
  },
  {
@@ -278,7 +278,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Antes de Navidad",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/23-1.jpg?v=3cb8dda4"
  },
  {
@@ -328,7 +328,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Despide el año en Don Lay",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/28-1.jpg?v=6624613a"
  },
  {
@@ -338,7 +338,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Mochi de maracuyá y pera",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/29-1.jpg?v=d14908f1"
  },
  {
@@ -348,7 +348,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Dim sum y vino tinto",
-  "boton": "Reserva tu mesa",
+  "boton": "Llámanos · 910 91 63 19",
   "img": "/pitch/donlay-stories/diciembre/30-1.jpg?v=d8fecf78"
  },
  {
