@@ -337,9 +337,9 @@ export const STORIES: Story[] = [
   "n": 1,
   "total": 1,
   "tipo": "Diaria",
-  "titulo": "Mochi de maracuyá y pera",
+  "titulo": "Arroz salvaje venere",
   "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
-  "img": "/pitch/donlay-stories/diciembre/29-1.jpg?v=738b4c96"
+  "img": "/pitch/donlay-stories/diciembre/29-1.jpg?v=8b7da44d"
  },
  {
   "dia": 30,
