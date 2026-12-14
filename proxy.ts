@@ -45,6 +45,25 @@ function apuntarAgente(
   event: NextFetchEvent,
   ruta: string,
 ) {
+  /*
+    INTERRUPTOR, apagado por defecto.
+
+    Se encendio esto el 11 de diciembre dando por hecho que serian unas 60
+    peticiones al dia, que es lo que decia el contador de visitas. Eran ~1.250
+    a la HORA: el contador solo veia a quien ejecuta JavaScript, asi que medi
+    el volumen con la misma herramienta ciega que queria arreglar. Un rastreador
+    recorre las 30 fichas de cliente, los 20 articulos y las landings de una
+    sentada, y cada pagina era una llamada al CRM.
+
+    Ademas la tabla visitas_agente todavia no existe, asi que cada una de esas
+    llamadas terminaba en un RPC inexistente contra una base de datos que
+    acabo sin responder.
+
+    Para volver a encenderlo: aplicar la migracion y poner VISITAS_AGENTES=on,
+    pero antes hay que limitar el ritmo. Medido, no supuesto.
+  */
+  if (process.env.VISITAS_AGENTES !== "on") return;
+
   const url = process.env.CRM_VISITAS_URL;
   const secreto = process.env.CRM_VISITAS_SECRET;
   if (!url || !secreto) return;
