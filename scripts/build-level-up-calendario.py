@@ -179,10 +179,10 @@ PLAN = {
             "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
             "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
             f"{HASH}")),
-        17: dict(montado=True, guion=12, titulo="¿Por qué entrenar fuerza después de los 35?", sin_serie=True,
-               cortes=["¿Por qué entrenar", "fuerza después", "de los 35?"], foto="/pitch/level-up-calendario/diciembre/foto-lu12.jpg?v=1", fondo="center/cover",
+        17: dict(montado=True, guion=12, titulo="La importancia de ganar fuerza desde los 35", sin_serie=True,
+               cortes=["La importancia de", "ganar fuerza", "desde los 35"], foto="/pitch/level-up-calendario/diciembre/foto-lu12.jpg?v=2", fondo="center/cover",
                # Ajustado al vídeo montado (Lu 12). La palabra clave que dice Lucía es EMPEZAR.
-               gancho="Texto: «¿Por qué entrenar fuerza después de los 35?» · Voz: «¿Por qué es especialmente importante que las mujeres empecemos a entrenar fuerza después de los 35?»",
+               gancho="Texto: «Si quieres empezar a ganar fuerza desde los 35 · Comenta EMPEZAR» · Voz: «¿Por qué es especialmente importante que empecemos a trabajar fuerza las mujeres después de los 35?»",
                cierre="«Comenta EMPEZAR y te ayudo con una planificación realista para que empieces desde cero.»",
                copy=(
             "¿Por qué es tan importante que las mujeres empecemos a entrenar fuerza después de los 35?\n\n"
