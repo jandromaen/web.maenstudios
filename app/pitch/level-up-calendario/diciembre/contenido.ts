@@ -12,6 +12,32 @@ export const CONTENIDO: Contenido = {
       }
     ]
   },
+  "jue-17": {
+    "medios": [
+      {
+        "url": "/pitch/level-up-calendario/diciembre/lu12-1.mp4",
+        "tipo": "video",
+        "alPulsar": true,
+        "portada": "/pitch/level-up-calendario/diciembre/lu12-portada.jpg"
+      }
+    ]
+  },
+  "dom-20": {
+    "medios": [
+      {
+        "url": "/pitch/level-up-calendario/diciembre/dom-20-1.mp4",
+        "tipo": "video",
+        "alPulsar": true,
+        "portada": "/pitch/level-up-calendario/diciembre/dom-20-portada.jpg"
+      },
+      {
+        "url": "/pitch/level-up-calendario/diciembre/dom-20-2.mp4",
+        "tipo": "video",
+        "alPulsar": true,
+        "portada": "/pitch/level-up-calendario/diciembre/dom-20-2-portada.jpg"
+      }
+    ]
+  },
   "dom-13": {
     "medios": [
       {

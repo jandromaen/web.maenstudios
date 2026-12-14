@@ -46,6 +46,8 @@ DRIVE = {(2026, 12): {
     2: "https://drive.google.com/drive/folders/14UXnHoHOWZlIqu_yv_uDdrvNaS7wM-e7",
     4: "https://drive.google.com/drive/folders/10AV6Z9rRg3ISPKNfcNNZKPYXjqVD5hGD",
     15: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
+    17: "https://drive.google.com/drive/folders/10UdXd6jmI6WCpiGS3bcVNSfqGX0Ld1kT",
+    20: "https://drive.google.com/drive/folders/1rtx1mdyJDDflia_ZmIALtZvEUiFVxmZT",
 }}
 
 WEB = "https://levelup.luciaentrenadorapersonal.com/wp-content/uploads/"
@@ -123,11 +125,19 @@ PLAN = {
             "Guárdalo y pruébalo en tu próximo entreno.\n\n"
             "Tercer capítulo de «Si notas…».\n\n"
             f"#sentadillas #gluteos {HASH}")),
-        20: dict(guion=9, copy=(
+        20: dict(montado=True, guion=9, titulo="¿Adelgazar o ganar fuerza?", sin_serie=True,
+               cortes=["¿Adelgazar o", "ganar fuerza?"], foto="/pitch/level-up-calendario/diciembre/foto-dom-20.jpg?v=1", fondo="center/cover",
+               # Ajustado al vídeo montado (Lu 9.1 reel normal, Lu 9.2 reel de prueba).
+               gancho="Texto: «¿Adelgazar o ganar fuerza?» · Reel normal (Lu 9.1): «¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?» · "
+                      "Reel de prueba (Lu 9.2, 2.º vídeo del carrusel): «Deja de intentar perder kilos. Empieza a sentirte más fuerte.»",
+               cierre="«¿Y tú entrenas principalmente para perder peso o también para ganar fuerza? Te leo.»",
+               copy=(
             "¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?\n\n"
-            "Nos obsesiona perder barriga, cartucheras o peso, y se nos olvida lo importante que es ganar fuerza. "
-            "Mantener nuestras capacidades físicas mejora nuestro físico y nuestra salud.\n\n"
-            "¿Deberíamos hablar más de ganar fuerza y menos de perder kilos? Te leo.\n\n"
+            "Lo veo constantemente con las mujeres que me escriben para empezar a entrenar. Llegan preocupadas por perder unos kilos, "
+            "pero a medida que entrenan ganan músculo, empiezan a verse mejor y descubren todo lo que su cuerpo es capaz de hacer.\n\n"
+            "Y muchas veces ocurre sin haber perdido esos kilos que tanto les preocupaban. Han mejorado su composición corporal y se ven y se sienten mejor.\n\n"
+            "Ganar fuerza es mucho más que una cuestión estética. Es sentirte ágil, poder seguir haciendo deporte y mantener tu autonomía a medida que nos hacemos mayores.\n\n"
+            "¿Y tú? ¿Entrenas sobre todo para perder peso o también para ganar fuerza? Te leo.\n\n"
             f"#mujeresfuertes {HASH}")),
         22: dict(guion=6, copy=(
             "¿Haces puente de glúteo y te cargan las lumbares?\n\n"
@@ -169,11 +179,19 @@ PLAN = {
             "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
             "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
             f"{HASH}")),
-        17: dict(guion=12, copy=(
-            "¿Por qué es tan importante que las mujeres entrenemos fuerza?\n\n"
-            "Para mantener la masa muscular, mejorar la salud ósea y conservar nuestra autonomía. "
-            "Sobre todo a partir de los 35-40 y en la transición a la menopausia.\n\n"
-            "Si nunca lo has hecho, comenta NIVEL0 y te enseño a empezar.\n\n"
+        17: dict(montado=True, guion=12, titulo="¿Por qué entrenar fuerza después de los 35?", sin_serie=True,
+               cortes=["¿Por qué entrenar", "fuerza después", "de los 35?"], foto="/pitch/level-up-calendario/diciembre/foto-lu12.jpg?v=1", fondo="center/cover",
+               # Ajustado al vídeo montado (Lu 12). La palabra clave que dice Lucía es EMPEZAR.
+               gancho="Texto: «¿Por qué entrenar fuerza después de los 35?» · Voz: «¿Por qué es especialmente importante que las mujeres empecemos a entrenar fuerza después de los 35?»",
+               cierre="«Comenta EMPEZAR y te ayudo con una planificación realista para que empieces desde cero.»",
+               copy=(
+            "¿Por qué es tan importante que las mujeres empecemos a entrenar fuerza después de los 35?\n\n"
+            "A partir de esta etapa hay algo que deberíamos tener muy presente, cuidar nuestra masa muscular y nuestros huesos. "
+            "Con los años, y sobre todo con los cambios hormonales de la perimenopausia y la menopausia, podemos perder masa muscular y densidad ósea.\n\n"
+            "La forma de prevenirlo es entrenar la fuerza. No necesitas levantar muchísimo peso ni pasarte horas en el gimnasio. "
+            "Necesitas empezar de forma progresiva y ser constante.\n\n"
+            "Entrenar fuerza no es solo una cuestión de estética. Es invertir en tu salud, en tu autonomía y en cómo quieres llegar a los 60, 70 u 80 años.\n\n"
+            "¿Tienes más de 35 y todavía no has empezado? Comenta EMPEZAR y te ayudo con una planificación realista para que empieces desde cero.\n\n"
             f"#mujeres35 #menopausia {HASH}")),
     },
 }
