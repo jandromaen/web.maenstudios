@@ -25,9 +25,8 @@ export const CONTENIDO: Contenido = {
   "dom-20": {
     "medios": [
       {
-        "url": "",
+        "url": "/pitch/level-up-calendario/diciembre/dom-20-1.mp4?v=2",
         "tipo": "video",
-        "bloqueado": true,
         "alPulsar": true,
         "portada": "/pitch/level-up-calendario/diciembre/dom-20-portada.jpg"
       },
