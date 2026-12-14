@@ -8,7 +8,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Esta Navidad, ven a Don Lay",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/04-1.jpg?v=c3f68ebe"
  },
  {
@@ -28,7 +28,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Hecho a mano cada día",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/05-1.jpg?v=1b12472c"
  },
  {
@@ -38,7 +38,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Cenas de empresa",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/05-2.jpg?v=d1a8c83e"
  },
  {
@@ -48,7 +48,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Dim Sum Early Lunch",
-  "boton": "Contáctanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/06-1.jpg?v=fbcece9f"
  },
  {
@@ -58,7 +58,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Dos días de paciencia",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/07-1.jpg?v=0ee0f9ce"
  },
  {
@@ -68,7 +68,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Tu mesa para las fiestas",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/07-2.jpg?v=4bb65794"
  },
  {
@@ -78,7 +78,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "El maestro del pato",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/08-1.jpg?v=2fe712d5"
  },
  {
@@ -88,7 +88,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Entero, al centro",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/09-1.jpg?v=129046f8"
  },
  {
@@ -98,7 +98,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Una mesa para brindar",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/09-2.jpg?v=0c1bd14a"
  },
  {
@@ -108,7 +108,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Cócteles de autor",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/10-1.jpg?v=8ead5b15"
  },
  {
@@ -118,7 +118,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Pato laqueado",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/10-2.jpg?v=543327e2"
  },
  {
@@ -128,7 +128,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Una sala con luz propia",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/11-1.jpg?v=30c5567d"
  },
  {
@@ -138,7 +138,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Hakao de bogavante azul",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/12-1.jpg?v=9f702e74"
  },
  {
@@ -148,7 +148,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Platos al centro, sobremesa larga",
-  "boton": "Contáctanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/13-1.jpg?v=4d3f6c3b"
  },
  {
@@ -158,7 +158,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Fin de año en compañía",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/13-2.jpg?v=009accda"
  },
  {
@@ -168,7 +168,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "La cocina, a la vista",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/14-1.jpg?v=24f175ad"
  },
  {
@@ -178,7 +178,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Recién salido, a tu mesa",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/15-1.jpg?v=4d5efcac"
  },
  {
@@ -188,7 +188,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Una sala para celebrar",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/15-2.jpg?v=aa113a69"
  },
  {
@@ -198,7 +198,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Una Navidad para dos",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/16-1.jpg?v=6ec651ab"
  },
  {
@@ -208,7 +208,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Diaria",
   "titulo": "Xiao long bao de Shanghái",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/17-1.jpg?v=2953f036"
  },
  {
@@ -218,7 +218,7 @@ export const STORIES: Story[] = [
   "total": 2,
   "tipo": "Navidad",
   "titulo": "Celebra en la mesa",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/17-2.jpg?v=daabacbe"
  },
  {
@@ -228,7 +228,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Cenas de empresa",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/18-1.jpg?v=6daaab7a"
  },
  {
@@ -238,7 +238,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Celebra la Navidad",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/19-1.jpg?v=eb431eb6"
  },
  {
@@ -248,7 +248,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Dim Sum Early Lunch",
-  "boton": "Contáctanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/20-1.jpg?v=1cd6c559"
  },
  {
@@ -258,7 +258,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Crujiente, al wok",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/21-1.jpg?v=022c4ddf"
  },
  {
@@ -268,7 +268,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Solsticio de invierno · 冬至",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/22-1.jpg?v=249bb96c"
  },
  {
@@ -278,7 +278,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Antes de Navidad",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/23-1.jpg?v=3cb8dda4"
  },
  {
@@ -288,7 +288,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Nochebuena · Esta noche, buena mesa",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/24-1.jpg?v=e1265790"
  },
  {
@@ -308,7 +308,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Después de las fiestas",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/26-1.jpg?v=27d1b4aa"
  },
  {
@@ -318,7 +318,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "La cocina por dentro",
-  "boton": "Contáctanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/27-1.jpg?v=abcc0e91"
  },
  {
@@ -328,7 +328,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Despide el año en Don Lay",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/28-1.jpg?v=6624613a"
  },
  {
@@ -338,7 +338,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Mochi de maracuyá y pera",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/29-1.jpg?v=d14908f1"
  },
  {
@@ -348,7 +348,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Dim sum y vino tinto",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/30-1.jpg?v=d8fecf78"
  },
  {
@@ -358,7 +358,7 @@ export const STORIES: Story[] = [
   "total": 1,
   "tipo": "Diaria",
   "titulo": "Nochevieja · Gracias por este año",
-  "boton": "Llámanos · 910 91 63 19",
+  "boton": "Contáctanos · 910 91 63 19 + enlace de la bio",
   "img": "/pitch/donlay-stories/diciembre/31-1.jpg?v=0c65b613"
  }
 ];
