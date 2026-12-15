@@ -575,8 +575,7 @@ def cierre(mes_titulo):
     return seccion("cierre", NOCHE, ROTO,
         f'<p style="position:absolute;left:0;width:1920px;top:380px;text-align:center;font-size:88px;font-weight:700;color:{MELO}">Level Up Workout</p>'
         '<div style="position:absolute;left:930px;top:520px;width:60px;height:2px;background:rgba(247,243,238,.4)"></div>'
-        '<img src="/pitch/donlay-calendario/maen-logo.png" alt="Maen Studios" style="position:absolute;left:660px;top:570px;width:600px;height:47px;object-fit:contain">'
-        f'<p style="position:absolute;left:0;width:1920px;top:670px;text-align:center;font-size:32px;font-weight:500">Calendario de publicaciones · {mes_titulo}</p>')
+        f'<p style="position:absolute;left:0;width:1920px;top:570px;text-align:center;font-size:32px;font-weight:500">Calendario de publicaciones · {mes_titulo}</p>')
 
 
 def main():
