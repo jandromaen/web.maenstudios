@@ -506,6 +506,42 @@ def feed_nuevo(mes_titulo):
     return {"id": "feed-nuevo", "titulo": "Nuevo feed", "html": seccion("feed-nuevo", ROTO, INK, fuentes + cabecera(mes_titulo) + izq + ref + movil)}
 
 
+def codigo_visual(mes_titulo):
+    fuentes = "<style>@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Jost:wght@400;600;700&display=swap');</style>"
+    lab = lambda x: f'<p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:rgba(21,31,48,.5)">{x}</p>'
+    colores = "".join(
+        f'<div style="display:flex;flex-direction:column;gap:8px"><div style="width:130px;height:84px;border-radius:12px;background:{c};box-shadow:inset 0 0 0 1px rgba(21,31,48,.1)"></div>'
+        f'<p style="font-size:15px;font-weight:600">{n}</p><p style="font-size:13px;color:rgba(21,31,48,.6)">{h} · {u}</p></div>'
+        for n, c, h, u in [("Crema", "#F4EEE6", "#F4EEE6", "fondos"), ("Azul noche", NOCHE, "#151F30", "texto y velo"),
+                           ("Melocotón", MELO, "#FFCB9A", "único acento"), ("Arena", "#E6DDD1", "#E6DDD1", "neutro")])
+    tipos = ('<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">'
+             '<div style="background:#fff;border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:6px">'
+             '<p style="font-family:Jost,sans-serif;font-size:34px;font-weight:700;letter-spacing:1px;text-transform:uppercase">La frase</p>'
+             '<p style="font-size:14px;line-height:1.5;color:rgba(21,31,48,.65)">Jost negrita en mayúsculas. Corta, máximo cuatro palabras.</p></div>'
+             f'<div style="background:{NOCHE};border-radius:14px;padding:22px 26px;display:flex;flex-direction:column;gap:6px">'
+             f'<p style="font-family:Pacifico,cursive;font-size:36px;line-height:1.25;color:{MELO}">palabra clave</p>'
+             '<p style="font-size:14px;line-height:1.5;color:rgba(247,243,238,.8)">Pacifico en melocotón. Una o dos palabras, siempre debajo.</p></div></div>')
+    reglas = "".join(
+        f'<div style="display:flex;gap:14px"><p style="font-family:Pacifico,cursive;font-size:24px;line-height:1;color:{MELO_TXT};width:26px;flex:none">{n}</p>'
+        f'<div style="display:flex;flex-direction:column;gap:3px"><p style="font-size:15px;font-weight:600">{a}</p><p style="font-size:14px;line-height:1.5;color:rgba(21,31,48,.68)">{b}</p></div></div>'
+        for n, (a, b) in enumerate([("Lucía en el centro", "Una persona en cada portada, con la cara a la vista. El título nunca la tapa."),
+                                    ("Un solo acento", "Melocotón para la palabra clave. Ningún otro color de texto."),
+                                    ("Degradado sutil", "Un velo melocotón suave abajo y, en algunas portadas, un brillo arriba."),
+                                    ("La misma luz", "El mismo ajuste cálido en todas las fotos y vídeos. Nunca blanco y negro."),
+                                    ("Ropa y fondos", "Crema, blanco, azul marino o melocotón. Fondos limpios y ordenados."),
+                                    ("Sin etiquetas", "Solo frase y palabra clave, centradas, para que se lean en el feed.")], 1))
+    izq = (f'<div style="position:absolute;left:72px;top:140px;width:1060px;display:flex;flex-direction:column;gap:30px">'
+           '<div style="display:flex;flex-direction:column;gap:10px"><p style="font-size:13px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.5)">Guía</p>'
+           f'<h2 style="font-size:56px;font-weight:700;line-height:1.05">Código visual <span style="font-family:Pacifico,cursive;font-weight:400;color:{MELO_TXT}">Level Up</span></h2></div>'
+           f'<div style="display:flex;flex-direction:column;gap:14px">{lab("Colores")}<div style="display:flex;gap:26px">{colores}</div></div>'
+           f'<div style="display:flex;flex-direction:column;gap:14px">{lab("Tipografía")}{tipos}</div>'
+           f'<div style="display:flex;flex-direction:column;gap:16px">{lab("Reglas")}<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 34px">{reglas}</div></div></div>')
+    ejemplo = (f'<div style="position:absolute;left:1270px;top:130px;display:flex;flex-direction:column;gap:12px;align-items:center">'
+               '<div style="width:486px;height:864px;border-radius:18px;overflow:hidden;box-shadow:0 14px 40px rgba(21,31,48,.16);background:#151F30 url(/pitch/level-up-calendario/diciembre/dom-20-portada-nueva.jpg?v=1) center/cover"></div>'
+               '<p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.5)">Ejemplo · portada de reel</p></div>')
+    return {"id": "codigo-visual", "titulo": "Código visual", "html": seccion("codigo-visual", ROTO, INK, fuentes + cabecera(mes_titulo) + izq + ejemplo)}
+
+
 def dia(anio, mes, d, nombre, mes_titulo):
     wd = calendar.weekday(anio, mes, d)
     sid = did(anio, mes, d)
@@ -651,6 +687,7 @@ def main():
         {"id": "calendario", "titulo": "Calendario", "html": calendario_diapo(anio, mes, nombre, mes_titulo)},
         {"id": "feed", "titulo": f"Feed de {nombre}", "html": feed(anio, mes, nombre, mes_titulo)},
         feed_nuevo(mes_titulo),
+        codigo_visual(mes_titulo),
     ]
     diapos += [dia(anio, mes, d, nombre, mes_titulo) for d in reels(anio, mes) if not publicado(anio, mes, d)]
     diapos.append(portada_paid(mes_titulo))
