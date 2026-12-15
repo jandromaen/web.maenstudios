@@ -111,7 +111,7 @@ export const CONTENIDO: Contenido = {
         "etiqueta": "Reel de prueba",
         "tipo": "video",
         "alPulsar": true,
-        "portada": "/pitch/level-up-calendario/diciembre/dom-20-2-portada.jpg"
+        "portada": "/pitch/level-up-calendario/diciembre/dom-20-portada.jpg?v=2"
       }
     ]
   },
