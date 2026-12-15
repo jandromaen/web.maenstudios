@@ -489,21 +489,36 @@ def portada_paid(mes_titulo):
         '<p style="position:absolute;left:0;width:1920px;top:640px;text-align:center;font-size:34px;font-weight:500">Anuncios en Meta · propuesta de campaña</p>')}
 
 
-def paid(mes_titulo):
-    izq = ('<div style="position:absolute;left:72px;top:150px;width:600px;display:flex;flex-direction:column;gap:22px">'
-           '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">Paid · Meta Ads</p>'
-           f'<h2 style="font-size:72px;font-weight:700;line-height:1">Anuncio <span style="color:{MELO_TXT}">Navidad</span></h2>'
-           '<p style="font-size:22px;line-height:1.5;color:rgba(21,31,48,.82)">Partimos de un formato que funciona en el sector: oferta arriba, precio tachado, fotos reales, qué incluye y una llamada a la acción clara. Lo adaptamos a Level Up con su marca, sus fotos con alumnas y sus precios reales.</p>'
+PAID = [
+    dict(id="paid", titulo="Anuncio Navidad", sub="Story 9:16 · oferta y qué incluye",
+         texto="Partimos de un formato que funciona en el sector: oferta arriba, precio tachado, fotos reales, qué incluye y una llamada a la acción clara. Lo adaptamos a Level Up con su marca, sus fotos con alumnas y sus precios reales.",
+         cambios="Estética de la marca (crema, azul noche y Pacifico) en lugar del rojo agresivo. Fotos de Lucía entrenando con alumnas en vez de antes y después, que Meta restringe en anuncios de fitness y no encaja con su público. Precio real: 17,99 € al mes o 14,99 € al mes con el plan anual, y prueba gratis de 5 días como gancho.",
+         ref=("paid-referencia.jpg", 676, 1196), prop=("paid-propuesta.jpg", 1080, 1920)),
+    dict(id="paid-2", titulo="No es la edad", sub="Post 4:5 · mensaje para mujeres +35",
+         texto="Anuncio de mensaje: una etiqueta de público (MUJER +35), una frase potente que rompe la excusa de la edad y dos líneas que llevan a la solución. Una sola foto de Lucía, cercana y con energía, y un botón claro.",
+         cambios="Pasamos de «hombre +35» a «mujer +35», su público. Mantenemos el contraste fuerte, pero con su azul noche y su melocotón en lugar del negro y el amarillo. Quitamos la prueba social inventada («más de 200 padres») hasta tener un dato real de alumnas. El botón lleva a la prueba gratis de 5 días.",
+         ref=("paid-referencia-2.jpg", 0, 0), prop=("paid-propuesta-2.jpg", 1080, 1350)),
+    dict(id="paid-3", titulo="Promoción Navidad", sub="Story 9:16 · precio y galería",
+         texto="Variante más directa del primer anuncio: titular de promoción, precio grande y una galería de fotos con las tarjetas ligeramente giradas, que da sensación de álbum y de cosa real. Sirve para probar en Meta qué funciona mejor contra el anuncio 1.",
+         cambios="Galería de fotos de Lucía (sola y con alumnas) en vez de antes y después. Fondo azul noche de la marca en lugar del granate. Precio real de 14,99 € al mes con el plan anual y la prueba gratis de 5 días como llamada a la acción.",
+         ref=("paid-referencia-3.jpg", 0, 0), prop=("paid-propuesta-3.jpg", 1080, 1920)),
+]
+
+
+def paid(a, mes_titulo):
+    izq = ('<div style="position:absolute;left:72px;top:150px;width:600px;display:flex;flex-direction:column;gap:20px">'
+           f'<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">Paid · {a["sub"]}</p>'
+           f'<h2 style="font-size:64px;font-weight:700;line-height:1.02;color:{MELO_TXT}">{a["titulo"]}</h2>'
+           f'<p style="font-size:21px;line-height:1.5;color:rgba(21,31,48,.82)">{a["texto"]}</p>'
            '<div style="background:#fff;padding:20px 24px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(21,31,48,.08)">'
            f'<p style="font-size:14px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:{MELO_TXT}">Qué cambiamos</p>'
-           '<p style="font-size:18px;line-height:1.45">Estética de la marca (crema, azul noche y Pacifico) en lugar del rojo agresivo. Fotos de Lucía entrenando con alumnas en vez de antes y después, que Meta restringe en anuncios de fitness y no encaja con su público. Precio real: 17,99 € al mes o 14,99 € al mes con el plan anual, y prueba gratis de 5 días como gancho.</p></div>'
-           '<p style="font-size:17px;line-height:1.45;color:rgba(21,31,48,.6)">Formato story 9:16 (1080×1920) para Reels y Stories. Si Lucía quiere un descuento de Navidad real, cambiamos la cifra.</p></div>')
+           f'<p style="font-size:18px;line-height:1.45">{a["cambios"]}</p></div></div>')
     def pieza(x, et, src, w, h):
         return (f'<p style="position:absolute;left:{x}px;top:118px;font-size:17px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{et}</p>'
-                f'<img src="{src}" alt="{et}" style="position:absolute;left:{x}px;top:152px;width:{w}px;height:{h}px;object-fit:cover;border-radius:20px;box-shadow:0 24px 60px rgba(21,31,48,.22)">')
-    der = (pieza(760, "Referencia de partida", "/pitch/level-up-calendario/diciembre/paid-referencia.jpg?v=1", 450, 796)
-           + pieza(1290, "Propuesta para Lucía", "/pitch/level-up-calendario/diciembre/paid-propuesta.jpg?v=1", 448, 796))
-    return {"id": "paid", "titulo": "Paid", "html": seccion("paid", ROTO, INK, cabecera(mes_titulo) + izq + der)}
+                f'<div style="position:absolute;left:{x}px;top:152px;width:{w}px;height:{h}px;display:flex;align-items:flex-start;justify-content:flex-start">'
+                f'<img src="/pitch/level-up-calendario/diciembre/{src}?v=1" alt="{et}" style="max-width:{w}px;max-height:{h}px;border-radius:20px;box-shadow:0 24px 60px rgba(21,31,48,.22)"></div>')
+    der = pieza(760, "Referencia de partida", a["ref"][0], 470, 800) + pieza(1290, "Propuesta para Lucía", a["prop"][0], 470, 800)
+    return {"id": a["id"], "titulo": a["titulo"], "html": seccion(a["id"], ROTO, INK, cabecera(mes_titulo) + izq + der)}
 
 
 def cierre(mes_titulo):
@@ -524,7 +539,7 @@ def main():
     ]
     diapos += [dia(anio, mes, d, nombre, mes_titulo) for d in reels(anio, mes) if not publicado(anio, mes, d)]
     diapos.append(portada_paid(mes_titulo))
-    diapos.append(paid(mes_titulo))
+    diapos += [paid(a, mes_titulo) for a in PAID]
     diapos.append({"id": "cierre", "titulo": "Cierre", "html": cierre(mes_titulo)})
 
     out = BASE / nombre
