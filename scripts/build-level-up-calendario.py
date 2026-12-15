@@ -441,6 +441,70 @@ def feed(anio, mes, nombre, mes_titulo):
     return seccion("feed", ROTO, INK, cabecera(mes_titulo) + izq + movil)
 
 
+FEED_NUEVO = [  # (foto, píldora, frase, palabra clave, brillo melocotón, fijada, carrusel)
+    ("p1", "Empieza aquí", "Si no eres constante", "mira esto", True, True, False),
+    ("p2", "Reflexión", "¿Lo habías", "pensado?", False, True, False),
+    ("p3", "Conóceme", "Un poco", "sobre mí", False, True, False),
+    ("d21", "Carrusel", "4 ejercicios que hice", "embarazada", True, False, True),
+    ("d20", "Mitos 35+", "¿Adelgazar o", "ganar fuerza?", False, False, False),
+    ("d18", "Trend", "Empiezas por el físico", "y cambia tu vida", False, False, False),
+    ("d17", "Carrusel", "Lo que nadie te cuenta", "después de los 35", True, False, True),
+    ("d15", "¿Te ha pasado?", "Cambia tu rutina", "con un plan", False, False, False),
+    ("d13", "Si notas…", "¿Haces sentadillas y", "no notas el glúteo?", False, False, False),
+    ("d10", "Laponia", "3 cosas que", "no sabías", True, False, False),
+    ("d09", "Carrusel", "Laponia", "en familia", False, False, True),
+    ("d08", "Si notas…", "¿Haces abdominales y", "te duele el cuello?", False, False, False),
+    ("d04", "¿Te ha pasado?", "Entreno completo", "en 15 minutos", True, False, False),
+    ("d02", "Nivel 0", "3 claves para que", "tu entreno funcione", False, False, False),
+]
+
+
+def portada_nueva(w, h, foto, pill, frase, kw, brillo=False, fijada=False, car=False):
+    k = w / 168
+    px = lambda v: f"{v * k:.1f}px"
+    brillo_css = (f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 40% at 50% 52%,rgba(255,203,154,.42),rgba(255,203,154,0) 70%)"></div>' if brillo else "")
+    icono = ""
+    if fijada:
+        icono = f'<svg aria-hidden="true" width="{px(13)}" height="{px(13)}" viewBox="0 0 24 24" fill="#fff" style="position:absolute;top:{px(7)};right:{px(7)};filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))"><path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>'
+    elif car:
+        icono = f'<svg aria-hidden="true" width="{px(13)}" height="{px(13)}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" style="position:absolute;top:{px(7)};right:{px(7)};filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/></svg>'
+    return (f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;background:{NOCHE} url(/pitch/level-up-calendario/diciembre/feed2-{foto}.jpg?v=1) center/cover">'
+            '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,203,154,0) 55%,rgba(255,203,154,.26) 100%)"></div>'
+            '<div style="position:absolute;inset:0;background:radial-gradient(ellipse 85% 30% at 50% 52%,rgba(28,36,51,.42),rgba(28,36,51,0) 100%)"></div>'
+            + brillo_css +
+            f'<div style="position:absolute;left:{px(8)};right:{px(8)};top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:{px(2)};text-align:center;color:#fff;text-shadow:0 1px {px(10)} rgba(10,14,22,.35)">'
+            f'<p style="margin-bottom:{px(4)};padding:{px(2.5)} {px(7)};border-radius:99px;background:#F4EEE6;color:{INK};font-family:Jost,{POP};font-size:{px(6.5)};font-weight:600;letter-spacing:{px(1.2)};text-transform:uppercase;text-shadow:none">{t(pill)}</p>'
+            f'<p style="font-family:Jost,{POP};font-size:{px(12.5)};font-weight:700;line-height:1.05;letter-spacing:{px(.3)};text-transform:uppercase">{t(frase)}</p>'
+            f'<p style="font-family:Pacifico,cursive;font-size:{px(17)};line-height:1.25;color:{MELO}">{t(kw)}</p></div>{icono}</div>')
+
+
+def feed_nuevo(mes_titulo):
+    cw, ch, gap = 168, 224, 3
+    celdas = "".join(portada_nueva(cw, ch, *x) for x in FEED_NUEVO)
+    movil = (f'<div style="position:absolute;left:1180px;top:112px;width:546px;height:900px;background:{NOCHE};border-radius:64px;box-shadow:0 20px 50px rgba(21,31,48,.2)"></div>'
+             f'<div style="position:absolute;left:1194px;top:126px;width:518px;height:872px;background:#fff;border-radius:52px;overflow:hidden;display:flex;flex-direction:column">'
+             '<div style="height:40px;flex:none;display:flex;justify-content:center;align-items:center"><div style="width:120px;height:28px;background:#111;border-radius:99px"></div></div>'
+             '<p style="flex:none;padding:2px 18px 10px;font-weight:700;font-size:16px;color:#111">lucia_entrenadorapersonal</p>'
+             f'<div data-no-nav style="flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none"><div style="display:grid;grid-template-columns:repeat(3,{cw}px);gap:{gap}px;justify-content:center">{celdas}</div></div></div>')
+    fuentes = "<style>@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Jost:wght@400;600;700&display=swap');</style>"
+    izq = (f'<div style="position:absolute;left:72px;top:150px;width:900px;display:flex;flex-direction:column;gap:14px">'
+           '<p style="font-size:13px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.5)">Propuesta</p>'
+           '<h2 style="font-size:56px;font-weight:700;line-height:1.05">Nuevo feed</h2>'
+           '<p style="font-size:18px;line-height:1.6;color:rgba(21,31,48,.75);max-width:760px">Las tres fijadas, lo publicado este mes y lo que está por salir, con las mismas fotos pero con una estética común. Desliza dentro del móvil para ver todo el feed.</p>'
+           '<div style="margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;max-width:820px">'
+           + "".join(f'<div style="padding-top:14px;border-top:1px solid rgba(21,31,48,.1)"><p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:{MELO_TXT}">{a}</p><p style="margin-top:6px;font-size:15.5px;line-height:1.55;color:rgba(21,31,48,.8)">{b}</p></div>'
+                     for a, b in [("Una sola fórmula", "Píldora con la serie, frase en mayúsculas y palabra clave en letra manuscrita, siempre en el centro."),
+                                  ("Un solo acento", "Melocotón para la palabra clave y un degradado melocotón muy suave sobre la foto, a veces como brillo detrás del título."),
+                                  ("La misma luz", "Todas las fotos con el mismo ajuste cálido. Nada de blanco y negro."),
+                                  ("Siempre Lucía", "Una persona en cada portada, con la cara a la vista y sin texto encima.")])
+           + '</div></div>')
+    ref = (f'<div style="position:absolute;left:72px;top:880px;width:820px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;border-top:1px solid rgba(21,31,48,.1)">'
+           '<div><p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:rgba(21,31,48,.5)">Referencia principal</p>'
+           '<p style="margin-top:6px;font-size:17px;font-weight:600">@embarazoyejercicio · Fit Preggo</p></div>'
+           f'<a data-no-nav href="https://www.instagram.com/embarazoyejercicio/" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:12px 22px;border-radius:99px;background:{NOCHE};color:{ROTO};font-size:14px;font-weight:600;text-decoration:none">Ver el perfil →</a></div>')
+    return {"id": "feed-nuevo", "titulo": "Nuevo feed", "html": seccion("feed-nuevo", ROTO, INK, fuentes + cabecera(mes_titulo) + izq + ref + movil)}
+
+
 def dia(anio, mes, d, nombre, mes_titulo):
     wd = calendar.weekday(anio, mes, d)
     sid = did(anio, mes, d)
@@ -585,6 +649,7 @@ def main():
         {"id": "portada", "titulo": "Calendario de publicaciones", "html": portada(anio, mes, mes_titulo)},
         {"id": "calendario", "titulo": "Calendario", "html": calendario_diapo(anio, mes, nombre, mes_titulo)},
         {"id": "feed", "titulo": f"Feed de {nombre}", "html": feed(anio, mes, nombre, mes_titulo)},
+        feed_nuevo(mes_titulo),
     ]
     diapos += [dia(anio, mes, d, nombre, mes_titulo) for d in reels(anio, mes) if not publicado(anio, mes, d)]
     diapos.append(portada_paid(mes_titulo))
