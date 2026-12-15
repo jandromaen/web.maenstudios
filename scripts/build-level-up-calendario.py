@@ -450,10 +450,10 @@ FEED_NUEVO = [  # (foto, píldora, frase, palabra clave, brillo melocotón, fija
     ("d18", "Trend", "Empiezas por el físico", "y cambia tu vida", False, False, False),
     ("d17", "Carrusel", "Lo que nadie te cuenta", "después de los 35", True, False, True),
     ("d15", "¿Te ha pasado?", "Cambia tu rutina", "con un plan", False, False, False),
-    ("d13", "Si notas…", "¿Haces sentadillas y", "no notas el glúteo?", False, False, False),
+    ("d13", "Si notas…", "¿Haces sentadillas", "y no notas el glúteo?", False, False, False),
     ("d10", "Laponia", "3 cosas que", "no sabías", True, False, False),
     ("d09", "Carrusel", "Laponia", "en familia", False, False, True),
-    ("d08", "Si notas…", "¿Haces abdominales y", "te duele el cuello?", False, False, False),
+    ("d08", "Si notas…", "¿Haces abdominales", "y te duele el cuello?", False, False, False),
     ("d04", "¿Te ha pasado?", "Entreno completo", "en 15 minutos", True, False, False),
     ("d02", "Nivel 0", "3 claves para que", "tu entreno funcione", False, False, False),
 ]
@@ -462,7 +462,7 @@ FEED_NUEVO = [  # (foto, píldora, frase, palabra clave, brillo melocotón, fija
 def portada_nueva(w, h, foto, pill, frase, kw, brillo=False, fijada=False, car=False):
     k = w / 168
     px = lambda v: f"{v * k:.1f}px"
-    brillo_css = (f'<div style="position:absolute;inset:0;background:radial-gradient(ellipse 90% 40% at 50% 52%,rgba(255,203,154,.42),rgba(255,203,154,0) 70%)"></div>' if brillo else "")
+    brillo_css = (f'<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,203,154,.5) 0%,rgba(255,203,154,.18) 22%,rgba(255,203,154,0) 40%)"></div>' if brillo else "")
     icono = ""
     if fijada:
         icono = f'<svg aria-hidden="true" width="{px(13)}" height="{px(13)}" viewBox="0 0 24 24" fill="#fff" style="position:absolute;top:{px(7)};right:{px(7)};filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))"><path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>'
