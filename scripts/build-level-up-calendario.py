@@ -36,7 +36,7 @@ DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
-EXTRA = {(2026, 12): {2, 4, 9, 16}}
+EXTRA = {(2026, 12): {2, 4, 9, 16, 21}}
 # Días fijos que ese mes no llevan reel.
 FUERA = {(2026, 12): {1, 3, 6, 22, 24, 27, 29, 31}}  # 22-31 ocultos hasta tener el vídeo
 # Ya publicados: siguen en el calendario y el feed, pero sin diapositiva de día
@@ -53,6 +53,7 @@ DRIVE = {(2026, 12): {
     15: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
     16: "https://drive.google.com/drive/folders/10UdXd6jmI6WCpiGS3bcVNSfqGX0Ld1kT",
     17: "https://drive.google.com/drive/folders/15sRqyjz2ROlLOuhXFLIkFVuPdQIUy9zi",
+    21: "https://drive.google.com/drive/folders/1ObMkYj0ffLpJDVJxqG730cHJi-jB1EYW",
     20: "https://drive.google.com/drive/folders/1rtx1mdyJDDflia_ZmIALtZvEUiFVxmZT",
 }}
 
@@ -207,6 +208,21 @@ PLAN = {
             "No es una cuestión de estética. Es llegar a los 60, 70 u 80 con salud y autonomía.\n\n"
             "Si tienes más de 35 y todavía no has empezado, comenta EMPEZAR y te ayudo con una planificación realista para que empieces desde cero.\n\n"
             f"#mujeres35 #menopausia {HASH}")),
+        21: dict(montado=True, musica="Layup · Who You Share It With", titulo="4 ejercicios que hice embarazada", serie="Carrusel · Embarazo", pilar="Conectar",
+               objetivo="Guardados, compartidos y comentarios con YO. Primer carrusel de la serie de los lunes.",
+               sin_serie=True, cortes=["4 ejercicios", "que hice", "embarazada"],
+               foto="/pitch/level-up-calendario/diciembre/lun-21-car-1.jpg?v=1", fondo="center/cover", imagen="/pitch/level-up-calendario/diciembre/lun-21-car-1.jpg?v=1",
+               # Carrusel de 7 diapositivas con fotos y fotogramas de la carpeta EMBARAZADA del Drive de Lucía. Aprobado.
+               gancho="Carrusel de 7 diapositivas. Portada «4 ejercicios que hice · embarazada» sobre la foto de Lucía embarazada con la kettlebell.",
+               cierre="«¿Quieres la rutina completa? Comenta YO y te la envío.»",
+               copy=(
+            "Durante el embarazo no dejé de entrenar. Lo adapté.\n\n"
+            "Bajé cargas, escuché mucho a mi cuerpo y me quedé con los ejercicios que me sentaban bien. "
+            "Sentadilla sumo, sentadilla con balón, curl de bíceps y caminar cada día.\n\n"
+            "No se trata de rendir como antes. Se trata de llegar al parto con fuerza y energía, y de recuperarte mejor después.\n\n"
+            "Cada embarazo es distinto, así que consulta siempre con tu especialista antes de empezar.\n\n"
+            "Si quieres la rutina completa que seguí, comenta YO y te la envío.\n\n"
+            f"#embarazo #embarazadaactiva {HASH}")),
         16: dict(montado=True, guion=12, titulo="La importancia de ganar fuerza desde los 35", sin_serie=True,
                cortes=["La importancia de", "ganar fuerza", "desde los 35"], foto="/pitch/level-up-calendario/diciembre/foto-lu12.jpg?v=2", fondo="center/cover",
                # Lu 12, se sube como REEL DE PRUEBA el miércoles 16 (antes jueves 17).
@@ -365,7 +381,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
                '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(247,243,238,.7)">Instagram</p>'
                f'<div style="background:{ROTO};color:{INK};padding:20px 22px;display:flex;flex-direction:column;gap:12px">'
                f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;flex-shrink:0;background:{NOCHE}"></div><p style="font-size:22px"><b>Reel</b> · martes, jueves y domingo'
-               + ((" (+ " + " y ".join(f"{DIAS[calendar.weekday(anio, mes, x)].lower()} {x}" for x in sorted(EXTRA.get((anio, mes), ()))) + ")") if EXTRA.get((anio, mes)) else "") + '</p></div>'
+               + ((" (+ " + " y ".join(f"{DIAS[calendar.weekday(anio, mes, x)].lower()} {x}" for x in sorted(x for x in EXTRA.get((anio, mes), ()) if "Carrusel" not in ((info(anio, mes, x) or {}).get("serie") or ""))) + ")") if EXTRA.get((anio, mes)) else "") + '</p></div>'
                f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;flex-shrink:0;background:{CARRUSEL}"></div><p style="font-size:22px"><b>Carrusel</b> · uno a la semana</p></div>'
                f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;border:1px solid rgba(21,31,48,.3);background:rgba(21,31,48,.04)"></div><p style="font-size:22px"><b>Sábado</b> · nunca se publica</p></div></div>'
                + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)"><b style="color:{MELO}">Laponia</b> · del {lap[0]} al {lap[-1]}: los reels de esa semana, programados antes de irse.</p>' if lap else "")
