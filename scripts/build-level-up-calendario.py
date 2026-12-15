@@ -414,7 +414,8 @@ def feed(anio, mes, nombre, mes_titulo):
         i = info(anio, mes, d)
         ir = "" if publicado(anio, mes, d) else f'data-ir="{did(anio, mes, d)}" '
         celdas += (f'<div {ir}data-feed="{did(anio, mes, d)}" style="position:relative;width:{cw}px;height:{ch}px;overflow:hidden;cursor:{"default" if ir == "" else "pointer"}">'
-                   f'<div style="position:absolute;left:0;top:{-round((cw * 16 / 9 - ch) / 2)}px">{portada_reel(cw, round(cw * 16 / 9), i)}</div>'
+                   + (f'<div style="position:absolute;inset:0;background:{NOCHE} url({i["imagen"]}) center/cover no-repeat"></div>' if i.get("imagen") and "Carrusel" in (i.get("serie") or "") else f'<div style="position:absolute;left:0;top:{-round((cw * 16 / 9 - ch) / 2)}px">{portada_reel(cw, round(cw * 16 / 9), i)}</div>')
+                   +
                    f'<p style="position:absolute;left:6px;bottom:4px;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)">{DIAS[calendar.weekday(anio, mes, d)][:3].upper()} {d}</p></div>')
     filas = -(-len(dias) // 3)
     alto_grid = filas * ch + (filas - 1) * gap
