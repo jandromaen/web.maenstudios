@@ -12,7 +12,7 @@ export const CONTENIDO: Contenido = {
       }
     ]
   },
-  "jue-17": {
+  "mie-16": {
     "medios": [
       {
         "url": "/pitch/level-up-calendario/diciembre/lu12-1.mp4?v=2",

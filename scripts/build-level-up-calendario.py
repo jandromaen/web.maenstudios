@@ -35,7 +35,7 @@ DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
-EXTRA = {(2026, 12): {2, 4}}
+EXTRA = {(2026, 12): {2, 4, 16}}
 # Días fijos que ese mes no llevan reel.
 FUERA = {(2026, 12): {1, 3, 6, 22, 24, 27, 29, 31}}  # 22-31 ocultos hasta tener el vídeo
 # Carpeta de Drive de cada día (vídeo y portada para descargar).
@@ -46,7 +46,8 @@ DRIVE = {(2026, 12): {
     2: "https://drive.google.com/drive/folders/14UXnHoHOWZlIqu_yv_uDdrvNaS7wM-e7",
     4: "https://drive.google.com/drive/folders/10AV6Z9rRg3ISPKNfcNNZKPYXjqVD5hGD",
     15: "https://drive.google.com/drive/folders/1FyOBALOCaP9VXw0TSmcr28Pubm4S85bj",
-    17: "https://drive.google.com/drive/folders/10UdXd6jmI6WCpiGS3bcVNSfqGX0Ld1kT",
+    16: "https://drive.google.com/drive/folders/10UdXd6jmI6WCpiGS3bcVNSfqGX0Ld1kT",
+    17: "https://drive.google.com/drive/folders/15sRqyjz2ROlLOuhXFLIkFVuPdQIUy9zi",
     20: "https://drive.google.com/drive/folders/1rtx1mdyJDDflia_ZmIALtZvEUiFVxmZT",
 }}
 
@@ -179,10 +180,26 @@ PLAN = {
             "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
             "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
             f"{HASH}")),
-        17: dict(montado=True, guion=12, titulo="La importancia de ganar fuerza desde los 35", sin_serie=True,
+        17: dict(titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
+               objetivo="Guardados y comentarios con EMPEZAR. Refuerza el reel de prueba del miércoles con el mismo mensaje.",
+               sin_serie=True, cortes=["Lo que nadie", "te cuenta de tu", "cuerpo después", "de los 35"],
+               foto="/pitch/level-up-calendario/diciembre/foto-jue-17-car.jpg?v=1", fondo="center/cover",
+               # Carrusel (7 fotos de CLIENTAS FOTOS WEB y POSANDO), misma temática que el Lu 12. Pendiente de aprobar.
+               gancho="Carrusel de 7 fotos. Portada «Lo que nadie te cuenta de tu cuerpo después de los 35» sobre la foto de Lucía corrigiendo a una alumna con mancuernas.",
+               cierre="«¿Tienes más de 35 y no has empezado? Comenta EMPEZAR y te ayudo con una planificación realista.»",
+               copy=(
+            "Esto lo veo cada semana con mis alumnas de más de 35.\n\n"
+            "Con los años y los cambios hormonales de la perimenopausia y la menopausia podemos perder masa muscular y densidad ósea. "
+            "Y casi nadie te lo cuenta hasta que empiezas a notarlo.\n\n"
+            "La buena noticia es que se puede frenar entrenando fuerza. No necesitas muchísimo peso ni pasarte horas en el gimnasio. "
+            "Necesitas empezar poco a poco y ser constante.\n\n"
+            "No es una cuestión de estética. Es llegar a los 60, 70 u 80 con salud y autonomía.\n\n"
+            "Si tienes más de 35 y todavía no has empezado, comenta EMPEZAR y te ayudo con una planificación realista para que empieces desde cero.\n\n"
+            f"#mujeres35 #menopausia {HASH}")),
+        16: dict(montado=True, guion=12, titulo="La importancia de ganar fuerza desde los 35", sin_serie=True,
                cortes=["La importancia de", "ganar fuerza", "desde los 35"], foto="/pitch/level-up-calendario/diciembre/foto-lu12.jpg?v=2", fondo="center/cover",
-               # Ajustado al vídeo montado (Lu 12). La palabra clave que dice Lucía es EMPEZAR.
-               gancho="Texto: «Si quieres empezar a ganar fuerza desde los 35 · Comenta EMPEZAR» · Voz: «¿Por qué es especialmente importante que empecemos a trabajar fuerza las mujeres después de los 35?»",
+               # Lu 12, se sube como REEL DE PRUEBA el miércoles 16 (antes jueves 17).
+               gancho="Reel de prueba (Lu 12). Texto: «Si quieres empezar a ganar fuerza desde los 35 · Comenta EMPEZAR» · Voz: «¿Por qué es especialmente importante que empecemos a trabajar fuerza las mujeres después de los 35?»",
                cierre="«Comenta EMPEZAR y te ayudo con una planificación realista para que empieces desde cero.»",
                copy=(
             "¿Por qué es tan importante que las mujeres empecemos a entrenar fuerza después de los 35?\n\n"
