@@ -438,29 +438,30 @@ def dia(anio, mes, d, nombre, mes_titulo):
            f'<h2 style="font-size:84px;font-weight:700;line-height:.95">{DIAS[wd]} {d}</h2>'
            f'{titulo}{caja}</div>')
     car = "Carrusel" in ((i or {}).get("serie") or "")
-    sh = 500 if car else 712
+    sw, sh = (560, 700) if car else (400, 712)
+    dx = 930 + sw + 60
     reel = (f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{"Carrusel" if car else "Reel"}</p>'
-            f'<div data-slot="{sid}" data-tipo="{"carrusel" if car else "reel"}" style="position:absolute;overflow:hidden;left:930px;top:170px;width:400px;height:{sh}px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
-            f'{portada_reel(400, sh, i, 24)}</div>'
-            f'<div data-horas="{sid}" style="position:absolute;left:930px;top:920px;display:flex;align-items:center;gap:12px">'
+            f'<div data-slot="{sid}" data-tipo="{"carrusel" if car else "reel"}" style="position:absolute;overflow:hidden;left:930px;top:170px;width:{sw}px;height:{sh}px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
+            f'{portada_reel(sw, sh, i, 24)}</div>'
+            f'<div data-horas="{sid}" style="position:absolute;left:930px;top:{max(920, 170 + sh + 30)}px;display:flex;align-items:center;gap:12px">'
             '<p style="font-size:17px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">Hora de publicación</p>'
             f'<p style="font-size:20px;padding:8px 16px;background:#fff;color:rgba(21,31,48,.4);font-weight:600">—</p></div>')
     der = ""
     if i:
         bloques = [("Gancho", limpio(i["gancho"]), "#DDF1E4"), ("Cierre", limpio(i["cierre"]), "#DCE7F8"), ("Objetivo", i["objetivo"], "#FFF1E2")]
-        der = '<div style="position:absolute;left:1390px;top:170px;width:458px;display:flex;flex-direction:column;gap:16px">'
+        der = f'<div style="position:absolute;left:{dx}px;top:170px;width:{1848 - dx}px;display:flex;flex-direction:column;gap:{12 if car else 16}px">'
         for et, txt, c in bloques:
-            der += (f'<div style="background:{c};padding:20px 24px;display:flex;flex-direction:column;gap:8px">'
+            der += (f'<div style="background:{c};padding:{"16px 20px" if car else "20px 24px"};display:flex;flex-direction:column;gap:8px">'
                     f'<p style="font-size:14px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:rgba(21,31,48,.65)">{et}</p>'
-                    f'<p style="font-size:20px;line-height:1.4">{t(txt)}</p></div>')
+                    f'<p style="font-size:{16 if car else 20}px;line-height:1.4">{t(txt)}</p></div>')
         if i["num"]:
             der += ('<p style="font-size:17px;line-height:1.45;color:rgba(21,31,48,.6)">El guion completo, plano a plano, en '
                     '<a href="/pitch/level-up-propuestas" target="_blank" style="color:inherit;font-weight:600">la presentación de guiones</a>.</p>')
         url = DRIVE.get((anio, mes), {}).get(d)
         if url:
             der += (f'<a data-drive="{sid}" href="{url}" target="_blank" rel="noopener noreferrer" '
-                    f'style="display:block;margin-top:6px;background:{NOCHE};color:{ROTO};padding:18px 24px;font-size:19px;font-weight:600;text-decoration:none">'
-                    f'Descargar vídeo y portada <span style="color:{MELO}">· Drive →</span></a>')
+                    f'style="display:block;margin-top:6px;background:{NOCHE};color:{ROTO};padding:{"14px 20px" if car else "18px 24px"};font-size:{16 if car else 19}px;font-weight:600;text-decoration:none">'
+                    f'{"Descargar diapositivas" if car else "Descargar vídeo y portada"} <span style="color:{MELO}">· Drive →</span></a>')
         der += "</div>"
     num = f'<p style="position:absolute;right:72px;bottom:44px;font-size:22px;color:rgba(21,31,48,.6)">{d}</p>'
     return {"id": sid, "titulo": f"{DIAS[wd]} {d}", "html": seccion(sid, ROTO, INK, cabecera(mes_titulo) + izq + reel + der + num)}
