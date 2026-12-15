@@ -35,9 +35,11 @@ DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
-EXTRA = {(2026, 12): {16}}
+EXTRA = {(2026, 12): {2, 4, 16}}
 # Días fijos que ese mes no llevan reel.
-FUERA = {(2026, 12): {1, 2, 3, 4, 6, 8, 10, 13, 15, 22, 24, 27, 29, 31}}  # publicados (2-15) y 22-31 ocultos
+FUERA = {(2026, 12): {1, 3, 6, 22, 24, 27, 29, 31}}  # 22-31 ocultos hasta tener el vídeo
+# Ya publicados: siguen en el calendario y el feed, pero sin diapositiva de día
+PUBLICADOS = {(2026, 12): {2, 4, 8, 10, 13, 15}}
 # Carpeta de Drive de cada día (vídeo y portada para descargar).
 DRIVE = {(2026, 12): {
     8: "https://drive.google.com/drive/folders/1NkN0miVKUeHLiXCirKGJQwJFyDyqSGIs",
@@ -228,6 +230,10 @@ def es_reel(anio, mes, d):
     return calendar.weekday(anio, mes, d) in REEL_DIAS or d in EXTRA.get((anio, mes), set())
 
 
+def publicado(anio, mes, d):
+    return d in PUBLICADOS.get((anio, mes), set())
+
+
 def reels(anio, mes):
     return [d for d in range(1, calendar.monthrange(anio, mes)[1] + 1) if es_reel(anio, mes, d)]
 
@@ -324,8 +330,9 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
             if reel:
                 cuerpo = (f'<p style="font-size:15px;line-height:1.25;color:{MELO};font-weight:600">'
                           + (f'{i["num"] + " · " if i["num"] else ""}{t(i["titulo"])}' if i else "Por asignar") + "</p>"
-                          + ('<p style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Montado</p>' if i and i["montado"] else ""))
-            ir = f'data-ir="{did(anio, mes, d)}" title="Ir al día {d}" ' if reel else ""
+                          + ('<p style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Publicado</p>' if publicado(anio, mes, d) else
+                             '<p style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Montado</p>' if i and i["montado"] else ""))
+            ir = f'data-ir="{did(anio, mes, d)}" title="Ir al día {d}" ' if reel and not publicado(anio, mes, d) else ""
             celdas.append(
                 f'<div {ir}style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 14px;{fondo}">'
                 f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px"><p style="font-size:{34 if reel else 26}px;font-weight:700;line-height:1;'
@@ -338,6 +345,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
     n = len(reels(anio, mes))
     asig = sum(1 for d in reels(anio, mes) if info(anio, mes, d))
     mont = sum(1 for d in reels(anio, mes) if (info(anio, mes, d) or {}).get("montado"))
+    pub = sum(1 for d in reels(anio, mes) if publicado(anio, mes, d))
     fechas = " · ".join(f"<b>{d}</b> {v}" for d, v in sorted(sen.items()) if v != "Laponia")
     lap = sorted(d for d, v in sen.items() if v == "Laponia")
     leyenda = (f'<div style="position:absolute;left:1310px;top:140px;width:538px;height:860px;box-sizing:border-box;background:{NOCHE};color:{ROTO};padding:46px 50px;display:flex;flex-direction:column;gap:22px">'
@@ -351,7 +359,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
                + '<div style="flex:1"></div>'
                f'<p style="font-size:84px;font-weight:700;line-height:1;color:{MELO}">{n}</p>'
                '<p style="font-size:34px;font-weight:600;line-height:1.1">reels</p>'
-               f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.75)">{asig} con guion y copy, {mont} ya montados. Pulsa un día para ver su reel.</p></div>')
+               f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.75)">{asig} con guion y copy, {mont} ya montados, {pub} ya publicados. Pulsa un día pendiente para ver su reel.</p></div>')
     return seccion("calendario", ROTO, INK, cabecera(mes_titulo) + rejilla + leyenda)
 
 
@@ -362,7 +370,8 @@ def feed(anio, mes, nombre, mes_titulo):
     celdas = ""
     for d in dias:
         i = info(anio, mes, d)
-        celdas += (f'<div data-ir="{did(anio, mes, d)}" data-feed="{did(anio, mes, d)}" style="position:relative;width:{cw}px;height:{ch}px;overflow:hidden;cursor:pointer">'
+        ir = "" if publicado(anio, mes, d) else f'data-ir="{did(anio, mes, d)}" '
+        celdas += (f'<div {ir}data-feed="{did(anio, mes, d)}" style="position:relative;width:{cw}px;height:{ch}px;overflow:hidden;cursor:{"default" if ir == "" else "pointer"}">'
                    f'<div style="position:absolute;left:0;top:{-round((cw * 16 / 9 - ch) / 2)}px">{portada_reel(cw, round(cw * 16 / 9), i)}</div>'
                    f'<p style="position:absolute;left:6px;bottom:4px;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7)">{DIAS[calendar.weekday(anio, mes, d)][:3].upper()} {d}</p></div>')
     filas = -(-len(dias) // 3)
@@ -385,7 +394,7 @@ def feed(anio, mes, nombre, mes_titulo):
     izq = (f'<div style="position:absolute;left:72px;top:150px;width:820px;display:flex;flex-direction:column;gap:24px">'
            '<p style="font-size:22px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">@lucia_entrenadorapersonal</p>'
            f'<h2 style="font-size:72px;font-weight:700;line-height:1">Feed de <span style="color:{MELO_TXT}">{nombre}</span></h2>'
-           f'<p style="font-size:26px;line-height:1.5;color:rgba(21,31,48,.8)">Así se verá la pestaña de reels con la bio propuesta. De momento salen los {len(dias)} reels ya montados, el más reciente arriba a la izquierda; el resto se irá añadiendo a medida que estén listos.</p>'
+           f'<p style="font-size:26px;line-height:1.5;color:rgba(21,31,48,.8)">Así se verá la pestaña de reels con la bio propuesta. Salen los {len(dias)} reels del mes ya publicados o montados, el más reciente arriba a la izquierda; el resto se irá añadiendo a medida que estén listos.</p>'
            '<p style="font-size:24px;line-height:1.5;color:rgba(21,31,48,.62)">Todas las portadas con la misma plantilla y el título en el centro, para que se lea en el recorte del perfil. Pulsa una para ir a su día.</p></div>')
     return seccion("feed", ROTO, INK, cabecera(mes_titulo) + izq + movil)
 
@@ -457,7 +466,7 @@ def main():
         {"id": "calendario", "titulo": "Calendario", "html": calendario_diapo(anio, mes, nombre, mes_titulo)},
         {"id": "feed", "titulo": f"Feed de {nombre}", "html": feed(anio, mes, nombre, mes_titulo)},
     ]
-    diapos += [dia(anio, mes, d, nombre, mes_titulo) for d in reels(anio, mes)]
+    diapos += [dia(anio, mes, d, nombre, mes_titulo) for d in reels(anio, mes) if not publicado(anio, mes, d)]
     diapos.append({"id": "cierre", "titulo": "Cierre", "html": cierre(mes_titulo)})
 
     out = BASE / nombre
