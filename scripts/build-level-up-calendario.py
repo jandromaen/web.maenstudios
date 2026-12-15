@@ -35,7 +35,7 @@ DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
-EXTRA = {(2026, 12): {2, 4, 16}}
+EXTRA = {(2026, 12): {16}}
 # Días fijos que ese mes no llevan reel.
 FUERA = {(2026, 12): {1, 2, 3, 4, 6, 8, 10, 13, 15, 22, 24, 27, 29, 31}}  # publicados (2-15) y 22-31 ocultos
 # Carpeta de Drive de cada día (vídeo y portada para descargar).
