@@ -520,6 +520,8 @@ export const posts: Post[] = [
     keywords: [
       "cuánto cuesta un community manager",
       "precio community manager",
+      "community manager precios",
+      "community manager presupuesto",
       "tarifas community manager España",
       "community manager freelance o agencia",
     ],
@@ -534,6 +536,29 @@ export const posts: Post[] = [
       href: "/community-manager-barcelona",
       label: "Ver community manager en Barcelona",
     },
+    /* Sin FAQ hasta hoy, y es lo que mas rinde en una busqueda de precio:
+       Google la usa para el fragmento destacado y para «otras preguntas».
+       Las cuatro salen de lo que la gente escribe de verdad segun Search
+       Console: «precios», «presupuesto» y «freelance». Ninguna respuesta lleva
+       una cifra inventada: lo que se explica es de que depende. */
+    faq: [
+      {
+        q: "¿Cuánto cuesta un community manager al mes?",
+        a: "No hay una tarifa única porque no se vende lo mismo en todos los casos. Lo que mueve el precio es cuántos canales llevas, con qué frecuencia se publica y, sobre todo, si el contenido se produce o solo se programa. Publicar material que ya existe cuesta una fracción de lo que cuesta grabarlo, editarlo y publicarlo. Pide siempre un presupuesto cerrado que diga qué incluye.",
+      },
+      {
+        q: "¿Qué debería incluir el presupuesto de un community manager?",
+        a: "Como mínimo: calendario editorial aprobado antes de publicar, publicación en los canales acordados, respuesta a comentarios y mensajes, y un reporte mensual. Si además entra producción de contenido, el presupuesto debe decir cuántas piezas y cuántas jornadas de rodaje. Un presupuesto que solo pone «gestión de redes» no se puede comparar con otro.",
+      },
+      {
+        q: "¿Sale más barato un freelance que una agencia?",
+        a: "Por hora, casi siempre sí. La diferencia aparece con el volumen y con la continuidad: con un freelance dependes de una persona, de sus vacaciones y de su carga de trabajo, y si no produce contenido tendrás que contratarlo aparte. Una agencia cuesta más por mes y cubre equipo, producción y sustituciones. Cuál conviene depende del volumen que necesites sostener.",
+      },
+      {
+        q: "¿Por qué varía tanto el precio entre una propuesta y otra?",
+        a: "Casi siempre porque no están ofreciendo lo mismo. Las diferencias grandes suelen estar en si se incluye producción de contenido, en el número de piezas al mes y en si alguien responde a la comunidad o solo se programan publicaciones. Comparar precios sin comparar el alcance del servicio lleva a elegir mal.",
+      },
+    ],
     content: [
       {
         type: "p",
@@ -1303,7 +1328,7 @@ export const posts: Post[] = [
     category: "Guías",
     date: "2026-12-04",
     readingMinutes: 5,
-    keywords: ["hacer reels para empresas Barcelona", "contratar reels Barcelona", "reels para negocios Barcelona", "producción de reels para empresas", "vídeo vertical para empresas Barcelona"],
+    keywords: ["contratar reels Barcelona", "reels para negocios Barcelona", "producción de reels para empresas", "vídeo vertical para empresas Barcelona"],
     excerpt: "Grabar reels para tu negocio en Barcelona no es lo mismo que grabarlos para tu cuenta personal: esto es lo que cambia antes de contratar a nadie.",
     content: [
       { type: "p", text: "Si estás buscando «hacer reels para empresas en Barcelona» es porque ya tienes claro que necesitas vídeo vertical, no que te convenzan de ello. Lo que falta es organizarlo: quién lo grava, con qué cadencia y qué tiene que incluir el servicio para que no se quede en dos vídeos sueltos. Eso es lo que vemos aquí." },
@@ -1354,7 +1379,13 @@ export const posts: Post[] = [
     category: "Guías",
     date: "2026-12-08",
     readingMinutes: 5,
-    keywords: ["llevar redes sociales empresa Madrid", "gestión redes sociales Madrid", "externalizar redes sociales Madrid", "community manager Madrid", "agencia social media Madrid"],
+    /* Estas eran EXACTAMENTE las cinco de /community-manager-madrid: el
+       artículo salía a competir contra la landing por la búsqueda que más nos
+       interesa, en vez de acompañarla. Ahora apunta a la intención
+       informativa —quien se plantea externalizar— y deja la comercial para la
+       landing. Lo provocó el generador de temas, que saca el tema de las
+       keywords de las landings; el artículo se las quedó tal cual. */
+    keywords: ["cómo llevar las redes sociales de una empresa", "externalizar la gestión de redes sociales", "qué incluye la gestión de redes sociales", "contratar community manager qué tener en cuenta"],
     excerpt: "Llevar las redes de un negocio en Madrid no es publicar de vez en cuando: esto es lo que tiene que incluir el servicio antes de firmar nada.",
     content: [
       { type: "p", text: "Si buscas «llevar redes sociales empresa Madrid» es porque ya sabes que necesitas presencia en redes, no que te convenzan de ello. Lo que falta es decidir cómo se lleva: quién publica, quién responde cuando llega un mensaje un sábado por la noche y qué tiene que incluir el servicio para que no se quede en publicaciones sueltas sin rumbo. Eso es lo que vemos aquí." },
@@ -1406,7 +1437,7 @@ export const posts: Post[] = [
     category: "Guías",
     date: "2026-12-15",
     readingMinutes: 5,
-    keywords: ["fotografía y vídeo gastronómico", "fotografía gastronómica para restaurantes", "contratar fotógrafo de comida", "vídeo de comida para redes sociales", "producción audiovisual gastronómica"],
+    keywords: ["fotografía gastronómica para restaurantes", "contratar fotógrafo de comida", "vídeo de comida para redes sociales", "producción audiovisual gastronómica"],
     excerpt: "Un plato fotografiado con la luz del techo y uno fotografiado bien no se parecen en nada, aunque sea la misma mesa.",
     content: [
       { type: "p", text: "Casi todos los restaurantes que nos escriben ya han pagado antes una sesión de fotos. El problema no es que les faltara presupuesto, es que el resultado se quedó en una carpeta: fotos correctas que no usaron en ningún sitio porque no vendían nada. Fotografía y vídeo gastronómico es un encargo distinto a una sesión de producto normal, y si no se trata como tal, el dinero se va en imágenes bonitas que no mueven a nadie a reservar mesa." },

@@ -313,6 +313,7 @@ export const serviceLandings: ServiceLanding[] = [
       "llevar redes sociales empresa Barcelona",
       "community manager para restaurantes Barcelona",
       "externalizar redes sociales Barcelona",
+      "community manager Barcelona freelance",
     ],
     serviceType: "Community management en Barcelona",
     eyebrow: "Barcelona · Community management",
@@ -334,6 +335,10 @@ export const serviceLandings: ServiceLanding[] = [
       {
         title: "El contenido no depende de que nos mandes fotos",
         body: "Somos productora además de agencia, y estamos en la ciudad. Si el plan del mes pide piezas nuevas, las grabamos en tu local. Es la diferencia entre un calendario que se cumple y uno que se queda a medias porque nadie tenía material.",
+      },
+      {
+        title: "Qué determina el precio",
+        body: "No damos una tarifa cerrada en la web porque sería mentir: el precio depende de cuántos canales lleves, con qué frecuencia se publica y, sobre todo, de si el contenido se produce o solo se programa. Grabarlo y editarlo cuesta varias veces lo que cuesta publicar material que ya tienes. Te pasamos un presupuesto cerrado que dice exactamente qué entra.",
       },
       {
         title: "Un reporte del que se pueda decidir algo",
@@ -441,6 +446,12 @@ export const serviceLandings: ServiceLanding[] = [
       "llevar redes sociales empresa Madrid",
       "community manager para restaurantes Madrid",
       "externalizar redes sociales Madrid",
+      /* 16 impresiones al mes en la posicion 19. Es la busqueda de mas valor
+         del grupo: alguien decidiendo entre un freelance y una agencia, que es
+         exactamente el argumento de esta pagina. Los terminos genericos de
+         precio son del articulo del blog, no de aqui: si los reclamaran las
+         dos cosas volveriamos a repartir señales. */
+      "community manager Madrid freelance",
     ],
     serviceType: "Community management en Madrid",
     eyebrow: "Madrid · Community management",
@@ -462,6 +473,10 @@ export const serviceLandings: ServiceLanding[] = [
       {
         title: "Contenido y gestión en el mismo sitio",
         body: "Somos productora además de agencia, así que el calendario no depende de que tú nos mandes fotos. Si el plan pide piezas nuevas, las grabamos nosotros en tu local. Es la diferencia entre un calendario que se cumple y uno que se queda a medias por falta de material.",
+      },
+      {
+        title: "Qué determina el precio",
+        body: "No damos una tarifa cerrada en la web porque sería mentir: el precio depende de cuántos canales lleves, con qué frecuencia se publica y, sobre todo, de si el contenido se produce o solo se programa. Grabarlo y editarlo cuesta varias veces lo que cuesta publicar material que ya tienes. Te pasamos un presupuesto cerrado que dice exactamente qué entra.",
       },
       {
         title: "Un reporte que dice algo",

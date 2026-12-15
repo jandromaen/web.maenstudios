@@ -3,6 +3,8 @@ import type { BorradorArticulo } from "./borrador";
 import { slugDe } from "./borrador";
 import type { Tema } from "./blog-temas";
 import { esImagenDelCatalogo } from "./blog-imagenes";
+import { serviceLandings } from "../service-landings";
+import { localLandings } from "../local-data";
 
 /**
  * Publica el artículo de la semana escribiéndolo en app/blog-data.ts.
@@ -132,6 +134,34 @@ export function revisar(b: BorradorArticulo, existentes: Post[] = posts): Veredi
     if (!bl.alt?.trim()) {
       return { ok: false, motivo: `La imagen «${bl.src}» va sin alt.` };
     }
+  }
+
+  /*
+    Ninguna keyword puede ser de una landing.
+
+    El generador de temas saca el tema de las keywords por las que ya compiten
+    las landings, para que el artículo las ACOMPAÑE. Pero el 8 de diciembre la
+    rutina publicó un artículo que se quedó las cinco keywords de
+    /community-manager-madrid tal cual, y acabó compitiendo contra ella por la
+    búsqueda de más valor que tenemos.
+
+    La revisión ya miraba el solape contra otros artículos, pero no contra las
+    landings, que es donde está el dinero. Se comprueba la coincidencia exacta
+    y no por parecido: el artículo tiene que poder hablar del mismo tema con
+    la intención informativa, solo que sin reclamar el término comercial.
+  */
+  const deLandings = new Set(
+    [
+      ...serviceLandings.flatMap((l) => l.keywords),
+      ...localLandings.flatMap((l) => l.keywords ?? []),
+    ].map((k) => k.toLowerCase().trim()),
+  );
+  const robada = b.keywords.find((k) => deLandings.has(k.toLowerCase().trim()));
+  if (robada) {
+    return {
+      ok: false,
+      motivo: `«${robada}» es la keyword de una landing. Un artículo que la reclama compite con ella en vez de acompañarla: usa una variante informativa («cómo…», «qué incluye…», «antes de contratar…»).`,
+    };
   }
 
   /* El solape se mide contra el artículo ya redactado: dos tercios de sus
