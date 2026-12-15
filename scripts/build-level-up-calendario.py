@@ -35,11 +35,11 @@ DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
-EXTRA = {(2026, 12): {2, 4, 16}}
+EXTRA = {(2026, 12): {2, 4, 9, 16}}
 # Días fijos que ese mes no llevan reel.
 FUERA = {(2026, 12): {1, 3, 6, 22, 24, 27, 29, 31}}  # 22-31 ocultos hasta tener el vídeo
 # Ya publicados: siguen en el calendario y el feed, pero sin diapositiva de día
-PUBLICADOS = {(2026, 12): {2, 4, 8, 10, 13, 15}}
+PUBLICADOS = {(2026, 12): {2, 4, 8, 9, 10, 13, 15}}
 # Carpeta de Drive de cada día (vídeo y portada para descargar).
 DRIVE = {(2026, 12): {
     8: "https://drive.google.com/drive/folders/1NkN0miVKUeHLiXCirKGJQwJFyDyqSGIs",
@@ -182,6 +182,12 @@ PLAN = {
             "¿Quieres que te envíe un entreno para que pruebes mi método Level Up Workout, con más de seis meses de entrenamientos? "
             "Escríbeme PLANIFICACIÓN en comentarios y te lo envío.\n\n"
             f"{HASH}")),
+        9: dict(montado=True, titulo="Laponia en familia", serie="Carrusel · Laponia", pilar="Conectar", sin_serie=True,
+               foto="/pitch/level-up-calendario/diciembre/mie-09-carrusel.jpg", imagen="/pitch/level-up-calendario/diciembre/mie-09-carrusel.jpg?v=1",
+               objetivo="Cercanía y comentarios",
+               gancho="Carrusel de fotos del viaje. Portada «Laponia · en familia» con Lucía en la moto de nieve.",
+               cierre="Fotos del viaje en familia.",
+               copy="Recuerdos desde el Polo Norte."),
         17: dict(titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
                objetivo="Guardados y comentarios con EMPEZAR. Refuerza el reel de prueba del miércoles con el mismo mensaje.",
                sin_serie=True, cortes=["Lo que nadie", "te cuenta de tu", "cuerpo después", "de los 35"],
@@ -248,7 +254,7 @@ def info(anio, mes, d):
         return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
                     objetivo=g["obj"], foto=p.get("foto", g["foto"]), fondo=p.get("fondo"), gancho=p.get("gancho", g["gancho"]),
                     cierre=p.get("cierre", g["cierre"]), copy=p["copy"])
-    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
+    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", imagen=p.get("imagen"), **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
 
 
 def t(s):
@@ -279,6 +285,8 @@ def portada_reel(w, h, i, radio=0):
     if not i:
         return (f'<div style="width:{w}px;height:{h}px;background:{NOCHE};color:{MELO};display:flex;align-items:center;justify-content:center;'
                 f'border-radius:{radio}px;font-size:{max(12, round(w * .06))}px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Reel</div>')
+    if i.get("imagen"):  # portada real ya diseñada (carruseles publicados)
+        return (f'<div style="width:{w}px;height:{h}px;border-radius:{radio}px;background:#ccc url({i["imagen"]}) center/cover no-repeat"></div>')
     if i.get("cortes"):  # saltos de línea elegidos a mano para la portada
         titulo = "<br>".join(t(x) for x in i["cortes"])
     else:
@@ -346,6 +354,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
     asig = sum(1 for d in reels(anio, mes) if info(anio, mes, d))
     mont = sum(1 for d in reels(anio, mes) if (info(anio, mes, d) or {}).get("montado"))
     pub = sum(1 for d in reels(anio, mes) if publicado(anio, mes, d))
+    car = sum(1 for d in reels(anio, mes) if "Carrusel" in ((info(anio, mes, d) or {}).get("serie") or ""))
     fechas = " · ".join(f"<b>{d}</b> {v}" for d, v in sorted(sen.items()) if v != "Laponia")
     lap = sorted(d for d, v in sen.items() if v == "Laponia")
     leyenda = (f'<div style="position:absolute;left:1310px;top:140px;width:538px;height:860px;box-sizing:border-box;background:{NOCHE};color:{ROTO};padding:46px 50px;display:flex;flex-direction:column;gap:22px">'
@@ -358,8 +367,8 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
                + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)">Fechas: {fechas}</p>' if fechas else "")
                + '<div style="flex:1"></div>'
                f'<p style="font-size:84px;font-weight:700;line-height:1;color:{MELO}">{n}</p>'
-               '<p style="font-size:34px;font-weight:600;line-height:1.1">reels</p>'
-               f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.75)">{asig} con guion y copy, {mont} ya montados, {pub} ya publicados. Pulsa un día pendiente para ver su reel.</p></div>')
+               f'<p style="font-size:34px;font-weight:600;line-height:1.1">publicaciones</p><p style="font-size:24px;color:rgba(247,243,238,.85)">{n - car} reels · {car} carruseles</p>'
+               f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.75)">{mont} ya montadas, {pub} ya publicadas. Pulsa un día pendiente para ver su reel.</p></div>')
     return seccion("calendario", ROTO, INK, cabecera(mes_titulo) + rejilla + leyenda)
 
 
