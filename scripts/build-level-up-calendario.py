@@ -305,9 +305,9 @@ def seccion(sid, fondo, color, cuerpo):
 
 
 def cabecera(mes_titulo, color=INK):
-    return (f'<p style="position:absolute;left:72px;top:40px;width:800px;font-size:22px;line-height:1.2;color:{color}">Level Up Workout · Calendario de publicaciones</p>'
-            f'<p style="position:absolute;right:72px;top:40px;width:700px;text-align:right;font-size:22px;line-height:1.2;color:{color}">{mes_titulo}</p>'
-            '<div style="position:absolute;left:72px;right:72px;top:96px;height:1px;background:rgba(21,31,48,0.18)"></div>')
+    return (f'<p style="position:absolute;left:72px;top:44px;width:800px;font-size:16px;letter-spacing:.5px;line-height:1.2;color:{color};opacity:.6">Level Up Workout · Calendario de publicaciones</p>'
+            f'<p style="position:absolute;right:72px;top:44px;width:700px;text-align:right;font-size:16px;letter-spacing:.5px;line-height:1.2;color:{color};opacity:.6">{mes_titulo}</p>'
+            '<div style="position:absolute;left:72px;right:72px;top:86px;height:1px;background:rgba(21,31,48,0.1)"></div>')
 
 
 def portada_reel(w, h, i, radio=0):
@@ -457,20 +457,20 @@ def dia(anio, mes, d, nombre, mes_titulo):
         chips += '<p style="font-size:20px;letter-spacing:1px;background:#2F8A6A;color:#fff;padding:10px 20px;font-weight:600">✓ Vídeo montado</p>'
     if sen:
         chips += f'<p style="font-size:20px;letter-spacing:1px;background:{MELO};color:{INK};padding:10px 20px;font-weight:600">{sen}</p>'
-    titulo = (f'<p style="font-size:34px;font-weight:700;line-height:1.15">{(i["num"] + " · ") if i["num"] else ""}{t(i["titulo"])}</p>'
-              if i else '<p style="font-size:34px;font-weight:700;line-height:1.15;color:rgba(21,31,48,.35)">Reel por asignar</p>')
+    titulo = (f'<p style="font-size:24px;font-weight:600;line-height:1.25">{(i["num"] + " · ") if i["num"] else ""}{t(i["titulo"])}</p>'
+              if i else '<p style="font-size:24px;font-weight:600;line-height:1.25;color:rgba(21,31,48,.35)">Reel por asignar</p>')
     copy = i["copy"] if i else ""
-    caja = ('<div style="display:flex;flex-direction:column;gap:10px;background:#fff;padding:22px 28px;width:760px;box-sizing:border-box;min-height:300px;border:1px solid rgba(21,31,48,.08)">'
-            f'<p style="font-size:15px;letter-spacing:3px;text-transform:uppercase;color:{MELO_TXT};font-weight:600">Copy</p>'
-            + (f'<p data-no-nav style="font-size:18px;line-height:1.45;color:{INK};user-select:text;cursor:text">{t(copy)}</p>' if copy
-               else '<p style="font-size:18px;line-height:1.45;color:rgba(21,31,48,.4)">Pendiente.</p>') + '</div>')
-    izq = (f'<div style="position:absolute;left:72px;top:140px;width:780px;display:flex;flex-direction:column;gap:22px">'
-           '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">@lucia_entrenadorapersonal</p>'
-           f'<h2 style="font-size:84px;font-weight:700;line-height:.95">{DIAS[wd]} {d}</h2>'
+    caja = ('<div style="display:flex;flex-direction:column;gap:12px;width:680px;margin-top:18px;padding-top:22px;border-top:1px solid rgba(21,31,48,.1)">'
+            f'<p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:{MELO_TXT};font-weight:600">Copy</p>'
+            + (f'<p data-no-nav style="font-size:15.5px;line-height:1.6;color:rgba(21,31,48,.82);user-select:text;cursor:text">{t(copy)}</p>' if copy
+               else '<p style="font-size:15.5px;line-height:1.6;color:rgba(21,31,48,.4)">Pendiente.</p>') + '</div>')
+    izq = (f'<div style="position:absolute;left:72px;top:150px;width:720px;display:flex;flex-direction:column;gap:12px">'
+           f'<p style="font-size:13px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.5)">{"Carrusel" if "Carrusel" in ((i or {}).get("serie") or "") else "Reel"}</p>'
+           f'<h2 style="font-size:56px;font-weight:700;line-height:1">{DIAS[wd]} {d}</h2>'
            f'{titulo}{caja}</div>')
     car = "Carrusel" in ((i or {}).get("serie") or "")
-    sw, sh = (560, 700) if car else (400, 712)
-    dx = 930 + sw + 60
+    sw, sh = (520, 650) if car else (380, 676)
+    dx = 930 + sw + 70
     mus = (i or {}).get("musica")
     cab_ig = (f'<div style="position:absolute;left:930px;top:104px;width:{sw}px;display:flex;align-items:center;gap:12px">'
               '<div style="width:46px;height:46px;border-radius:99px;flex:none;background:#ddd url(/pitch/level-up/marca/perfil-actual.png) center/cover;box-shadow:0 0 0 2px #fff,0 0 0 4px #E1306C"></div>'
@@ -478,38 +478,37 @@ def dia(anio, mes, d, nombre, mes_titulo):
               f'<p style="font-size:17px;font-weight:700;color:{INK}">lucia_entrenadorapersonal</p>'
               f'<p style="font-size:15px;color:{INK};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">♫ {mus}</p></div>'
               f'<p style="margin-left:auto;font-size:22px;font-weight:700;color:{INK}">···</p></div>') if mus else ""
-    reel = (f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{"Carrusel" if car else "Reel"}</p>') + (
-            f'<div data-slot="{sid}" data-tipo="{"carrusel" if car else "reel"}" style="position:absolute;overflow:hidden;left:930px;top:170px;width:{sw}px;height:{sh}px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
-            f'{portada_reel(sw, sh, i, 24)}</div>'
+    reel = (
+            f'<div data-slot="{sid}" data-tipo="{"carrusel" if car else "reel"}" style="position:absolute;overflow:hidden;left:930px;top:170px;width:{sw}px;height:{sh}px;border-radius:18px;box-shadow:0 14px 40px rgba(21,31,48,.14)">'
+            f'{portada_reel(sw, sh, i, 18)}</div>'
             + ((f'<audio id="aud-{sid}" src="{i["audio"]}" loop preload="none"></audio>'
                f'<button data-no-nav type="button" aria-label="Activar sonido" onclick="var a=document.getElementById(\'aud-{sid}\'),b=this;if(!a._io){{a._io=new IntersectionObserver(function(e){{if(!e[0].isIntersecting&amp;&amp;!a.paused){{a.pause();b.querySelector(\'.on\').style.display=\'none\';b.querySelector(\'.off\').style.display=\'block\'}}}});a._io.observe(b)}}if(a.paused){{a.play();this.querySelector(\'.off\').style.display=\'none\';this.querySelector(\'.on\').style.display=\'block\';this.setAttribute(\'aria-label\',\'Silenciar\')}}else{{a.pause();this.querySelector(\'.on\').style.display=\'none\';this.querySelector(\'.off\').style.display=\'block\';this.setAttribute(\'aria-label\',\'Activar sonido\')}}" '
                f'style="position:absolute;z-index:6;left:{930 + sw - 64}px;top:{170 + sh - 64}px;width:44px;height:44px;border:0;border-radius:99px;background:rgba(20,20,20,.7);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">'
                '<svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
                '<svg class="on" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>') if (i or {}).get("audio") else '')
-            + f'<div data-horas="{sid}" style="position:absolute;left:930px;top:{max(920, 170 + sh + 30)}px;display:flex;align-items:center;gap:12px">'
-            '<p style="font-size:17px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">Hora de publicación</p>'
-            f'<p style="font-size:20px;padding:8px 16px;background:#fff;color:rgba(21,31,48,.4);font-weight:600">—</p></div>')
+            + f'<div data-horas="{sid}" style="position:absolute;left:930px;top:{170 + sh + 26}px;display:flex;align-items:center;gap:10px">'
+            '<p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.5)">Hora de publicación</p>'
+            f'<p style="font-size:15px;color:rgba(21,31,48,.4);font-weight:600">—</p></div>')
     der = ""
     if i:
         bloques = [("Gancho", limpio(i["gancho"]), "#DDF1E4"), ("Cierre", limpio(i["cierre"]), "#DCE7F8"), ("Objetivo", i["objetivo"], "#FFF1E2")]
         if i.get("musica"):
             bloques.append(("Música · añadir en Instagram", i.get("musica_nota") or f"{i['musica']}. Al publicar, «Añadir música» y elegir el fragmento más reconocible.", "#F1E6F5"))
-        der = f'<div style="position:absolute;left:{dx}px;top:170px;width:{1848 - dx}px;display:flex;flex-direction:column;gap:{12 if car else 16}px">'
-        for et, txt, c in bloques:
-            der += (f'<div style="background:{c};padding:{"16px 20px" if car else "20px 24px"};display:flex;flex-direction:column;gap:8px">'
-                    f'<p style="font-size:14px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:rgba(21,31,48,.65)">{et}</p>'
-                    f'<p style="font-size:{16 if car else 20}px;line-height:1.4">{t(txt)}</p></div>')
+        der = f'<div style="position:absolute;left:{dx}px;top:170px;width:{1848 - dx}px;display:flex;flex-direction:column">'
+        for n, (et, txt, c) in enumerate(bloques):
+            der += (f'<div style="padding:{"0" if n == 0 else "18px"} 0 18px;border-bottom:1px solid rgba(21,31,48,.1);display:flex;flex-direction:column;gap:6px">'
+                    f'<p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:{MELO_TXT}">{et}</p>'
+                    f'<p style="font-size:15.5px;line-height:1.55;color:rgba(21,31,48,.82)">{t(txt)}</p></div>')
         if i["num"]:
-            der += ('<p style="font-size:17px;line-height:1.45;color:rgba(21,31,48,.6)">El guion completo, plano a plano, en '
+            der += ('<p style="margin-top:18px;font-size:14px;line-height:1.5;color:rgba(21,31,48,.55)">Guion completo en '
                     '<a href="/pitch/level-up-propuestas" target="_blank" style="color:inherit;font-weight:600">la presentación de guiones</a>.</p>')
         url = DRIVE.get((anio, mes), {}).get(d)
         if url:
             der += (f'<a data-drive="{sid}" href="{url}" target="_blank" rel="noopener noreferrer" '
-                    f'style="display:block;margin-top:6px;background:{NOCHE};color:{ROTO};padding:{"14px 20px" if car else "18px 24px"};font-size:{16 if car else 19}px;font-weight:600;text-decoration:none">'
-                    f'{"Descargar diapositivas" if car else "Descargar vídeo y portada"} <span style="color:{MELO}">· Drive →</span></a>')
+                    f'style="display:inline-block;align-self:flex-start;margin-top:18px;color:{INK};font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid {INK};padding-bottom:2px">'
+                    f'{"Descargar diapositivas" if car else "Descargar vídeo y portada"} en Drive →</a>')
         der += "</div>"
-    num = f'<p style="position:absolute;right:72px;bottom:44px;font-size:22px;color:rgba(21,31,48,.6)">{d}</p>'
-    return {"id": sid, "titulo": f"{DIAS[wd]} {d}", "html": seccion(sid, ROTO, INK, cabecera(mes_titulo) + izq + reel + der + num)}
+    return {"id": sid, "titulo": f"{DIAS[wd]} {d}", "html": seccion(sid, ROTO, INK, cabecera(mes_titulo) + izq + reel + der)}
 
 
 def portada_paid(mes_titulo):

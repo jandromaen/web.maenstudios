@@ -103,7 +103,7 @@ function Pieza({ medio, portada }: { medio: Medio; portada?: boolean }) {
   return (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
       <PiezaBase medio={medio} portada={portada} />
-      <div style={{ position: "absolute", left: portada ? 5 : 22, top: portada ? 5 : 22, zIndex: 4, pointerEvents: "none", whiteSpace: "nowrap", padding: portada ? "2px 6px" : "10px 20px", borderRadius: 999, background: "#E8A15C", color: "#151F30", fontSize: portada ? 9 : 24, fontWeight: 700, letterSpacing: portada ? 0.3 : 0.6, textTransform: "uppercase", boxShadow: "0 2px 10px rgba(0,0,0,0.25)" }}>
+      <div style={{ position: "absolute", left: portada ? 5 : 14, top: portada ? 5 : 14, zIndex: 4, pointerEvents: "none", whiteSpace: "nowrap", padding: portada ? "2px 6px" : "5px 10px", borderRadius: 999, background: "rgba(255,255,255,0.9)", color: "#151F30", fontSize: portada ? 8 : 11, fontWeight: 600, letterSpacing: portada ? 0.3 : 1, textTransform: "uppercase" }}>
         {medio.etiqueta}
       </div>
     </div>
