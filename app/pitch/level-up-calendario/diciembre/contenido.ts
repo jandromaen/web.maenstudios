@@ -61,7 +61,7 @@ export const CONTENIDO: Contenido = {
         "url": "/pitch/level-up-calendario/diciembre/dom-20-1.mp4?v=2",
         "tipo": "video",
         "alPulsar": true,
-        "portada": "/pitch/level-up-calendario/diciembre/dom-20-portada.jpg"
+        "portada": "/pitch/level-up-calendario/diciembre/dom-20-portada.jpg?v=2"
       },
       {
         "url": "/pitch/level-up-calendario/diciembre/dom-20-2.mp4?v=2",
