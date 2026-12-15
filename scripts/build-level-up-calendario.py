@@ -474,7 +474,6 @@ def portada_nueva(w, h, foto, pill, frase, kw, brillo=False, fijada=False, car=F
             '<div style="position:absolute;inset:0;background:radial-gradient(ellipse 85% 30% at 50% 52%,rgba(28,36,51,.42),rgba(28,36,51,0) 100%)"></div>'
             + brillo_css +
             f'<div style="position:absolute;left:{px(8)};right:{px(8)};top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:{px(2)};text-align:center;color:#fff;text-shadow:0 1px {px(10)} rgba(10,14,22,.35)">'
-            f'<p style="margin-bottom:{px(4)};padding:{px(2.5)} {px(7)};border-radius:99px;background:#F4EEE6;color:{INK};font-family:Jost,{POP};font-size:{px(6.5)};font-weight:600;letter-spacing:{px(1.2)};text-transform:uppercase;text-shadow:none">{t(pill)}</p>'
             f'<p style="font-family:Jost,{POP};font-size:{px(12.5)};font-weight:700;line-height:1.05;letter-spacing:{px(.3)};text-transform:uppercase">{t(frase)}</p>'
             f'<p style="font-family:Pacifico,cursive;font-size:{px(17)};line-height:1.25;color:{MELO}">{t(kw)}</p></div>{icono}</div>')
 
@@ -494,7 +493,7 @@ def feed_nuevo(mes_titulo):
            '<p style="font-size:18px;line-height:1.6;color:rgba(21,31,48,.75);max-width:760px">Las tres fijadas, lo publicado este mes y lo que está por salir, con las mismas fotos pero con una estética común. Desliza dentro del móvil para ver todo el feed.</p>'
            '<div style="margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;max-width:820px">'
            + "".join(f'<div style="padding-top:14px;border-top:1px solid rgba(21,31,48,.1)"><p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:{MELO_TXT}">{a}</p><p style="margin-top:6px;font-size:15.5px;line-height:1.55;color:rgba(21,31,48,.8)">{b}</p></div>'
-                     for a, b in [("Una sola fórmula", "Píldora con la serie, frase en mayúsculas y palabra clave en letra manuscrita, siempre en el centro."),
+                     for a, b in [("Una sola fórmula", "Frase en mayúsculas y palabra clave en letra manuscrita, siempre en el centro y sin etiquetas."),
                                   ("Un solo acento", "Melocotón para la palabra clave y un degradado melocotón muy suave sobre la foto, a veces como brillo detrás del título."),
                                   ("La misma luz", "Todas las fotos con el mismo ajuste cálido. Nada de blanco y negro."),
                                   ("Siempre Lucía", "Una persona en cada portada, con la cara a la vista y sin texto encima.")])
