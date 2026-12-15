@@ -470,7 +470,7 @@ def portada_nueva(w, h, foto, pill, frase, kw, brillo=False, fijada=False, car=F
         icono = f'<svg aria-hidden="true" width="{px(13)}" height="{px(13)}" viewBox="0 0 24 24" fill="#fff" style="position:absolute;top:{px(7)};right:{px(7)};filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))"><path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>'
     elif car:
         icono = f'<svg aria-hidden="true" width="{px(13)}" height="{px(13)}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" style="position:absolute;top:{px(7)};right:{px(7)};filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/></svg>'
-    return (f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;background:{NOCHE} url(/pitch/level-up-calendario/diciembre/feed2-{foto}.jpg?v=1) center/cover">'
+    return (f'<div style="position:relative;width:{w}px;height:{h}px;overflow:hidden;background:{NOCHE} url(/pitch/level-up-calendario/diciembre/feed2-{foto}.jpg?v=2) center/cover">'
             '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,203,154,0) 55%,rgba(255,203,154,.26) 100%)"></div>'
             '<div style="position:absolute;inset:0;background:radial-gradient(ellipse 85% 30% at 50% 52%,rgba(28,36,51,.42),rgba(28,36,51,0) 100%)"></div>'
             + brillo_css +
