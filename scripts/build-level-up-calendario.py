@@ -383,7 +383,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
                f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;flex-shrink:0;background:{NOCHE}"></div><p style="font-size:22px"><b>Reel</b> · martes, jueves y domingo'
                + ((" (+ " + " y ".join(f"{DIAS[calendar.weekday(anio, mes, x)].lower()} {x}" for x in sorted(x for x in EXTRA.get((anio, mes), ()) if "Carrusel" not in ((info(anio, mes, x) or {}).get("serie") or ""))) + ")") if EXTRA.get((anio, mes)) else "") + '</p></div>'
                f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;flex-shrink:0;background:{CARRUSEL}"></div><p style="font-size:22px"><b>Carrusel</b> · uno a la semana</p></div>'
-               f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;border:1px solid rgba(21,31,48,.3);background:rgba(21,31,48,.04)"></div><p style="font-size:22px"><b>Sábado</b> · nunca se publica</p></div></div>'
+               '</div>'
                + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)"><b style="color:{MELO}">Laponia</b> · del {lap[0]} al {lap[-1]}: los reels de esa semana, programados antes de irse.</p>' if lap else "")
                + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)">Fechas: {fechas}</p>' if fechas else "")
                + '<div style="flex:1"></div>'
