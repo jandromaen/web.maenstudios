@@ -481,6 +481,14 @@ def dia(anio, mes, d, nombre, mes_titulo):
     return {"id": sid, "titulo": f"{DIAS[wd]} {d}", "html": seccion(sid, ROTO, INK, cabecera(mes_titulo) + izq + reel + der + num)}
 
 
+def portada_paid(mes_titulo):
+    return {"id": "paid-portada", "titulo": "Paid", "html": seccion("paid-portada", NOCHE, ROTO,
+        f'<p style="position:absolute;left:0;width:1920px;top:330px;text-align:center;font-size:24px;letter-spacing:8px;text-transform:uppercase;color:rgba(247,243,238,.7)">Level Up Workout · {mes_titulo}</p>'
+        f'<p style="position:absolute;left:0;width:1920px;top:400px;text-align:center;font-size:160px;font-weight:700;line-height:1;color:{MELO}">Paid</p>'
+        '<div style="position:absolute;left:930px;top:600px;width:60px;height:2px;background:rgba(247,243,238,.4)"></div>'
+        '<p style="position:absolute;left:0;width:1920px;top:640px;text-align:center;font-size:34px;font-weight:500">Anuncios en Meta · propuesta de campaña</p>')}
+
+
 def paid(mes_titulo):
     izq = ('<div style="position:absolute;left:72px;top:150px;width:600px;display:flex;flex-direction:column;gap:22px">'
            '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">Paid · Meta Ads</p>'
@@ -515,6 +523,7 @@ def main():
         {"id": "feed", "titulo": f"Feed de {nombre}", "html": feed(anio, mes, nombre, mes_titulo)},
     ]
     diapos += [dia(anio, mes, d, nombre, mes_titulo) for d in reels(anio, mes) if not publicado(anio, mes, d)]
+    diapos.append(portada_paid(mes_titulo))
     diapos.append(paid(mes_titulo))
     diapos.append({"id": "cierre", "titulo": "Cierre", "html": cierre(mes_titulo)})
 
