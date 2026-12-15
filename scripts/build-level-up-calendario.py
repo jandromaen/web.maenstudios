@@ -190,7 +190,7 @@ PLAN = {
                gancho="Carrusel de fotos del viaje. Portada «Laponia · en familia» con Lucía en la moto de nieve.",
                cierre="Fotos del viaje en familia.",
                copy="Recuerdos desde el Polo Norte."),
-        17: dict(montado=True, titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
+        17: dict(montado=True, musica="Daryl Hall &amp; John Oates · You Make My Dreams (Come True)", titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
                objetivo="Guardados y comentarios con EMPEZAR. Refuerza el reel de prueba del miércoles con el mismo mensaje.",
                sin_serie=True, cortes=["Lo que nadie", "te cuenta de tu", "cuerpo después", "de los 35"],
                foto="/pitch/level-up-calendario/diciembre/foto-jue-17-car.jpg?v=1", fondo="center/cover", imagen="/pitch/level-up-calendario/diciembre/jue-17-car-1.jpg?v=1",
@@ -256,7 +256,7 @@ def info(anio, mes, d):
         return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
                     objetivo=g["obj"], foto=p.get("foto", g["foto"]), fondo=p.get("fondo"), gancho=p.get("gancho", g["gancho"]),
                     cierre=p.get("cierre", g["cierre"]), copy=p["copy"])
-    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", imagen=p.get("imagen"), **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
+    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", imagen=p.get("imagen"), musica=p.get("musica"), **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
 
 
 def t(s):
@@ -440,7 +440,14 @@ def dia(anio, mes, d, nombre, mes_titulo):
     car = "Carrusel" in ((i or {}).get("serie") or "")
     sw, sh = (560, 700) if car else (400, 712)
     dx = 930 + sw + 60
-    reel = (f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{"Carrusel" if car else "Reel"}</p>'
+    mus = (i or {}).get("musica")
+    cab_ig = (f'<div style="position:absolute;left:930px;top:104px;width:{sw}px;display:flex;align-items:center;gap:12px">'
+              '<div style="width:46px;height:46px;border-radius:99px;flex:none;background:#ddd url(/pitch/level-up/marca/perfil-actual.png) center/cover;box-shadow:0 0 0 2px #fff,0 0 0 4px #E1306C"></div>'
+              '<div style="display:flex;flex-direction:column;gap:2px;min-width:0">'
+              f'<p style="font-size:17px;font-weight:700;color:{INK}">lucia_entrenadorapersonal</p>'
+              f'<p style="font-size:15px;color:{INK};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">♫ {mus}</p></div>'
+              f'<p style="margin-left:auto;font-size:22px;font-weight:700;color:{INK}">···</p></div>') if mus else ""
+    reel = (cab_ig if mus else f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{"Carrusel" if car else "Reel"}</p>') + (
             f'<div data-slot="{sid}" data-tipo="{"carrusel" if car else "reel"}" style="position:absolute;overflow:hidden;left:930px;top:170px;width:{sw}px;height:{sh}px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
             f'{portada_reel(sw, sh, i, 24)}</div>'
             f'<div data-horas="{sid}" style="position:absolute;left:930px;top:{max(920, 170 + sh + 30)}px;display:flex;align-items:center;gap:12px">'
@@ -449,6 +456,8 @@ def dia(anio, mes, d, nombre, mes_titulo):
     der = ""
     if i:
         bloques = [("Gancho", limpio(i["gancho"]), "#DDF1E4"), ("Cierre", limpio(i["cierre"]), "#DCE7F8"), ("Objetivo", i["objetivo"], "#FFF1E2")]
+        if i.get("musica"):
+            bloques.append(("Música", "You Make My Dreams (Come True), de Daryl Hall & John Oates. Se añade al publicar desde la app (Añadir música). Si no aparece en la cuenta, alternativa: Human Nature, de Michael Jackson.", "#F1E6F5"))
         der = f'<div style="position:absolute;left:{dx}px;top:170px;width:{1848 - dx}px;display:flex;flex-direction:column;gap:{12 if car else 16}px">'
         for et, txt, c in bloques:
             der += (f'<div style="background:{c};padding:{"16px 20px" if car else "20px 24px"};display:flex;flex-direction:column;gap:8px">'
