@@ -130,7 +130,7 @@ export default function ServiceLanding({
           className="page-section"
           style={{ paddingTop: "clamp(56px, 8vw, 96px)" }}
         >
-          <div className="container container-narrow">
+          <div className="container">
             <div className="city-intro">
               {landing.intro.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)}>{paragraph}</p>
@@ -140,7 +140,7 @@ export default function ServiceLanding({
         </section>
 
         <section className="page-section">
-          <div className="container container-narrow">
+          <div className="container">
             <div className="city-blocks">
               {landing.blocks.map((block) => (
                 <article key={block.title}>

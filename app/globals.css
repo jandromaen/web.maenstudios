@@ -3232,9 +3232,51 @@ section {
   margin-bottom: 20px;
 }
 
+/* ─── Intro y bloques de las landings: usar la pagina ─────────────────────
+   Iban en .container-narrow (760px) dentro de una pagina de 1440, asi que
+   quedaba mas de un cuarto de pantalla vacio a cada lado y no se parecia al
+   resto del sitio.
+
+   Lo que NO se hace es estirar el parrafo a 1440: serian lineas de mas de 200
+   caracteres y se pierde el renglon al saltar. Se reparte en dos columnas,
+   que llena el ancho y conserva la medida de lectura. La FAQ se queda
+   estrecha a proposito: una pregunta y su respuesta se leen mejor seguidas. */
+.city-intro {
+  max-width: 46rem;
+}
+
+@media (min-width: 1000px) {
+  .city-intro {
+    max-width: none;
+    columns: 2;
+    column-gap: clamp(40px, 5vw, 80px);
+  }
+
+  /* Sin esto un parrafo se parte entre las dos columnas y hay que subir la
+     vista para seguir leyendo. */
+  .city-intro p {
+    break-inside: avoid;
+    font-size: 1.12rem;
+  }
+}
+
 .city-blocks article {
   padding: clamp(24px, 4vw, 40px) 0;
   border-top: 1px solid var(--line);
+}
+
+@media (min-width: 1000px) {
+  .city-blocks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(40px, 5vw, 80px);
+  }
+
+  /* El filete superior marca cada bloque; en rejilla se quiere en los dos de
+     la misma fila, no una linea continua de lado a lado. */
+  .city-blocks article {
+    padding: clamp(24px, 3vw, 36px) 0;
+  }
 }
 
 .city-blocks h2 {
