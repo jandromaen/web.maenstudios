@@ -171,7 +171,7 @@ PLAN = {
             "Y las auroras boreales casi nunca se ven así a simple vista. Pones el móvil y aparecen.\n\n"
             "¿Cuál de las tres no sabías? Te leo en comentarios.\n\n"
             "#laponia #auroraboreal #viajarenfamilia #navidad")),
-        15: dict(montado=True, guion=11, titulo="Cambia tu rutina con un plan de ejercicios personalizados", sin_serie=True,
+        15: dict(montado=True, guion=11, imagen="/pitch/level-up-calendario/diciembre/mar-15-portada-ig.jpg?v=1", titulo="Cambia tu rutina con un plan de ejercicios personalizados", sin_serie=True,
                cortes=["Cambia tu rutina", "con un plan", "de ejercicios", "personalizados"], foto="/pitch/level-up-calendario/diciembre/foto-dom-06.jpg?v=2", fondo="center 100%/auto 117%",
                # Ajustado al vídeo montado (Lu 11): cierra con la palabra clave PLANIFICACIÓN.
                gancho="Texto: «¿No tienes tiempo para entrenar?» · Voz: «Si tienes una amiga que siempre te dice que no tiene tiempo para entrenar, mándale esto.»",
@@ -255,7 +255,7 @@ def info(anio, mes, d):
         g = GUIONES[p["guion"]]
         return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
                     objetivo=g["obj"], foto=p.get("foto", g["foto"]), fondo=p.get("fondo"), gancho=p.get("gancho", g["gancho"]),
-                    cierre=p.get("cierre", g["cierre"]), copy=p["copy"])
+                    cierre=p.get("cierre", g["cierre"]), copy=p["copy"], imagen=p.get("imagen"))
     return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", imagen=p.get("imagen"), musica=p.get("musica"), audio=p.get("audio"), **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
 
 
@@ -376,7 +376,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
 
 def feed(anio, mes, nombre, mes_titulo):
     # Solo los reels que ya tienen vídeo montado (y por tanto portada).
-    dias = [d for d in reversed(reels(anio, mes)) if (info(anio, mes, d) or {}).get("montado")]
+    dias = [d for d in reversed(reels(anio, mes)) if (info(anio, mes, d) or {}).get("montado") and PRUEBA_DIA.get((anio, mes), {}).get(d) != "solo"]
     cw, ch, gap = 140, 187, 3
     celdas = ""
     for d in dias:
@@ -481,6 +481,23 @@ def dia(anio, mes, d, nombre, mes_titulo):
     return {"id": sid, "titulo": f"{DIAS[wd]} {d}", "html": seccion(sid, ROTO, INK, cabecera(mes_titulo) + izq + reel + der + num)}
 
 
+def paid(mes_titulo):
+    izq = ('<div style="position:absolute;left:72px;top:150px;width:600px;display:flex;flex-direction:column;gap:22px">'
+           '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">Paid · Meta Ads</p>'
+           f'<h2 style="font-size:72px;font-weight:700;line-height:1">Anuncio <span style="color:{MELO_TXT}">Navidad</span></h2>'
+           '<p style="font-size:22px;line-height:1.5;color:rgba(21,31,48,.82)">Partimos de un formato que funciona en el sector: oferta arriba, precio tachado, fotos reales, qué incluye y una llamada a la acción clara. Lo adaptamos a Level Up con su marca, sus fotos con alumnas y sus precios reales.</p>'
+           '<div style="background:#fff;padding:20px 24px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(21,31,48,.08)">'
+           f'<p style="font-size:14px;letter-spacing:3px;text-transform:uppercase;font-weight:600;color:{MELO_TXT}">Qué cambiamos</p>'
+           '<p style="font-size:18px;line-height:1.45">Estética de la marca (crema, azul noche y Pacifico) en lugar del rojo agresivo. Fotos de Lucía entrenando con alumnas en vez de antes y después, que Meta restringe en anuncios de fitness y no encaja con su público. Precio real: 17,99 € al mes o 14,99 € al mes con el plan anual, y prueba gratis de 5 días como gancho.</p></div>'
+           '<p style="font-size:17px;line-height:1.45;color:rgba(21,31,48,.6)">Formato story 9:16 (1080×1920) para Reels y Stories. Si Lucía quiere un descuento de Navidad real, cambiamos la cifra.</p></div>')
+    def pieza(x, et, src, w, h):
+        return (f'<p style="position:absolute;left:{x}px;top:118px;font-size:17px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{et}</p>'
+                f'<img src="{src}" alt="{et}" style="position:absolute;left:{x}px;top:152px;width:{w}px;height:{h}px;object-fit:cover;border-radius:20px;box-shadow:0 24px 60px rgba(21,31,48,.22)">')
+    der = (pieza(760, "Referencia de partida", "/pitch/level-up-calendario/diciembre/paid-referencia.jpg?v=1", 450, 796)
+           + pieza(1290, "Propuesta para Lucía", "/pitch/level-up-calendario/diciembre/paid-propuesta.jpg?v=1", 448, 796))
+    return {"id": "paid", "titulo": "Paid", "html": seccion("paid", ROTO, INK, cabecera(mes_titulo) + izq + der)}
+
+
 def cierre(mes_titulo):
     return seccion("cierre", NOCHE, ROTO,
         f'<p style="position:absolute;left:0;width:1920px;top:380px;text-align:center;font-size:88px;font-weight:700;color:{MELO}">Level Up Workout</p>'
@@ -498,6 +515,7 @@ def main():
         {"id": "feed", "titulo": f"Feed de {nombre}", "html": feed(anio, mes, nombre, mes_titulo)},
     ]
     diapos += [dia(anio, mes, d, nombre, mes_titulo) for d in reels(anio, mes) if not publicado(anio, mes, d)]
+    diapos.append(paid(mes_titulo))
     diapos.append({"id": "cierre", "titulo": "Cierre", "html": cierre(mes_titulo)})
 
     out = BASE / nombre
