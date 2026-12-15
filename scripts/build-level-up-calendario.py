@@ -220,7 +220,7 @@ PLAN = {
             "El cuerpo cambia, claro. Pero lo que más se nota es cómo te sientes el día que te demuestras que eres capaz de ser constante.\n\n"
             "Si quieres que el próximo año sea el tuyo, comenta EMPEZAR y te cuento cómo arrancar con Level Up.\n\n"
             f"#motivacion {HASH}")),
-        21: dict(montado=True, musica="Layup · Who You Share It With", musica_nota="Who You Share It With, de Layup. Al publicar, «Añadir música» y elegir el fragmento más reconocible del estribillo.", titulo="4 ejercicios que hice embarazada", serie="Carrusel · Embarazo", pilar="Conectar",
+        21: dict(montado=True, musica="Layup · Who You Share It With", musica_nota="Who You Share It With, de Layup. Al publicar, «Añadir música» y dejar el fragmento en la subida del estribillo (minuto 1:05).", audio="/pitch/level-up-calendario/diciembre/lun-21-musica.m4a?v=1", titulo="4 ejercicios que hice embarazada", serie="Carrusel · Embarazo", pilar="Conectar",
                objetivo="Guardados, compartidos y comentarios con YO. Primer carrusel de la serie de los lunes.",
                sin_serie=True, cortes=["4 ejercicios", "que hice", "embarazada"],
                foto="/pitch/level-up-calendario/diciembre/lun-21-car-1.jpg?v=1", fondo="center/cover", imagen="/pitch/level-up-calendario/diciembre/lun-21-car-1.jpg?v=1",
