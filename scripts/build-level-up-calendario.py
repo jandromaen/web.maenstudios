@@ -190,7 +190,7 @@ PLAN = {
                gancho="Carrusel de fotos del viaje. Portada «Laponia · en familia» con Lucía en la moto de nieve.",
                cierre="Fotos del viaje en familia.",
                copy="Recuerdos desde el Polo Norte."),
-        17: dict(montado=True, musica="Daryl Hall &amp; John Oates · You Make My Dreams (Come True)", titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
+        17: dict(montado=True, musica="Daryl Hall &amp; John Oates · You Make My Dreams (Come True)", spotify="4o6BgsqLIBViaGVbx5rbRk", titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
                objetivo="Guardados y comentarios con EMPEZAR. Refuerza el reel de prueba del miércoles con el mismo mensaje.",
                sin_serie=True, cortes=["Lo que nadie", "te cuenta de tu", "cuerpo después", "de los 35"],
                foto="/pitch/level-up-calendario/diciembre/foto-jue-17-car.jpg?v=1", fondo="center/cover", imagen="/pitch/level-up-calendario/diciembre/jue-17-car-1.jpg?v=1",
@@ -256,7 +256,7 @@ def info(anio, mes, d):
         return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
                     objetivo=g["obj"], foto=p.get("foto", g["foto"]), fondo=p.get("fondo"), gancho=p.get("gancho", g["gancho"]),
                     cierre=p.get("cierre", g["cierre"]), copy=p["copy"])
-    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", imagen=p.get("imagen"), musica=p.get("musica"), **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
+    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", imagen=p.get("imagen"), musica=p.get("musica"), spotify=p.get("spotify"), **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
 
 
 def t(s):
@@ -450,7 +450,8 @@ def dia(anio, mes, d, nombre, mes_titulo):
     reel = (cab_ig if mus else f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{"Carrusel" if car else "Reel"}</p>') + (
             f'<div data-slot="{sid}" data-tipo="{"carrusel" if car else "reel"}" style="position:absolute;overflow:hidden;left:930px;top:170px;width:{sw}px;height:{sh}px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
             f'{portada_reel(sw, sh, i, 24)}</div>'
-            f'<div data-horas="{sid}" style="position:absolute;left:930px;top:{max(920, 170 + sh + 30)}px;display:flex;align-items:center;gap:12px">'
+            + (f'<iframe data-no-nav title="Canción del carrusel" src="https://open.spotify.com/embed/track/{i["spotify"]}?utm_source=generator&amp;theme=0" style="position:absolute;left:930px;top:{170 + sh + 24}px;width:{sw}px;height:80px;border:0;border-radius:12px" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>' if (i or {}).get("spotify") else '')
+            + f'<div data-horas="{sid}" style="position:absolute;left:930px;top:{max(920, 170 + sh + (128 if (i or {}).get("spotify") else 30))}px;display:flex;align-items:center;gap:12px">'
             '<p style="font-size:17px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">Hora de publicación</p>'
             f'<p style="font-size:20px;padding:8px 16px;background:#fff;color:rgba(21,31,48,.4);font-weight:600">—</p></div>')
     der = ""
