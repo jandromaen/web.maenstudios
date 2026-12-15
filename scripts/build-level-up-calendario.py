@@ -461,6 +461,8 @@ def dia(anio, mes, d, nombre, mes_titulo):
     der = ""
     if i:
         bloques = [("Gancho", limpio(i["gancho"]), "#DDF1E4"), ("Cierre", limpio(i["cierre"]), "#DCE7F8"), ("Objetivo", i["objetivo"], "#FFF1E2")]
+        if i.get("musica"):
+            bloques.append(("Música · añadir en Instagram", "You Make My Dreams (Come True), de Daryl Hall & John Oates. Al publicar, «Añadir música» y dejar el fragmento al principio de la canción (el riff de teclado del arranque).", "#F1E6F5"))
         der = f'<div style="position:absolute;left:{dx}px;top:170px;width:{1848 - dx}px;display:flex;flex-direction:column;gap:{12 if car else 16}px">'
         for et, txt, c in bloques:
             der += (f'<div style="background:{c};padding:{"16px 20px" if car else "20px 24px"};display:flex;flex-direction:column;gap:8px">'
