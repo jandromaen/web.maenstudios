@@ -2,6 +2,38 @@ import type { Contenido } from "../../medios/Medios";
 
 /** Vídeos montados de cada reel de diciembre: se añaden a medida que están listos. */
 export const CONTENIDO: Contenido = {
+  "jue-17": {
+    "medios": [
+      {
+        "url": "/pitch/level-up-calendario/diciembre/jue-17-car-1.jpg?v=1",
+        "tipo": "imagen"
+      },
+      {
+        "url": "/pitch/level-up-calendario/diciembre/jue-17-car-2.jpg?v=1",
+        "tipo": "imagen"
+      },
+      {
+        "url": "/pitch/level-up-calendario/diciembre/jue-17-car-3.jpg?v=1",
+        "tipo": "imagen"
+      },
+      {
+        "url": "/pitch/level-up-calendario/diciembre/jue-17-car-4.jpg?v=1",
+        "tipo": "imagen"
+      },
+      {
+        "url": "/pitch/level-up-calendario/diciembre/jue-17-car-5.jpg?v=1",
+        "tipo": "imagen"
+      },
+      {
+        "url": "/pitch/level-up-calendario/diciembre/jue-17-car-6.jpg?v=1",
+        "tipo": "imagen"
+      },
+      {
+        "url": "/pitch/level-up-calendario/diciembre/jue-17-car-7.jpg?v=1",
+        "tipo": "imagen"
+      }
+    ]
+  },
   "jue-10": {
     "medios": [
       {

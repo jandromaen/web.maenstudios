@@ -190,12 +190,12 @@ PLAN = {
                gancho="Carrusel de fotos del viaje. Portada «Laponia · en familia» con Lucía en la moto de nieve.",
                cierre="Fotos del viaje en familia.",
                copy="Recuerdos desde el Polo Norte."),
-        17: dict(titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
+        17: dict(montado=True, titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
                objetivo="Guardados y comentarios con EMPEZAR. Refuerza el reel de prueba del miércoles con el mismo mensaje.",
                sin_serie=True, cortes=["Lo que nadie", "te cuenta de tu", "cuerpo después", "de los 35"],
-               foto="/pitch/level-up-calendario/diciembre/foto-jue-17-car.jpg?v=1", fondo="center/cover", imagen="/pitch/level-up-calendario/diciembre/jue-17-carrusel.jpg?v=1",
-               # Carrusel (7 fotos de CLIENTAS FOTOS WEB y POSANDO), misma temática que el Lu 12. Pendiente de aprobar.
-               gancho="Carrusel de 7 fotos. Portada «Lo que nadie te cuenta de tu cuerpo después de los 35» sobre la foto de Lucía corrigiendo a una alumna con mancuernas.",
+               foto="/pitch/level-up-calendario/diciembre/foto-jue-17-car.jpg?v=1", fondo="center/cover", imagen="/pitch/level-up-calendario/diciembre/jue-17-car-1.jpg?v=1",
+               # Carrusel (7 fotos de CLIENTAS FOTOS WEB y POSANDO), misma temática que el Lu 12. Aprobado.
+               gancho="Carrusel de 7 diapositivas. Portada «LO QUE NADIE TE CUENTA DE TU CUERPO · después de los 35» sobre la foto de Lucía corrigiendo a una alumna con mancuernas.",
                cierre="«¿Tienes más de 35 y no has empezado? Comenta EMPEZAR y te ayudo con una planificación realista.»",
                copy=(
             "Esto lo veo cada semana con mis alumnas de más de 35.\n\n"
@@ -415,7 +415,7 @@ def dia(anio, mes, d, nombre, mes_titulo):
     sid = did(anio, mes, d)
     i = info(anio, mes, d)
     sen = SENALADAS.get((anio, mes), {}).get(d)
-    chips = f'<p style="font-size:20px;letter-spacing:2px;text-transform:uppercase;background:{NOCHE};color:{ROTO};padding:10px 20px">Reel</p>'
+    chips = f'<p style="font-size:20px;letter-spacing:2px;text-transform:uppercase;background:{NOCHE};color:{ROTO};padding:10px 20px">' + ("Carrusel" if i and "Carrusel" in (i.get("serie") or "") else "Reel") + '</p>'
     pr = PRUEBA_DIA.get((anio, mes), {}).get(d)
     if pr:
         chips += f'<p style="font-size:20px;letter-spacing:1px;background:{MELO};color:{INK};padding:10px 20px;font-weight:700">' + ("Reel de prueba" if pr == "solo" else "+ Reel de prueba (2.º vídeo)") + '</p>'
@@ -437,9 +437,11 @@ def dia(anio, mes, d, nombre, mes_titulo):
            '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(21,31,48,.6)">@lucia_entrenadorapersonal</p>'
            f'<h2 style="font-size:84px;font-weight:700;line-height:.95">{DIAS[wd]} {d}</h2>'
            f'{titulo}{caja}</div>')
-    reel = (f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">Reel</p>'
-            f'<div data-slot="{sid}" data-tipo="reel" style="position:absolute;overflow:hidden;left:930px;top:170px;width:400px;height:712px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
-            f'{portada_reel(400, 712, i, 24)}</div>'
+    car = "Carrusel" in ((i or {}).get("serie") or "")
+    sh = 500 if car else 712
+    reel = (f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{"Carrusel" if car else "Reel"}</p>'
+            f'<div data-slot="{sid}" data-tipo="{"carrusel" if car else "reel"}" style="position:absolute;overflow:hidden;left:930px;top:170px;width:400px;height:{sh}px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
+            f'{portada_reel(400, sh, i, 24)}</div>'
             f'<div data-horas="{sid}" style="position:absolute;left:930px;top:920px;display:flex;align-items:center;gap:12px">'
             '<p style="font-size:17px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">Hora de publicación</p>'
             f'<p style="font-size:20px;padding:8px 16px;background:#fff;color:rgba(21,31,48,.4);font-weight:600">—</p></div>')
