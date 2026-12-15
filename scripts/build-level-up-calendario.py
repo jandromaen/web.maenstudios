@@ -447,7 +447,7 @@ def dia(anio, mes, d, nombre, mes_titulo):
               f'<p style="font-size:17px;font-weight:700;color:{INK}">lucia_entrenadorapersonal</p>'
               f'<p style="font-size:15px;color:{INK};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">♫ {mus}</p></div>'
               f'<p style="margin-left:auto;font-size:22px;font-weight:700;color:{INK}">···</p></div>') if mus else ""
-    reel = (f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{"Carrusel" if car else "Reel"}</p>' + (
+    reel = (f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{"Carrusel" if car else "Reel"}</p>') + (
             f'<div data-slot="{sid}" data-tipo="{"carrusel" if car else "reel"}" style="position:absolute;overflow:hidden;left:930px;top:170px;width:{sw}px;height:{sh}px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
             f'{portada_reel(sw, sh, i, 24)}</div>'
             + (f'<iframe data-no-nav title="Canción del carrusel" src="https://open.spotify.com/embed/track/{i["spotify"]}?utm_source=generator&amp;theme=0" style="position:absolute;left:930px;top:{170 + sh + 24}px;width:{sw}px;height:80px;border:0;border-radius:12px" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>' if (i or {}).get("spotify") else '')
