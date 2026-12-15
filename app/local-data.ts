@@ -45,7 +45,10 @@ export const localLandings: LocalLanding[] = [
       "agencia de contenido Barcelona",
       "agencia redes sociales Barcelona",
       "productora audiovisual Barcelona",
-      "community manager Barcelona",
+      /* «community manager Barcelona» ya no se reclama aquí: la persigue
+         /community-manager-barcelona. Dos páginas propias compitiendo por la
+         misma búsqueda se reparten las señales y no sube ninguna; es lo que
+         tenía a Madrid clavado en la posición 9 con cero clics. */
       "agencia de reels Barcelona",
       "grabar reels Barcelona",
       "agencia marketing contenidos Barcelona",
@@ -134,7 +137,7 @@ export const localLandings: LocalLanding[] = [
       "agencia de contenido Madrid",
       "agencia redes sociales Madrid",
       "productora audiovisual Madrid",
-      "community manager Madrid",
+      /* Igual que en Barcelona: esta búsqueda es de /community-manager-madrid. */
       "agencia de reels Madrid",
       "grabar reels Madrid",
       "agencia marketing contenidos Madrid",

@@ -301,11 +301,139 @@ export const serviceLandings: ServiceLanding[] = [
   },
 
   {
+    slug: "community-manager-barcelona",
+    city: "Barcelona",
+    metaTitle: "Community manager en Barcelona para marcas y locales",
+    metaDescription:
+      "Llevamos tus redes cada día en Barcelona: calendario, publicación, respuesta a comentarios y reporte mensual. Oficina en el Eixample.",
+    keywords: [
+      "community manager Barcelona",
+      "gestión redes sociales Barcelona",
+      "agencia social media Barcelona",
+      "llevar redes sociales empresa Barcelona",
+      "community manager para restaurantes Barcelona",
+      "externalizar redes sociales Barcelona",
+    ],
+    serviceType: "Community management en Barcelona",
+    eyebrow: "Barcelona · Community management",
+    h1: "Community manager en Barcelona para marcas y locales",
+    lead: "Nos ocupamos del día a día de tus redes: calendario, publicación, conversación con tu comunidad y un reporte mensual que se entiende. Oficina en Carrer del Bruc 61, Eixample.",
+    intro: [
+      "Barcelona es nuestra casa. El estudio está en el Bruc 61 y la mayor parte de las cuentas que llevamos a diario son de aquí: bares del Eixample, restaurantes de Sarrià, bocaterías de Gràcia. Eso cambia cómo trabajamos: si hay que pasarse por el local a grabar el plato nuevo de la semana, nos pasamos.",
+      "La diferencia con contratar a alguien que solo publica es quién decide qué se cuenta. Nosotros cerramos el calendario contigo, lo producimos y respondemos a tu comunidad. Un único interlocutor, y un equipo detrás.",
+    ],
+    blocks: [
+      {
+        title: "El calendario se cierra antes, no sobre la marcha",
+        body: "Cada mes acordamos qué se publica, qué día y para qué: producto, temporada, lo que pasa en el barrio y las fechas que de verdad mueven tu sector. Lo apruebas antes de que salga nada. Publicar a las once de la noche lo que se ocurra ese día no es una estrategia.",
+      },
+      {
+        title: "Contestar es parte del trabajo",
+        body: "Comentarios, mensajes, menciones y reseñas. Respondemos con el tono de tu marca y te pasamos lo que requiere tu criterio: una queja seria, una colaboración, una reserva grande. En hostelería la conversación es donde se convierte, no el post.",
+      },
+      {
+        title: "El contenido no depende de que nos mandes fotos",
+        body: "Somos productora además de agencia, y estamos en la ciudad. Si el plan del mes pide piezas nuevas, las grabamos en tu local. Es la diferencia entre un calendario que se cumple y uno que se queda a medias porque nadie tenía material.",
+      },
+      {
+        title: "Un reporte del que se pueda decidir algo",
+        body: "Qué se publicó, qué funcionó, qué no y qué cambiamos el mes que viene. El alcance está, pero lo que miramos es retención, guardados, mensajes y clics: las señales que tienen que ver con que entre gente por la puerta.",
+      },
+    ],
+    columnsEyebrow: "El servicio",
+    columnsTitle: "Qué incluye y dónde trabajamos",
+    columns: [
+      {
+        title: "Qué incluye cada mes",
+        items: [
+          "Calendario editorial aprobado por ti",
+          "Publicación en Instagram y TikTok",
+          "Stories y contenido del día a día",
+          "Respuesta a comentarios y mensajes",
+          "Gestión de menciones y reseñas",
+          "Copys y hashtags de cada pieza",
+          "Coordinación con el rodaje mensual",
+          "Reporte de resultados y ajustes",
+        ],
+      },
+      {
+        title: "Barrios y perfiles con los que trabajamos",
+        items: [
+          "Eixample y Gràcia",
+          "Sarrià-Sant Gervasi",
+          "Ciutat Vella y el Born",
+          "Sant Martí y Poblenou",
+          "Sants-Montjuïc y Les Corts",
+          "Hospitalet, Badalona y Sant Cugat",
+          "Restauración, coctelería y ocio",
+          "Moda, retail y ecommerce",
+        ],
+      },
+    ],
+    statement: {
+      before: "Una cuenta no se sostiene publicando",
+      after: "se sostiene a diario",
+      sub: "El post es la parte que se ve. Lo que mantiene viva una cuenta es el calendario cerrado, la respuesta rápida y corregir cada mes con los datos delante.",
+    },
+    marquee: [
+      "Calendario",
+      "Publicación",
+      "Comunidad",
+      "Stories",
+      "Reseñas",
+      "Reporte",
+      "Instagram",
+      "TikTok",
+    ],
+    clientSlugs: [
+      "ultramarinos-marin",
+      "fortuna-tonino",
+      "tram-tram",
+      "focacha",
+      "mantis",
+      "b-de-bocata",
+    ],
+    clientsTitle: "Cuentas de Barcelona que llevamos a diario",
+    clientsIntro:
+      "Locales de la ciudad cuyo día a día en redes gestionamos nosotros: calendario, publicación, conversación y el contenido que lo alimenta.",
+    faqs: [
+      {
+        q: "¿Cuánto cuesta un community manager en Barcelona?",
+        a: "Depende de cuántos canales lleves y con qué frecuencia publiques. Un freelance por horas es la opción más barata y la que peor aguanta el volumen; nuestros planes incluyen equipo, calendario, gestión diaria y producción del contenido. Te preparamos un presupuesto cerrado sin compromiso.",
+      },
+      {
+        q: "¿Qué diferencia hay entre una agencia y un freelance?",
+        a: "Con un freelance dependes de una persona: sus vacaciones, su carga y su criterio. Aquí hay un equipo —dirección creativa, producción y gestión— con un único interlocutor para ti. Y el contenido lo grabamos nosotros, así que el calendario no se queda sin material a mitad de mes.",
+      },
+      {
+        q: "¿Os pasáis por el local?",
+        a: "Sí. El estudio está en el Bruc 61, en el Eixample, así que movernos por la ciudad es parte del trabajo normal. Grabamos en tu local y, si surge algo puntual que merece contarse, se puede resolver el mismo día.",
+      },
+      {
+        q: "¿Gestionáis también los comentarios y los mensajes privados?",
+        a: "Sí, entra en el servicio. Respondemos con el tono de la marca y te escalamos lo que necesita tu decisión: quejas serias, propuestas de colaboración o consultas comerciales que no nos corresponde cerrar.",
+      },
+      {
+        q: "¿Qué redes lleváis?",
+        a: "Instagram y TikTok son el núcleo de casi todos los planes. Añadimos YouTube o LinkedIn cuando tienen sentido para el negocio; no recomendamos abrir canales que después nadie va a sostener.",
+      },
+      {
+        q: "¿Hay permanencia?",
+        a: "Trabajamos por ciclos mensuales. Recomendamos un mínimo de tres meses porque antes no hay datos fiables sobre los que decidir, pero no te atamos a un contrato anual.",
+      },
+    ],
+    formTitle: "Hablemos de tus redes en Barcelona",
+    relatedPost: {
+      slug: "cuanto-cuesta-community-manager",
+      label: "Cuánto cuesta un community manager",
+    },
+  },
+  {
     slug: "community-manager-madrid",
     city: "Madrid",
     metaTitle: "Community manager en Madrid para marcas y negocios",
     metaDescription:
-      "Servicio de community manager en Madrid: calendario editorial, publicación diaria, respuesta a comentarios y mensajes, y reporte mensual. Oficina en Calle de Génova 3. Equipo, no un freelance suelto.",
+      "Community manager en Madrid: calendario, publicación diaria, respuesta a comentarios y reporte mensual. Oficina en Génova 3. Equipo, no un freelance.",
     keywords: [
       "community manager Madrid",
       "gestión redes sociales Madrid",
@@ -418,6 +546,10 @@ export const serviceLandings: ServiceLanding[] = [
       },
     ],
     formTitle: "Hablemos de tus redes en Madrid",
+    relatedPost: {
+      slug: "cuanto-cuesta-community-manager",
+      label: "Cuánto cuesta un community manager",
+    },
   },
 
   {

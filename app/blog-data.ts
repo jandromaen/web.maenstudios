@@ -525,6 +525,15 @@ export const posts: Post[] = [
     ],
     excerpt:
       "Freelance, agencia o interno: las tres opciones cuestan cosas distintas y resuelven problemas distintos. Te contamos qué esperar de cada una.",
+    /* El post que responde a «community manager precios» y «presupuesto» no
+       enlazaba a ninguna landing comercial. Va a la de Barcelona y no a la de
+       Madrid porque la de Madrid ya recibe el enlace del artículo de agencia
+       vs freelance, y una página recién creada es la que más necesita que algo
+       apunte hacia ella. */
+    relatedLanding: {
+      href: "/community-manager-barcelona",
+      label: "Ver community manager en Barcelona",
+    },
     content: [
       {
         type: "p",
