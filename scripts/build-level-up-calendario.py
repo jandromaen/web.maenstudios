@@ -521,6 +521,26 @@ def paid(a, mes_titulo):
     return {"id": a["id"], "titulo": a["titulo"], "html": seccion(a["id"], ROTO, INK, cabecera(mes_titulo) + izq + der)}
 
 
+def paid_todos(mes_titulo):
+    H = 740
+    piezas = []
+    for n, a in enumerate(PAID, 1):
+        w, h = a["prop"][1], a["prop"][2]
+        piezas.append((n, a, round(H * w / h)))
+    gap = 90
+    x = (1920 - (sum(p[2] for p in piezas) + gap * (len(piezas) - 1))) // 2
+    html = ""
+    for n, a, w in piezas:
+        html += (f'<div style="position:absolute;left:{x}px;top:150px;width:{w}px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center">'
+                 f'<p style="font-size:17px;letter-spacing:4px;text-transform:uppercase;font-weight:600;color:{MELO_TXT}">Anuncio {n}</p>'
+                 f'<p style="font-size:24px;font-weight:700;line-height:1.1">{a["titulo"]}</p>'
+                 f'<p style="font-size:16px;color:rgba(21,31,48,.6)">{a["sub"]}</p></div>'
+                 f'<img src="/pitch/level-up-calendario/diciembre/{a["prop"][0]}?v=1" alt="Anuncio {n} · {a["titulo"]}" '
+                 f'style="position:absolute;left:{x}px;top:270px;width:{w}px;height:{H}px;object-fit:cover;border-radius:20px;box-shadow:0 24px 60px rgba(21,31,48,.22)">')
+        x += w + gap
+    return {"id": "paid", "titulo": "Anuncios", "html": seccion("paid", ROTO, INK, cabecera(mes_titulo) + html)}
+
+
 def cierre(mes_titulo):
     return seccion("cierre", NOCHE, ROTO,
         f'<p style="position:absolute;left:0;width:1920px;top:380px;text-align:center;font-size:88px;font-weight:700;color:{MELO}">Level Up Workout</p>'
@@ -539,7 +559,7 @@ def main():
     ]
     diapos += [dia(anio, mes, d, nombre, mes_titulo) for d in reels(anio, mes) if not publicado(anio, mes, d)]
     diapos.append(portada_paid(mes_titulo))
-    diapos += [paid(a, mes_titulo) for a in PAID]
+    diapos.append(paid_todos(mes_titulo))
     diapos.append({"id": "cierre", "titulo": "Cierre", "html": cierre(mes_titulo)})
 
     out = BASE / nombre
