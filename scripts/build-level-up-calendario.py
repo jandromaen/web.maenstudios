@@ -36,7 +36,8 @@ DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
-EXTRA = {(2026, 12): {2, 4, 9, 16, 21}}
+EXTRA = {(2026, 12): {2, 4, 9, 16, 18, 21}}
+AJUSTES = {(2026, 12): {18}}  # montados pero pendientes de ajustes
 # Días fijos que ese mes no llevan reel.
 FUERA = {(2026, 12): {1, 3, 6, 22, 24, 27, 29, 31}}  # 22-31 ocultos hasta tener el vídeo
 # Ya publicados: siguen en el calendario y el feed, pero sin diapositiva de día
@@ -192,7 +193,7 @@ PLAN = {
                gancho="Carrusel de fotos del viaje. Portada «Laponia · en familia» con Lucía en la moto de nieve.",
                cierre="Fotos del viaje en familia.",
                copy="Recuerdos desde el Polo Norte."),
-        17: dict(montado=True, musica="Daryl Hall &amp; John Oates · You Make My Dreams (Come True)", audio="/pitch/level-up-calendario/diciembre/jue-17-musica.m4a?v=1", titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
+        17: dict(montado=True, musica="Daryl Hall &amp; John Oates · You Make My Dreams (Come True)", musica_nota="You Make My Dreams (Come True), de Daryl Hall & John Oates. Al publicar, «Añadir música» y dejar el fragmento al principio de la canción (el riff de teclado del arranque).", audio="/pitch/level-up-calendario/diciembre/jue-17-musica.m4a?v=1", titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
                objetivo="Guardados y comentarios con EMPEZAR. Refuerza el reel de prueba del miércoles con el mismo mensaje.",
                sin_serie=True, cortes=["Lo que nadie", "te cuenta de tu", "cuerpo después", "de los 35"],
                foto="/pitch/level-up-calendario/diciembre/foto-jue-17-car.jpg?v=1", fondo="center/cover", imagen="/pitch/level-up-calendario/diciembre/jue-17-car-1.jpg?v=1",
@@ -208,7 +209,18 @@ PLAN = {
             "No es una cuestión de estética. Es llegar a los 60, 70 u 80 con salud y autonomía.\n\n"
             "Si tienes más de 35 y todavía no has empezado, comenta EMPEZAR y te ayudo con una planificación realista para que empieces desde cero.\n\n"
             f"#mujeres35 #menopausia {HASH}")),
-        21: dict(montado=True, musica="Layup · Who You Share It With", titulo="4 ejercicios que hice embarazada", serie="Carrusel · Embarazo", pilar="Conectar",
+        18: dict(montado=True, titulo="Empiezas a entrenar para cambiar tu físico", serie="Trend", pilar="Conectar", sin_serie=True,
+               foto="/pitch/level-up-calendario/diciembre/vie-18-portada.jpg?v=1", imagen="/pitch/level-up-calendario/diciembre/vie-18-portada.jpg?v=1",
+               objetivo="Alcance y compartidos con un trend. Conecta con la parte emocional de entrenar.",
+               gancho="Trend en blanco y negro. Texto: «Empiezas a entrenar para cambiar tu físico, pero terminas cambiando…» y va sumando «tu autoestima, tu confianza, tu entorno, tus metas…» hasta «TU VIDA».",
+               cierre="«Comenta EMPEZAR y te cuento cómo empezar con Level Up.»",
+               copy=(
+            "Casi todas mis alumnas llegan buscando un cambio en el espejo. Y lo que cambia de verdad va mucho más allá.\n\n"
+            "Empiezan por el físico y acaban ganando confianza, energía, paciencia con ellas mismas y tiempo para cuidarse sin sentirse culpables.\n\n"
+            "El cuerpo cambia, claro. Pero lo que más se nota es cómo te sientes el día que te demuestras que eres capaz de ser constante.\n\n"
+            "Si quieres que el próximo año sea el tuyo, comenta EMPEZAR y te cuento cómo arrancar con Level Up.\n\n"
+            f"#motivacion {HASH}")),
+        21: dict(montado=True, musica="Layup · Who You Share It With", musica_nota="Who You Share It With, de Layup. Al publicar, «Añadir música» y elegir el fragmento más reconocible del estribillo.", titulo="4 ejercicios que hice embarazada", serie="Carrusel · Embarazo", pilar="Conectar",
                objetivo="Guardados, compartidos y comentarios con YO. Primer carrusel de la serie de los lunes.",
                sin_serie=True, cortes=["4 ejercicios", "que hice", "embarazada"],
                foto="/pitch/level-up-calendario/diciembre/lun-21-car-1.jpg?v=1", fondo="center/cover", imagen="/pitch/level-up-calendario/diciembre/lun-21-car-1.jpg?v=1",
@@ -273,7 +285,7 @@ def info(anio, mes, d):
         return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
                     objetivo=g["obj"], foto=p.get("foto", g["foto"]), fondo=p.get("fondo"), gancho=p.get("gancho", g["gancho"]),
                     cierre=p.get("cierre", g["cierre"]), copy=p["copy"], imagen=p.get("imagen"))
-    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", imagen=p.get("imagen"), musica=p.get("musica"), audio=p.get("audio"), **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
+    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", imagen=p.get("imagen"), musica=p.get("musica"), musica_nota=p.get("musica_nota"), audio=p.get("audio"), **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
 
 
 def t(s):
@@ -356,7 +368,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
                          f'color:{MELO if reel else MELO_TXT}">{sen[d]}</p>')
             cuerpo = ""
             if reel:
-                cuerpo = (lambda pr: (f'<p style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:{MELO};color:{INK};padding:2px 7px;align-self:flex-start;border-radius:99px;white-space:nowrap">' + ("Reel de prueba" if pr == "solo" else "+ Reel de prueba") + "</p>") if pr else "")(PRUEBA_DIA.get((anio, mes), {}).get(d)) + (f'<p style="font-size:13.5px;line-height:1.2;color:{ROTO if es_car else MELO};font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">'
+                cuerpo = (lambda pr: (f'<p style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:{MELO};color:{INK};padding:2px 7px;align-self:flex-start;border-radius:99px;white-space:nowrap">' + ("Reel de prueba" if pr == "solo" else "+ Reel de prueba") + "</p>") if pr else "")(PRUEBA_DIA.get((anio, mes), {}).get(d)) + (f'<p style="font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:#F4D35E;color:{INK};padding:2px 7px;align-self:flex-start;border-radius:99px;white-space:nowrap">Pendiente de ajustes</p>' if d in AJUSTES.get((anio, mes), ()) else "") + (f'<p style="font-size:13.5px;line-height:1.2;color:{ROTO if es_car else MELO};font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">'
                           + (f'{i["num"] + " · " if i["num"] else ""}{t(i["titulo"])}' if i else "Por asignar") + "</p>"
                           + ('<p style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Publicado</p>' if publicado(anio, mes, d) else
                              '<p style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Montado</p>' if i and i["montado"] else ""))
@@ -481,7 +493,7 @@ def dia(anio, mes, d, nombre, mes_titulo):
     if i:
         bloques = [("Gancho", limpio(i["gancho"]), "#DDF1E4"), ("Cierre", limpio(i["cierre"]), "#DCE7F8"), ("Objetivo", i["objetivo"], "#FFF1E2")]
         if i.get("musica"):
-            bloques.append(("Música · añadir en Instagram", "You Make My Dreams (Come True), de Daryl Hall & John Oates. Al publicar, «Añadir música» y dejar el fragmento al principio de la canción (el riff de teclado del arranque).", "#F1E6F5"))
+            bloques.append(("Música · añadir en Instagram", i.get("musica_nota") or f"{i['musica']}. Al publicar, «Añadir música» y elegir el fragmento más reconocible.", "#F1E6F5"))
         der = f'<div style="position:absolute;left:{dx}px;top:170px;width:{1848 - dx}px;display:flex;flex-direction:column;gap:{12 if car else 16}px">'
         for et, txt, c in bloques:
             der += (f'<div style="background:{c};padding:{"16px 20px" if car else "20px 24px"};display:flex;flex-direction:column;gap:8px">'
