@@ -16,6 +16,7 @@ export const CONTENIDO: Contenido = {
     "medios": [
       {
         "url": "/pitch/level-up-calendario/diciembre/lu12-1.mp4?v=2",
+        "etiqueta": "Reel de prueba",
         "tipo": "video",
         "alPulsar": true,
         "portada": "/pitch/level-up-calendario/diciembre/lu12-portada.jpg?v=2"
@@ -32,6 +33,7 @@ export const CONTENIDO: Contenido = {
       },
       {
         "url": "/pitch/level-up-calendario/diciembre/dom-20-2.mp4?v=2",
+        "etiqueta": "Reel de prueba",
         "tipo": "video",
         "alPulsar": true,
         "portada": "/pitch/level-up-calendario/diciembre/dom-20-2-portada.jpg"
@@ -48,6 +50,7 @@ export const CONTENIDO: Contenido = {
       },
       {
         "url": "/pitch/level-up-calendario/diciembre/dom-13-2.mp4?v=3",
+        "etiqueta": "Reel de prueba",
         "tipo": "video",
         "alPulsar": true,
         "portada": "/pitch/level-up-calendario/diciembre/dom-13-2-portada.jpg?v=2"
@@ -64,6 +67,7 @@ export const CONTENIDO: Contenido = {
       },
       {
         "url": "/pitch/level-up-calendario/diciembre/mar-08-2.mp4?v=3",
+        "etiqueta": "Reel de prueba",
         "tipo": "video",
         "alPulsar": true,
         "portada": "/pitch/level-up-calendario/diciembre/mar-08-2-portada.jpg?v=2"
@@ -80,6 +84,7 @@ export const CONTENIDO: Contenido = {
       },
       {
         "url": "/pitch/level-up-calendario/diciembre/vie-04-2.mp4",
+        "etiqueta": "Reel de prueba",
         "tipo": "video",
         "alPulsar": true,
         "portada": "/pitch/level-up-calendario/diciembre/vie-04-2-portada.jpg?v=10"

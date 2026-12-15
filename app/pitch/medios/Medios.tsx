@@ -14,6 +14,8 @@ export type Medio = {
   alPulsar?: boolean;
   /** Vídeos aún sin aprobar: solo se ve la portada con un aviso, no se puede reproducir */
   bloqueado?: boolean;
+  /** Etiqueta visible arriba a la izquierda (p. ej. «Reel de prueba») */
+  etiqueta?: string;
 };
 export type Contenido = Record<string, { medios: Medio[]; drive?: string }>;
 
@@ -97,6 +99,18 @@ export function CapaMedios({
 }
 
 function Pieza({ medio, portada }: { medio: Medio; portada?: boolean }) {
+  if (!medio.etiqueta) return <PiezaBase medio={medio} portada={portada} />;
+  return (
+    <div style={{ position: "relative", width: "100%", height: "100%" }}>
+      <PiezaBase medio={medio} portada={portada} />
+      <div style={{ position: "absolute", left: portada ? 5 : 22, top: portada ? 5 : 22, zIndex: 4, pointerEvents: "none", whiteSpace: "nowrap", padding: portada ? "2px 6px" : "10px 20px", borderRadius: 999, background: "#E8A15C", color: "#151F30", fontSize: portada ? 9 : 24, fontWeight: 700, letterSpacing: portada ? 0.3 : 0.6, textTransform: "uppercase", boxShadow: "0 2px 10px rgba(0,0,0,0.25)" }}>
+        {medio.etiqueta}
+      </div>
+    </div>
+  );
+}
+
+function PiezaBase({ medio, portada }: { medio: Medio; portada?: boolean }) {
   const estilo = { width: "100%", height: "100%", objectFit: (portada ? "cover" : (medio.ajuste ?? "cover")) as "cover" | "contain", display: "block" };
   if (medio.tipo === "video") {
     if (medio.bloqueado) {

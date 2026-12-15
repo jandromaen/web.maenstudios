@@ -39,6 +39,8 @@ EXTRA = {(2026, 12): {2, 4, 9, 16}}
 # Días fijos que ese mes no llevan reel.
 FUERA = {(2026, 12): {1, 3, 6, 22, 24, 27, 29, 31}}  # 22-31 ocultos hasta tener el vídeo
 # Ya publicados: siguen en el calendario y el feed, pero sin diapositiva de día
+# Reels de prueba: "solo" si el día es solo de prueba, "+" si va además del reel normal
+PRUEBA_DIA = {(2026, 12): {4: "+", 8: "+", 13: "+", 16: "solo", 20: "+"}}
 PUBLICADOS = {(2026, 12): {2, 4, 8, 9, 10, 13, 15}}
 # Carpeta de Drive de cada día (vídeo y portada para descargar).
 DRIVE = {(2026, 12): {
@@ -336,7 +338,7 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
                          f'color:{MELO if reel else MELO_TXT}">{sen[d]}</p>')
             cuerpo = ""
             if reel:
-                cuerpo = (f'<p style="font-size:15px;line-height:1.25;color:{MELO};font-weight:600">'
+                cuerpo = (lambda pr: (f'<p style="font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:{MELO};color:{INK};padding:3px 8px;align-self:flex-start;border-radius:99px">' + ("Reel de prueba" if pr == "solo" else "+ Reel de prueba") + "</p>") if pr else "")(PRUEBA_DIA.get((anio, mes), {}).get(d)) + (f'<p style="font-size:15px;line-height:1.25;color:{MELO};font-weight:600">'
                           + (f'{i["num"] + " · " if i["num"] else ""}{t(i["titulo"])}' if i else "Por asignar") + "</p>"
                           + ('<p style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Publicado</p>' if publicado(anio, mes, d) else
                              '<p style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Montado</p>' if i and i["montado"] else ""))
@@ -414,6 +416,9 @@ def dia(anio, mes, d, nombre, mes_titulo):
     i = info(anio, mes, d)
     sen = SENALADAS.get((anio, mes), {}).get(d)
     chips = f'<p style="font-size:20px;letter-spacing:2px;text-transform:uppercase;background:{NOCHE};color:{ROTO};padding:10px 20px">Reel</p>'
+    pr = PRUEBA_DIA.get((anio, mes), {}).get(d)
+    if pr:
+        chips += f'<p style="font-size:20px;letter-spacing:1px;background:{MELO};color:{INK};padding:10px 20px;font-weight:700">' + ("Reel de prueba" if pr == "solo" else "+ Reel de prueba (2.º vídeo)") + '</p>'
     if i:
         chips += f'<p style="font-size:20px;letter-spacing:1px;background:#fff;color:{INK};padding:10px 20px;border:1px solid rgba(21,31,48,.15)">{t(i["serie"])}</p>'
         chips += f'<p style="font-size:20px;letter-spacing:1px;background:{PILAR.get(i["pilar"], NOCHE)};color:#fff;padding:10px 20px">{t(i["pilar"])}</p>'
