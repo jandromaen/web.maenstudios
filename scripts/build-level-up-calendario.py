@@ -28,6 +28,7 @@ BASE = RAIZ / "app/pitch/level-up-calendario"
 
 NOCHE, MELO, ROTO, INK = "#151F30", "#FFCB9A", "#F7F3EE", "#151F30"
 MELO_TXT = "#B0661F"
+CARRUSEL = "#A8653F"
 POP = "'Poppins', Arial, sans-serif"
 PILAR = {"Atraer": "#3E6FA8", "Enseñar": MELO_TXT, "Conectar": "#2F8A6A", "Convertir": NOCHE}
 
@@ -328,8 +329,9 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
             reel = es_reel(anio, mes, d)
             i = info(anio, mes, d) if reel else None
             sab = calendar.weekday(anio, mes, d) == 5
+            es_car = bool(i) and "Carrusel" in (i.get("serie") or "")
             if reel:
-                fondo = f"background:{NOCHE};color:{ROTO};cursor:pointer"
+                fondo = f"background:{CARRUSEL if es_car else NOCHE};color:{ROTO};cursor:pointer"
             else:
                 fondo = "border:1px solid rgba(21,31,48,.14)" + (";background:rgba(21,31,48,.04)" if sab else "")
             marca = ""
@@ -338,20 +340,20 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
                          f'color:{MELO if reel else MELO_TXT}">{sen[d]}</p>')
             cuerpo = ""
             if reel:
-                cuerpo = (lambda pr: (f'<p style="font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:{MELO};color:{INK};padding:3px 8px;align-self:flex-start;border-radius:99px">' + ("Reel de prueba" if pr == "solo" else "+ Reel de prueba") + "</p>") if pr else "")(PRUEBA_DIA.get((anio, mes), {}).get(d)) + (f'<p style="font-size:15px;line-height:1.25;color:{MELO};font-weight:600">'
+                cuerpo = (lambda pr: (f'<p style="font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:{MELO};color:{INK};padding:2px 7px;align-self:flex-start;border-radius:99px;white-space:nowrap">' + ("Reel de prueba" if pr == "solo" else "+ Reel de prueba") + "</p>") if pr else "")(PRUEBA_DIA.get((anio, mes), {}).get(d)) + (f'<p style="font-size:13.5px;line-height:1.2;color:{ROTO if es_car else MELO};font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">'
                           + (f'{i["num"] + " · " if i["num"] else ""}{t(i["titulo"])}' if i else "Por asignar") + "</p>"
-                          + ('<p style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Publicado</p>' if publicado(anio, mes, d) else
-                             '<p style="font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Montado</p>' if i and i["montado"] else ""))
+                          + ('<p style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Publicado</p>' if publicado(anio, mes, d) else
+                             '<p style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#7FD6B0">✓ Montado</p>' if i and i["montado"] else ""))
             ir = f'data-ir="{did(anio, mes, d)}" title="Ir al día {d}" ' if reel and not publicado(anio, mes, d) else ""
             celdas.append(
-                f'<div {ir}style="display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px 14px;{fondo}">'
-                f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px"><p style="font-size:{34 if reel else 26}px;font-weight:700;line-height:1;'
+                f'<div {ir}style="display:flex;flex-direction:column;justify-content:space-between;gap:4px;padding:8px 12px;min-height:0;overflow:hidden;{fondo}">'
+                f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px"><p style="font-size:{28 if reel else 24}px;font-weight:700;line-height:1;'
                 f'color:{ROTO if reel else "rgba(21,31,48,.7)"}">{d}</p>{marca}</div>{cuerpo}</div>')
     cab = "".join(f'<p style="font-size:20px;letter-spacing:3px;text-align:center;color:rgba(21,31,48,.55)">{l}</p>' for l in "LMXJVSD")
-    rejilla = (f'<div style="position:absolute;left:72px;top:140px;width:1200px;height:860px;display:flex;flex-direction:column;gap:20px">'
-               f'<div style="display:flex;align-items:baseline;gap:24px"><h2 style="font-size:68px;font-weight:700;line-height:1">Calendario</h2>'
+    rejilla = (f'<div style="position:absolute;left:72px;top:140px;width:1200px;height:860px;display:flex;flex-direction:column;gap:14px">'
+               f'<div style="display:flex;align-items:baseline;gap:24px"><h2 style="font-size:60px;font-weight:700;line-height:1">Calendario</h2>'
                f'<p style="font-size:48px;font-weight:600;line-height:1;color:{MELO_TXT}">{nombre}</p></div>'
-               f'<div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:30px repeat({len(semanas)},1fr);gap:8px">{cab}{"".join(celdas)}</div></div>')
+               f'<div style="flex:1;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:28px repeat({len(semanas)},minmax(0,1fr));gap:8px;min-height:0">{cab}{"".join(celdas)}</div></div>')
     n = len(reels(anio, mes))
     asig = sum(1 for d in reels(anio, mes) if info(anio, mes, d))
     mont = sum(1 for d in reels(anio, mes) if (info(anio, mes, d) or {}).get("montado"))
@@ -362,8 +364,9 @@ def calendario_diapo(anio, mes, nombre, mes_titulo):
     leyenda = (f'<div style="position:absolute;left:1310px;top:140px;width:538px;height:860px;box-sizing:border-box;background:{NOCHE};color:{ROTO};padding:46px 50px;display:flex;flex-direction:column;gap:22px">'
                '<p style="font-size:20px;letter-spacing:4px;text-transform:uppercase;color:rgba(247,243,238,.7)">Instagram</p>'
                f'<div style="background:{ROTO};color:{INK};padding:20px 22px;display:flex;flex-direction:column;gap:12px">'
-               f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;background:{NOCHE}"></div><p style="font-size:22px"><b>Reel</b> · martes, jueves y domingo'
+               f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;flex-shrink:0;background:{NOCHE}"></div><p style="font-size:22px"><b>Reel</b> · martes, jueves y domingo'
                + ((" (+ " + " y ".join(f"{DIAS[calendar.weekday(anio, mes, x)].lower()} {x}" for x in sorted(EXTRA.get((anio, mes), ()))) + ")") if EXTRA.get((anio, mes)) else "") + '</p></div>'
+               f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;flex-shrink:0;background:{CARRUSEL}"></div><p style="font-size:22px"><b>Carrusel</b> · uno a la semana</p></div>'
                f'<div style="display:flex;gap:14px;align-items:center"><div style="width:26px;height:26px;border:1px solid rgba(21,31,48,.3);background:rgba(21,31,48,.04)"></div><p style="font-size:22px"><b>Sábado</b> · nunca se publica</p></div></div>'
                + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)"><b style="color:{MELO}">Laponia</b> · del {lap[0]} al {lap[-1]}: los reels de esa semana, programados antes de irse.</p>' if lap else "")
                + (f'<p style="font-size:22px;line-height:1.5;color:rgba(247,243,238,.85)">Fechas: {fechas}</p>' if fechas else "")
