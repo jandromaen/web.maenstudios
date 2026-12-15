@@ -190,7 +190,7 @@ PLAN = {
                gancho="Carrusel de fotos del viaje. Portada «Laponia · en familia» con Lucía en la moto de nieve.",
                cierre="Fotos del viaje en familia.",
                copy="Recuerdos desde el Polo Norte."),
-        17: dict(montado=True, musica="Daryl Hall &amp; John Oates · You Make My Dreams (Come True)", spotify="4o6BgsqLIBViaGVbx5rbRk", titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
+        17: dict(montado=True, musica="Daryl Hall &amp; John Oates · You Make My Dreams (Come True)", audio="/pitch/level-up-calendario/diciembre/jue-17-musica.m4a?v=1", titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
                objetivo="Guardados y comentarios con EMPEZAR. Refuerza el reel de prueba del miércoles con el mismo mensaje.",
                sin_serie=True, cortes=["Lo que nadie", "te cuenta de tu", "cuerpo después", "de los 35"],
                foto="/pitch/level-up-calendario/diciembre/foto-jue-17-car.jpg?v=1", fondo="center/cover", imagen="/pitch/level-up-calendario/diciembre/jue-17-car-1.jpg?v=1",
@@ -256,7 +256,7 @@ def info(anio, mes, d):
         return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), num=f"{p['guion']:02d}", titulo=p.get("titulo", g["port"]), serie=g["serie"], pilar=g["pilar"],
                     objetivo=g["obj"], foto=p.get("foto", g["foto"]), fondo=p.get("fondo"), gancho=p.get("gancho", g["gancho"]),
                     cierre=p.get("cierre", g["cierre"]), copy=p["copy"])
-    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", imagen=p.get("imagen"), musica=p.get("musica"), spotify=p.get("spotify"), **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
+    return dict(montado=p.get("montado", False), sin_serie=p.get("sin_serie", False), cortes=p.get("cortes"), fondo=p.get("fondo"), num="", imagen=p.get("imagen"), musica=p.get("musica"), audio=p.get("audio"), **{k: p[k] for k in ("titulo", "serie", "pilar", "objetivo", "foto", "gancho", "cierre", "copy")})
 
 
 def t(s):
@@ -450,15 +450,17 @@ def dia(anio, mes, d, nombre, mes_titulo):
     reel = (f'<p style="position:absolute;left:930px;top:128px;font-size:18px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">{"Carrusel" if car else "Reel"}</p>') + (
             f'<div data-slot="{sid}" data-tipo="{"carrusel" if car else "reel"}" style="position:absolute;overflow:hidden;left:930px;top:170px;width:{sw}px;height:{sh}px;border-radius:24px;box-shadow:0 24px 60px rgba(21,31,48,.25)">'
             f'{portada_reel(sw, sh, i, 24)}</div>'
-            + (f'<iframe data-no-nav title="Canción del carrusel" src="https://open.spotify.com/embed/track/{i["spotify"]}?utm_source=generator&amp;theme=0" style="position:absolute;left:930px;top:{170 + sh + 24}px;width:{sw}px;height:80px;border:0;border-radius:12px" allow="autoplay; clipboard-write; encrypted-media" loading="lazy"></iframe>' if (i or {}).get("spotify") else '')
-            + f'<div data-horas="{sid}" style="position:absolute;left:930px;top:{max(920, 170 + sh + (128 if (i or {}).get("spotify") else 30))}px;display:flex;align-items:center;gap:12px">'
+            + ((f'<audio id="aud-{sid}" src="{i["audio"]}" loop preload="none"></audio>'
+               f'<button data-no-nav type="button" aria-label="Activar sonido" onclick="var a=document.getElementById(\'aud-{sid}\'),b=this;if(!a._io){{a._io=new IntersectionObserver(function(e){{if(!e[0].isIntersecting&amp;&amp;!a.paused){{a.pause();b.querySelector(\'.on\').style.display=\'none\';b.querySelector(\'.off\').style.display=\'block\'}}}});a._io.observe(b)}}if(a.paused){{a.play();this.querySelector(\'.off\').style.display=\'none\';this.querySelector(\'.on\').style.display=\'block\';this.setAttribute(\'aria-label\',\'Silenciar\')}}else{{a.pause();this.querySelector(\'.on\').style.display=\'none\';this.querySelector(\'.off\').style.display=\'block\';this.setAttribute(\'aria-label\',\'Activar sonido\')}}" '
+               f'style="position:absolute;z-index:6;left:{930 + sw - 64}px;top:{170 + sh - 64}px;width:44px;height:44px;border:0;border-radius:99px;background:rgba(20,20,20,.7);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">'
+               '<svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
+               '<svg class="on" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>') if (i or {}).get("audio") else '')
+            + f'<div data-horas="{sid}" style="position:absolute;left:930px;top:{max(920, 170 + sh + 30)}px;display:flex;align-items:center;gap:12px">'
             '<p style="font-size:17px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.6)">Hora de publicación</p>'
             f'<p style="font-size:20px;padding:8px 16px;background:#fff;color:rgba(21,31,48,.4);font-weight:600">—</p></div>')
     der = ""
     if i:
         bloques = [("Gancho", limpio(i["gancho"]), "#DDF1E4"), ("Cierre", limpio(i["cierre"]), "#DCE7F8"), ("Objetivo", i["objetivo"], "#FFF1E2")]
-        if i.get("musica"):
-            bloques.append(("Música", "You Make My Dreams (Come True), de Daryl Hall & John Oates. Se añade al publicar desde la app (Añadir música). Si no aparece en la cuenta, alternativa: Human Nature, de Michael Jackson.", "#F1E6F5"))
         der = f'<div style="position:absolute;left:{dx}px;top:170px;width:{1848 - dx}px;display:flex;flex-direction:column;gap:{12 if car else 16}px">'
         for et, txt, c in bloques:
             der += (f'<div style="background:{c};padding:{"16px 20px" if car else "20px 24px"};display:flex;flex-direction:column;gap:8px">'
