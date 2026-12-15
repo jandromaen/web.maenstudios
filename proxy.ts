@@ -24,6 +24,41 @@ import { identificar, esAutomatico } from "./app/lib/agentes";
  * En Next 16 este fichero se llama proxy.ts: la convencion middleware.ts esta
  * deprecada.
  */
+/*
+  Cuando se vio por ultima vez a cada agente, para no avisar en cada pagina.
+
+  Vive en memoria del modulo a proposito: Vercel reutiliza las instancias, asi
+  que un rastreador que recorre cincuenta paginas seguidas cae casi siempre en
+  la misma y genera UNA llamada en vez de cincuenta.
+
+  No es un contador exacto de visitas y no debe leerse como tal: cuenta HORAS
+  CON ACTIVIDAD, con un tope de 24 al dia por agente. Esa es justamente la
+  diferencia con la primera version, que intentaba contar cada pagina y acabo
+  lanzando ~1.250 llamadas a la hora contra el CRM.
+
+  Si Vercel levanta varias instancias, la misma hora puede contarse un par de
+  veces. Es un sesgo pequeño y conocido, y preferible a volver a inundar.
+*/
+const vistoEn = new Map<string, number>();
+const VENTANA_MS = 60 * 60 * 1000;
+
+/** ¿Toca avisar de este agente, o ya se aviso hace menos de una hora? */
+function tocaAvisar(agente: string, ahora: number): boolean {
+  const ultimo = vistoEn.get(agente);
+  if (ultimo !== undefined && ahora - ultimo < VENTANA_MS) return false;
+  vistoEn.set(agente, ahora);
+
+  /* La memoria de una instancia no se limpia sola. Son una docena larga de
+     agentes conocidos, pero un rastreador raro por aqui y otro por alla
+     acabarian acumulandose. */
+  if (vistoEn.size > 200) {
+    for (const [k, t] of vistoEn) {
+      if (ahora - t > VENTANA_MS) vistoEn.delete(k);
+    }
+  }
+  return true;
+}
+
 /** Rutas de la intranet: las unicas que necesitan sesion de Supabase. */
 function esIntranet(ruta: string) {
   return (
@@ -72,6 +107,8 @@ function apuntarAgente(
   /* Las personas ya las cuenta ContarVisita desde el navegador, con su ciudad.
      Contarlas tambien aqui las duplicaria. */
   if (!esAutomatico(agente)) return;
+
+  if (!tocaAvisar(agente.nombre, Date.now())) return;
 
   const h = request.headers;
   event.waitUntil(
