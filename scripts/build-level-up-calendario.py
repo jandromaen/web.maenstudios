@@ -193,7 +193,7 @@ PLAN = {
         17: dict(titulo="Lo que nadie te cuenta de tu cuerpo después de los 35", serie="Carrusel · Mitos 35+", pilar="Enseñar",
                objetivo="Guardados y comentarios con EMPEZAR. Refuerza el reel de prueba del miércoles con el mismo mensaje.",
                sin_serie=True, cortes=["Lo que nadie", "te cuenta de tu", "cuerpo después", "de los 35"],
-               foto="/pitch/level-up-calendario/diciembre/foto-jue-17-car.jpg?v=1", fondo="center/cover",
+               foto="/pitch/level-up-calendario/diciembre/foto-jue-17-car.jpg?v=1", fondo="center/cover", imagen="/pitch/level-up-calendario/diciembre/jue-17-carrusel.jpg?v=1",
                # Carrusel (7 fotos de CLIENTAS FOTOS WEB y POSANDO), misma temática que el Lu 12. Pendiente de aprobar.
                gancho="Carrusel de 7 fotos. Portada «Lo que nadie te cuenta de tu cuerpo después de los 35» sobre la foto de Lucía corrigiendo a una alumna con mancuernas.",
                cierre="«¿Tienes más de 35 y no has empezado? Comenta EMPEZAR y te ayudo con una planificación realista.»",
