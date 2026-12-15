@@ -55,6 +55,7 @@ DRIVE = {(2026, 12): {
     16: "https://drive.google.com/drive/folders/10UdXd6jmI6WCpiGS3bcVNSfqGX0Ld1kT",
     17: "https://drive.google.com/drive/folders/15sRqyjz2ROlLOuhXFLIkFVuPdQIUy9zi",
     21: "https://drive.google.com/drive/folders/1ObMkYj0ffLpJDVJxqG730cHJi-jB1EYW",
+    18: "https://drive.google.com/drive/folders/1eYkB3YX9IotdyfErdpsV0sHUlZKYmAGP",
     20: "https://drive.google.com/drive/folders/1rtx1mdyJDDflia_ZmIALtZvEUiFVxmZT",
 }}
 
@@ -133,7 +134,7 @@ PLAN = {
             "Guárdalo y pruébalo en tu próximo entreno.\n\n"
             "Tercer capítulo de «Si notas…».\n\n"
             f"#sentadillas #gluteos {HASH}")),
-        20: dict(montado=True, guion=9, titulo="¿Adelgazar o ganar fuerza?", sin_serie=True,
+        20: dict(montado=True, guion=9, imagen="/pitch/level-up-calendario/diciembre/dom-20-portada-nueva.jpg?v=1", titulo="¿Adelgazar o ganar fuerza?", sin_serie=True,
                cortes=["¿Adelgazar o", "ganar fuerza?"], foto="/pitch/level-up-calendario/diciembre/foto-dom-20.jpg?v=1", fondo="center/cover",
                # Ajustado al vídeo montado (Lu 9.1 reel normal, Lu 9.2 reel de prueba).
                gancho="Texto: «¿Adelgazar o ganar fuerza?» · Reel normal (Lu 9.1): «¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?» · "
@@ -210,7 +211,7 @@ PLAN = {
             "Si tienes más de 35 y todavía no has empezado, comenta EMPEZAR y te ayudo con una planificación realista para que empieces desde cero.\n\n"
             f"#mujeres35 #menopausia {HASH}")),
         18: dict(montado=True, titulo="Empiezas a entrenar para cambiar tu físico", serie="Trend", pilar="Conectar", sin_serie=True,
-               foto="/pitch/level-up-calendario/diciembre/vie-18-portada.jpg?v=1", imagen="/pitch/level-up-calendario/diciembre/vie-18-portada.jpg?v=1",
+               foto="/pitch/level-up-calendario/diciembre/vie-18-portada-nueva.jpg?v=1", imagen="/pitch/level-up-calendario/diciembre/vie-18-portada-nueva.jpg?v=1",
                objetivo="Alcance y compartidos con un trend. Conecta con la parte emocional de entrenar.",
                gancho="Trend en blanco y negro. Texto: «Empiezas a entrenar para cambiar tu físico, pero terminas cambiando…» y va sumando «tu autoestima, tu confianza, tu entorno, tus metas…» hasta «TU VIDA».",
                cierre="«Comenta EMPEZAR y te cuento cómo empezar con Level Up.»",
@@ -235,7 +236,7 @@ PLAN = {
             "Cada embarazo es distinto, así que consulta siempre con tu especialista antes de empezar.\n\n"
             "Si quieres la rutina completa que seguí, comenta YO y te la envío.\n\n"
             f"#embarazo #embarazadaactiva {HASH}")),
-        16: dict(montado=True, guion=12, titulo="La importancia de ganar fuerza desde los 35", sin_serie=True,
+        16: dict(montado=True, guion=12, imagen="/pitch/level-up-calendario/diciembre/mie-16-portada-nueva.jpg?v=1", titulo="La importancia de ganar fuerza desde los 35", sin_serie=True,
                cortes=["La importancia de", "ganar fuerza", "desde los 35"], foto="/pitch/level-up-calendario/diciembre/foto-lu12.jpg?v=2", fondo="center/cover",
                # Lu 12, se sube como REEL DE PRUEBA el miércoles 16 (antes jueves 17).
                gancho="Reel de prueba (Lu 12). Texto: «Si quieres empezar a ganar fuerza desde los 35 · Comenta EMPEZAR» · Voz: «¿Por qué es especialmente importante que empecemos a trabajar fuerza las mujeres después de los 35?»",

@@ -9,7 +9,7 @@ export const CONTENIDO: Contenido = {
         "etiqueta": "Pendiente de ajustes",
         "tipo": "video",
         "alPulsar": true,
-        "portada": "/pitch/level-up-calendario/diciembre/vie-18-portada.jpg?v=1"
+        "portada": "/pitch/level-up-calendario/diciembre/vie-18-portada-nueva.jpg?v=1"
       }
     ]
   },
@@ -94,7 +94,7 @@ export const CONTENIDO: Contenido = {
         "etiqueta": "Reel de prueba",
         "tipo": "video",
         "alPulsar": true,
-        "portada": "/pitch/level-up-calendario/diciembre/lu12-portada.jpg?v=2"
+        "portada": "/pitch/level-up-calendario/diciembre/mie-16-portada-nueva.jpg?v=1"
       }
     ]
   },
@@ -104,14 +104,14 @@ export const CONTENIDO: Contenido = {
         "url": "/pitch/level-up-calendario/diciembre/dom-20-1.mp4?v=2",
         "tipo": "video",
         "alPulsar": true,
-        "portada": "/pitch/level-up-calendario/diciembre/dom-20-portada.jpg?v=2"
+        "portada": "/pitch/level-up-calendario/diciembre/dom-20-portada-nueva.jpg?v=1"
       },
       {
         "url": "/pitch/level-up-calendario/diciembre/dom-20-2.mp4?v=2",
         "etiqueta": "Reel de prueba",
         "tipo": "video",
         "alPulsar": true,
-        "portada": "/pitch/level-up-calendario/diciembre/dom-20-portada.jpg?v=2"
+        "portada": "/pitch/level-up-calendario/diciembre/dom-20-portada-nueva.jpg?v=1"
       }
     ]
   },
