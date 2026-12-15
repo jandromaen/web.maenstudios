@@ -288,7 +288,7 @@ def portada_reel(w, h, i, radio=0):
         return (f'<div style="width:{w}px;height:{h}px;background:{NOCHE};color:{MELO};display:flex;align-items:center;justify-content:center;'
                 f'border-radius:{radio}px;font-size:{max(12, round(w * .06))}px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">Reel</div>')
     if i.get("imagen"):  # portada real ya diseñada (carruseles publicados)
-        return (f'<div style="width:{w}px;height:{h}px;border-radius:{radio}px;background:#ccc url({i["imagen"]}) center/cover no-repeat"></div>')
+        return (f'<div style="width:{w}px;height:{h}px;border-radius:{radio}px;background:{NOCHE} url({i["imagen"]}) center/{"contain" if h / w > 1.5 else "cover"} no-repeat"></div>')
     if i.get("cortes"):  # saltos de línea elegidos a mano para la portada
         titulo = "<br>".join(t(x) for x in i["cortes"])
     else:
