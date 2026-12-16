@@ -37,6 +37,17 @@ ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
 EXTRA = {(2026, 12): {2, 4, 9, 16, 18, 21}}
+# Franjas según el Excel de métricas de Lucía (may-oct 2026, 27 publicaciones; horas pasadas a Madrid).
+# Lo que mejor funciona es publicar entre las 12:00 y las 13:30. Las tardes y noches rinden mucho menos.
+HORAS = {
+    0: ("12:00 – 13:30", "mediodía, su mejor franja"),
+    1: ("12:00 – 13:30", "los martes de mañana temprano o noche han ido flojos"),
+    2: ("12:00 – 13:30", "su mejor reel de miércoles salió a las 12:30"),
+    3: ("11:30 – 13:00", "media mañana"),
+    4: ("12:00 – 13:30", "o de 19:00 a 20:00, su otro pico"),
+    5: ("12:00 – 13:30", "no se publica"),
+    6: ("11:30 – 13:00", "los domingos por la tarde rinden poco"),
+}
 AJUSTES = {(2026, 12): {18}}  # montados pero pendientes de ajustes
 # Días fijos que ese mes no llevan reel.
 FUERA = {(2026, 12): {1, 3, 6, 22, 24, 27, 29, 31}}  # 22-31 ocultos hasta tener el vídeo
@@ -588,8 +599,9 @@ def dia(anio, mes, d, nombre, mes_titulo):
                '<svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>'
                '<svg class="on" style="display:none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></button>') if (i or {}).get("audio") else '')
             + f'<div data-horas="{sid}" style="position:absolute;left:930px;top:{170 + sh + 26}px;display:flex;align-items:center;gap:10px">'
-            '<p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.5)">Hora de publicación</p>'
-            f'<p style="font-size:15px;color:rgba(21,31,48,.4);font-weight:600">—</p></div>')
+            '<p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:rgba(21,31,48,.5)">Mejor hora</p>'
+            f'<p style="font-size:15px;color:{INK};font-weight:600">{HORAS[wd][0]}</p>'
+            f'<p style="font-size:12.5px;color:rgba(21,31,48,.5)">· {HORAS[wd][1]}</p></div>')
     der = ""
     if i:
         bloques = [("Gancho", limpio(i["gancho"]), "#DDF1E4"), ("Cierre", limpio(i["cierre"]), "#DCE7F8"), ("Objetivo", i["objetivo"], "#FFF1E2")]
