@@ -36,7 +36,7 @@ DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Doming
 ABR = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
 REEL_DIAS = {1, 3, 6}  # martes, jueves, domingo
 # Días sueltos con reel además de los fijos (nunca sábado).
-EXTRA = {(2026, 12): {2, 4, 9, 16, 18, 21}}
+EXTRA = {(2026, 12): {2, 4, 9, 16, 18, 21, 23}}
 # Franjas según el Excel de métricas de Lucía (may-oct 2026, 27 publicaciones; horas pasadas a Madrid).
 # Lo que mejor funciona es publicar entre las 12:00 y las 13:30. Las tardes y noches rinden mucho menos.
 HORAS = {
@@ -53,7 +53,7 @@ AJUSTES = {(2026, 12): {18}}  # montados pero pendientes de ajustes
 FUERA = {(2026, 12): {1, 3, 6, 22, 24, 27, 29, 31}}  # 22-31 ocultos hasta tener el vídeo
 # Ya publicados: siguen en el calendario y el feed, pero sin diapositiva de día
 # Reels de prueba: "solo" si el día es solo de prueba, "+" si va además del reel normal
-PRUEBA_DIA = {(2026, 12): {4: "+", 8: "+", 13: "+", 16: "solo", 20: "+"}}
+PRUEBA_DIA = {(2026, 12): {4: "+", 8: "+", 13: "+", 16: "solo", 23: "solo"}}
 PUBLICADOS = {(2026, 12): {2, 4, 8, 9, 10, 13, 15}}
 # Carpeta de Drive de cada día (vídeo y portada para descargar).
 DRIVE = {(2026, 12): {
@@ -67,6 +67,7 @@ DRIVE = {(2026, 12): {
     17: "https://drive.google.com/drive/folders/15sRqyjz2ROlLOuhXFLIkFVuPdQIUy9zi",
     21: "https://drive.google.com/drive/folders/1ObMkYj0ffLpJDVJxqG730cHJi-jB1EYW",
     18: "https://drive.google.com/drive/folders/1eYkB3YX9IotdyfErdpsV0sHUlZKYmAGP",
+    23: "https://drive.google.com/drive/folders/1rtx1mdyJDDflia_ZmIALtZvEUiFVxmZT",
     20: "https://drive.google.com/drive/folders/1rtx1mdyJDDflia_ZmIALtZvEUiFVxmZT",
 }}
 
@@ -147,15 +148,26 @@ PLAN = {
             f"#sentadillas #gluteos {HASH}")),
         20: dict(montado=True, guion=9, imagen="/pitch/level-up-calendario/diciembre/dom-20-portada-nueva.jpg?v=1", titulo="¿Adelgazar o ganar fuerza?", sin_serie=True,
                cortes=["¿Adelgazar o", "ganar fuerza?"], foto="/pitch/level-up-calendario/diciembre/foto-dom-20.jpg?v=1", fondo="center/cover",
-               # Ajustado al vídeo montado (Lu 9.1 reel normal, Lu 9.2 reel de prueba).
-               gancho="Texto: «¿Adelgazar o ganar fuerza?» · Reel normal (Lu 9.1): «¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?» · "
-                      "Reel de prueba (Lu 9.2, 2.º vídeo del carrusel): «Deja de intentar perder kilos. Empieza a sentirte más fuerte.»",
+               # Lu 9.1. El reel de prueba (Lu 9.2) pasa al miércoles 23.
+               gancho="Texto: «¿Adelgazar o ganar fuerza?» · Voz: «¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?»",
                cierre="«¿Y tú entrenas principalmente para perder peso o también para ganar fuerza? Te leo.»",
                copy=(
             "¿Por qué nos preocupa tanto adelgazar y tan poco ganar fuerza?\n\n"
             "Lo veo constantemente con las mujeres que me escriben para empezar a entrenar. Llegan preocupadas por perder unos kilos, "
             "pero a medida que entrenan ganan músculo, empiezan a verse mejor y descubren todo lo que su cuerpo es capaz de hacer.\n\n"
             "Y muchas veces ocurre sin haber perdido esos kilos que tanto les preocupaban. Han mejorado su composición corporal y se ven y se sienten mejor.\n\n"
+            "Ganar fuerza es mucho más que una cuestión estética. Es sentirte ágil, poder seguir haciendo deporte y mantener tu autonomía a medida que nos hacemos mayores.\n\n"
+            "¿Y tú? ¿Entrenas sobre todo para perder peso o también para ganar fuerza? Te leo.\n\n"
+            f"#mujeresfuertes {HASH}")),
+        23: dict(montado=True, guion=9, imagen="/pitch/level-up-calendario/diciembre/dom-20-portada-nueva.jpg?v=1", titulo="¿Adelgazar o ganar fuerza?", sin_serie=True,
+               cortes=["¿Adelgazar o", "ganar fuerza?"], foto="/pitch/level-up-calendario/diciembre/foto-dom-20.jpg?v=1", fondo="center/cover",
+               # Reel de prueba Lu 9.2, movido desde el domingo 20.
+               gancho="Reel de prueba (Lu 9.2). Mismo vídeo que el del domingo 20 con otro gancho: «Deja de intentar perder kilos. Empieza a sentirte más fuerte.»",
+               cierre="«¿Y tú entrenas principalmente para perder peso o también para ganar fuerza? Te leo.»",
+               copy=(
+            "Deja de intentar perder kilos y empieza a sentirte más fuerte.\n\n"
+            "Lo veo constantemente con las mujeres que me escriben para empezar a entrenar. Llegan preocupadas por perder unos kilos, "
+            "pero a medida que entrenan ganan músculo, empiezan a verse mejor y descubren todo lo que su cuerpo es capaz de hacer.\n\n"
             "Ganar fuerza es mucho más que una cuestión estética. Es sentirte ágil, poder seguir haciendo deporte y mantener tu autonomía a medida que nos hacemos mayores.\n\n"
             "¿Y tú? ¿Entrenas sobre todo para perder peso o también para ganar fuerza? Te leo.\n\n"
             f"#mujeresfuertes {HASH}")),
