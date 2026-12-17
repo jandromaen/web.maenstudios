@@ -90,7 +90,7 @@ add("resumen", "En una línea", sec(
 # 3. Fases
 n += 1
 fases = [
-    ("1", "Captación de dominios", "kongbarcelona.com está libre. Falta comprarlo.", "Pendiente de KONG"),
+    ("1", "Captación de dominios", "kongbarcelona.com ya es vuestro.", "Hecho"),
     ("2", "Conceptualización y branding", "Concepto, tono y sistema visual con el logo nuevo.", "Hecho"),
     ("3", "Diseño web", "Primera versión de las 7 páginas, en escritorio y móvil.", "En curso"),
     ("4", "SEO y copywriting", "Textos finales y posicionamiento en Google.", "Siguiente"),
@@ -144,9 +144,8 @@ add("diseno", "El primer diseño", sec(
 
 # 6. Necesitamos
 n += 1
-nec = ["Comprar el dominio kongbarcelona.com y darnos acceso",
-       "Confirmar el dominio principal: kongbarcelona.com o kong.barcelona",
-       "Correo: si queréis Gmail con vuestro dominio y qué buzones",
+nec = ["Acceso a IONOS para conectar el dominio con la web",
+       "Correo: si queréis Gmail con @kongbarcelona.com y qué buzones",
        "Alta en CoverManager y el identificador del módulo de reservas",
        "Dirección, días y horario, teléfono y email",
        "Precios de omakase y de The Kong Table",
@@ -164,9 +163,9 @@ add("necesitamos", "Lo que necesitamos", sec(
 # 7. Próximos pasos
 n += 1
 pasos = [("Esta semana", "Vuestro feedback sobre el diseño y los datos pendientes."),
-         ("Enero", "Textos finales y SEO, versión móvil definitiva, dominio y correo conectados."),
+         ("Enero", "Textos finales y SEO, versión móvil definitiva y correo configurado."),
          ("Febrero", "Programación final, reservas con CoverManager y pruebas."),
-         ("Antes del 15/02", "Web publicada en vuestro dominio, lista para el teasing.")]
+         ("Antes del 15/02", "Web publicada en kongbarcelona.com, lista para el teasing.")]
 ph = ""
 for i, (k, t) in enumerate(pasos):
     x = 128 + i * 420
