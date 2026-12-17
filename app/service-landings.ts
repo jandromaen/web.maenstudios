@@ -1003,6 +1003,10 @@ export const serviceLandings: ServiceLanding[] = [
       },
     ],
     formTitle: "Cuéntanos qué colección tienes que sacar",
+    relatedPost: {
+      slug: "contenido-redes-sociales-tiendas-moda",
+      label: "Qué contenido funciona en redes para marcas de moda",
+    },
   },
 ];
 

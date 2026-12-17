@@ -879,6 +879,7 @@ export const posts: Post[] = [
       "Cómo debe comunicar una marca de moda en Instagram y TikTok: tipos de pieza que venden, calendario por temporada y errores frecuentes en retail.",
     category: "Sectores",
     date: "2026-08-11",
+    updated: "2026-12-17",
     readingMinutes: 6,
     keywords: [
       "contenido para marcas de moda",
@@ -934,6 +935,24 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "Trabajamos con marcas de moda y streetwear como Macala, Canallita o Aluxe. Si quieres contenido que se sostenga toda la temporada, cuéntanos tu proyecto.",
+      },
+    ],
+    faq: [
+      {
+        q: "¿Qué tipo de contenido funciona mejor para una marca de moda en redes?",
+        a: "El que muestra la prenda en movimiento, el mismo producto en varios estilismos, el detalle de tejido y acabados, el proceso de fabricación y clientes reales llevando la marca (UGC). El producto solo sobre fondo neutro es justo lo que menos diferencia a una marca del resto del feed.",
+      },
+      {
+        q: "¿Cuándo hay que empezar a grabar el contenido de una temporada?",
+        a: "Con semanas de antelación al pico de venta —cambio de temporada, rebajas, campaña de Navidad, vuelta al cole—, para publicarlo en la ventana buena y dejar recursos para las semanas valle que vienen después. Empezar a producir cuando el pico ya ha llegado es el error más habitual del sector.",
+      },
+      {
+        q: "¿Conviene trabajar con influencers o con contenido de clientes (UGC)?",
+        a: "En moda el UGC y el contenido de creadores rinden especialmente bien porque aportan la prueba social que la marca no puede darse a sí misma. Suele funcionar mejor repartido entre varios perfiles medianos bien elegidos que concentrado en un único nombre grande.",
+      },
+      {
+        q: "¿Qué errores hacen que el contenido de una tienda de ropa no funcione?",
+        a: "Publicar solo cuando hay descuento, cambiar la línea visual en cada campaña y dejar de ser reconocible, cuidar la foto pero no el vídeo vertical —que es donde está hoy el alcance— y no responder los mensajes donde preguntan talla, stock o envío.",
       },
     ],
   },
