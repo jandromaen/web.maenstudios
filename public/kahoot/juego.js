@@ -15,7 +15,7 @@
 const TEAM=window.MAEN_TEAM||[],Q=window.MAEN_Q||[];
 const R=window.MAEN_ROOM||null;
 const isHost=window.MAEN_ROL==='pantalla';
-const C=['red','blue','yel','grn'],SH=['▲','◆','●','■'];
+const C=['red','blue','yel','grn'],SH=['★','▲','●','■'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const app=()=>$('#mh-app');
@@ -25,10 +25,21 @@ let ac=null,tick=null;
 
 function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='square';g.gain.value=.05;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function fanfare(){[523,659,784,1047].forEach((f,k)=>setTimeout(()=>beep(f,.18),k*140))}
+/* Jingle Bells (1857, dominio público), solo el estribillo */
+function jingle(){const n=[[659,1],[659,1],[659,2],[659,1],[659,1],[659,2],[659,1],[784,1],[523,1.5],[587,.5],[659,4]];let t=0;n.forEach(([f,d])=>{setTimeout(()=>beep(f,d*.16),t);t+=d*190})}
+function snow(){
+ if($('#mh-snow')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const root=$('#maenhoot');
+ const l=document.createElement('div');l.className='lights';l.innerHTML='<i></i>'.repeat(Math.max(8,Math.round(innerWidth/70)));root.prepend(l);
+ const cv=document.createElement('canvas');cv.id='mh-snow';root.prepend(cv);
+ const x=cv.getContext('2d');let W,H;const fit=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};fit();addEventListener('resize',fit);
+ const fl=Array.from({length:isHost?140:60},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.2,v:.4+Math.random()*1.2,s:Math.random()*6}));
+ (function loop(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';for(const f of fl){f.y+=f.v;f.s+=.02;f.x+=Math.sin(f.s)*.5;if(f.y>H){f.y=-5;f.x=Math.random()*W}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}requestAnimationFrame(loop)})();
+}
 function confetti(){
  const cv=$('#mh-cf');if(!cv||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
- const cols=['#e21b3c','#1368ce','#d89e00','#26890c','#ffd23f','#fff'];
+ const cols=['#d0142c','#1f9a45','#ffd23f','#fff','#ffd23f','#d0142c'];
  const ps=Array.from({length:180},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,v:2+Math.random()*4,r:Math.random()*6,c:cols[Math.random()*6|0],w:6+Math.random()*8}));
  let f=0;(function loop(){if(!document.body.contains(cv))return;x.clearRect(0,0,cv.width,cv.height);ps.forEach(p=>{p.y+=p.v;p.r+=.1;if(p.y>cv.height)p.y=-10;x.save();x.translate(p.x+Math.sin(p.r)*10,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(0,0,p.w,p.w/2);x.restore()});if(++f<900)requestAnimationFrame(loop)})();
 }
@@ -37,7 +48,7 @@ const ranked=pl=>[...pl].sort((a,b)=>b.s-a.s);
 /* ===================== PANTALLA ===================== */
 let S;
 const freshHost=()=>({mode:'phones',ph:'lobby',i:0,pl:[],hit:[],ans:{},gain:{},t0:0,manual:TEAM.map(n=>({n,s:0}))});
-const save=()=>store.set('maenhoot-host',{...S,ph:S.ph==='question'?'reveal':S.ph});
+const save=()=>store.set('maenhoot-host',{...S,ph:S.ph==='question'||S.ph==='intro'?'reveal':S.ph});
 
 function joined(){
  if(!R)return [];
@@ -46,20 +57,29 @@ function joined(){
  return out;
 }
 const players=()=>S.mode==='manual'?S.manual:S.pl;
+const pct=()=>Math.max(0,Math.min(100,100-(Date.now()-S.t0)/(Q[S.i].t*10)));
 const left=()=>Math.max(0,Math.ceil((S.t0+Q[S.i].t*1000-Date.now())/1000));
 
 function hLobby(){
  const j=joined();
  return logo(`<span class="mh-pill">${R?(R.connected()?'Sala abierta':'Conectando…'):'Sin conexión en directo'}</span>`)+`
  <div class="hero"><div>
-  <h1>Cena Maen<br><span>2026</span></h1>
-  <div class="url">maenstudios.com/kahoot</div>
-  <ol class="steps"><li><b>1</b>Entra desde el móvil en esa dirección</li><li><b>2</b>Elige tu nombre</li><li><b>3</b>Responde rápido: acertar pronto da más puntos</li></ol>
-  <div class="mh-row"><button class="btn" id="start" ${j.length?'':'disabled'}>Empezar con ${j.length} jugador${j.length===1?'':'es'}</button><button class="btn ghost" id="manual">Jugar sin móviles</button></div>
+  <h1>Cena de Navidad<span>Maen 2026</span></h1>
+  <div class="join"><div class="qr"><img src="/kahoot/qr.svg" alt="QR para entrar al juego"></div>
+   <div><p>Escanea con el móvil, elige tu nombre y a jugar. Cuanto antes aciertes, más puntos.</p><span class="url">maenstudios.com/kahoot</span></div></div>
+  <div class="mh-row"><button class="btn gold" id="start" ${j.length?'':'disabled'}>Empezar con ${j.length} jugador${j.length===1?'':'es'}</button><button class="btn ghost" id="manual">Jugar sin móviles</button></div>
  </div>
  <div class="names"><h2><span>${j.length}</span> dentro</h2>
   <div class="chips">${j.length?j.map(n=>`<span class="chip">${esc(n)}</span>`).join(''):'<p class="mh-mut">Esperando a que entre la gente…</p>'}</div>
  </div></div>`;
+}
+
+function hIntro(){
+ const q=Q[S.i];
+ return logo(`<span class="mh-pill">Pregunta ${S.i+1} / ${Q.length}</span>`)+`<div class="intro">
+  <div class="num">${S.i+1}</div>${q.x?'<span class="x2">PUNTOS DOBLES</span>':''}
+  <h2>${S.i===Q.length-1?'¡Última pregunta!':['Prepárate','Atentos','Ojo con esta','Allá va','Concentración'][S.i%5]}</h2>
+  <div class="bar3"><i></i></div></div>`;
 }
 
 function hQuestion(){
@@ -71,8 +91,8 @@ function hQuestion(){
  <div class="mh-stage">
   <div class="qbox">${q.x?'<span class="x2">PUNTOS DOBLES</span><br>':''}<h2>${esc(q.q)}</h2></div>
   <div class="mid">${rev?`<div class="rv">${esc(q.r)}</div>${ph?`<div class="dist">${dist.map((d,k)=>`<div class="bg-${C[k]}" style="height:${12+d/mx*100}px">${d}</div>`).join('')}</div>`:''}`
-   :`<div class="clock ${left()<=5?'low':''}" id="clock">${left()}</div>${ph?`<div class="cnt"><b id="cnt">${n}</b>de ${tot} respuestas</div>`:''}<button class="btn ghost" id="skip">Revelar ya</button>`}</div>
-  <div class="ans">${q.a.map((t,k)=>`<div class="a bg-${C[k]} ${rev?(k===q.c?'ok':'off'):''}"><i>${SH[k]}</i>${esc(t)}</div>`).join('')}</div>
+   :`<div class="clock ${left()<=5?'low':''}" id="clock" style="--p:${pct()}"><b>${left()}</b></div>${ph?`<div class="cnt"><b id="cnt">${n}</b>de ${tot} respuestas</div>`:''}<button class="btn ghost" id="skip">Revelar ya</button>`}</div>
+  <div class="ans ${rev?'reveal':''}">${q.a.map((t,k)=>`<div class="a bg-${C[k]} ${rev?(k===q.c?'ok':'off'):''}"><i>${SH[k]}</i>${esc(t)}</div>`).join('')}</div>
   ${rev?(ph?`<div class="mh-row"><button class="btn" id="score">Ver ranking</button></div>`
    :`<div class="who"><p>¿Quién ha acertado? Tócalos y suma.</p><div class="tg">${S.manual.map((p,k)=>`<button data-hit="${k}" class="${S.hit.includes(k)?'on':''}">${esc(p.n)}</button>`).join('')}</div>
    <div class="mh-row" style="margin-top:12px"><button class="btn" id="score">Ver ranking</button></div></div>`):''}
@@ -96,7 +116,7 @@ function hPodium(){
 }
 
 function hRender(){
- app().innerHTML=({lobby:hLobby,question:hQuestion,reveal:hQuestion,board:hBoard,podium:hPodium})[S.ph]();
+ app().innerHTML=({lobby:hLobby,intro:hIntro,question:hQuestion,reveal:hQuestion,board:hBoard,podium:hPodium})[S.ph]();
  if(S.ph==='podium')setTimeout(confetti,1700);
  save();broadcast();
 }
@@ -108,12 +128,16 @@ function broadcast(){
  R.emit('state',{ph:S.mode==='manual'?'off':S.ph,i:S.i,res,n:rk.length,got:Object.keys(S.ans)});
 }
 
+let introT=null;
 function startQ(){
- S.ph='question';S.hit=[];S.ans={};S.gain={};S.t0=Date.now();hRender();
- clearInterval(tick);
- tick=setInterval(()=>{const l=left();if(l<=5&&l>0)beep(880,.08);
-  if(l<=0){reveal();return}
-  const c=$('#clock');if(c){c.textContent=l;c.classList.toggle('low',l<=5)}},1000);
+ clearInterval(tick);clearTimeout(introT);
+ S.ph='intro';S.hit=[];S.ans={};S.gain={};hRender();beep(523,.1);setTimeout(()=>beep(784,.15),120);
+ introT=setTimeout(()=>{
+  S.ph='question';S.t0=Date.now();hRender();
+  tick=setInterval(()=>{const l=left();if(l<=5&&l>0)beep(880,.08);
+   if(l<=0){reveal();return}
+   const c=$('#clock');if(c){c.style.setProperty('--p',pct());c.querySelector('b').textContent=l;c.classList.toggle('low',l<=5)}},250);
+ },3000);
 }
 function reveal(){
  if(S.ph!=='question')return;
@@ -130,8 +154,8 @@ function onAnswer(d){
  if(!n||!Number.isInteger(a)||a<0||a>3||S.ans[n])return;
  if(!S.pl.find(p=>p.n===n))S.pl.push({n,s:0});
  S.ans[n]={a,ms:Date.now()-S.t0};
- const c=$('#cnt');if(c)c.textContent=Object.keys(S.ans).length;
- broadcast();
+ const c=$('#cnt');if(c){c.textContent=Object.keys(S.ans).length;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}
+ beep(1200,.04);broadcast();
  if(Object.keys(S.ans).length>=S.pl.length)reveal();
 }
 
@@ -140,8 +164,9 @@ function startHost(){
  S=prev&&prev.ph&&prev.ph!=='lobby'?prev:freshHost();
  document.addEventListener('click',e=>{
   const b=e.target.closest('#maenhoot button');if(!b)return;
+  if(b.id==='start'||b.id==='manual')jingle();
   if(b.id==='start'){S.mode='phones';S.pl=joined().map(n=>({n,s:0}));S.i=0;startQ()}
-  else if(b.id==='manual'){S.mode='manual';S.manual=TEAM.map(n=>({n,s:0}));S.i=0;startQ()}
+  if(b.id==='manual'){S.mode='manual';S.manual=TEAM.map(n=>({n,s:0}));S.i=0;startQ()}
   else if(b.id==='skip')reveal();
   else if(b.dataset.hit){const k=+b.dataset.hit,j=S.hit.indexOf(k);j<0?S.hit.push(k):S.hit.splice(j,1);b.classList.toggle('on')}
   else if(b.id==='score'){if(S.mode==='manual'){const pts=1000*(Q[S.i].x||1);S.hit.forEach(k=>{S.manual[k].s+=pts;S.gain[S.manual[k].n]=pts})}S.ph='board';hRender()}
@@ -155,6 +180,7 @@ function startHost(){
   R.onPeople(()=>{if(S.ph==='lobby'&&S.mode==='phones')hRender()});
   setInterval(broadcast,2000);
  }
+ if(S.ph==='intro'||S.ph==='question')S.ph='reveal';
  hRender();
 }
 
@@ -173,6 +199,8 @@ function pRender(){
   h+=`<h1>¡Estás dentro, ${esc(P.nm)}!</h1><p>Mira la pantalla grande. En cuanto empiece, aquí te salen los botones.</p><button class="btn ghost" id="chg">Cambiar nombre</button>`;
  }else if(st.ph==='off'){
   h+=`<h1>Se juega en la pantalla</h1><p>Esta partida va sin móviles. Responde levantando la mano.</p>`;
+ }else if(st.ph==='intro'){
+  h+=`<div class="ready"><div class="num">${st.i+1}</div></div><h1>¡Prepárate!</h1><p>Mira la pregunta en la pantalla grande.</p>`;
  }else if(st.ph==='question'){
   const q=Q[st.i];
   if(P.ansI===st.i&&P.ans>=0)h+=`<div class="res bg-${C[P.ans]}"><i style="font-style:normal;font-size:64px">${SH[P.ans]}</i><div class="big">Enviado</div><p>A ver si has acertado…</p></div>`;
@@ -214,5 +242,6 @@ function startPlayer(){
  pRender();
 }
 
+snow();
 isHost?startHost():startPlayer();
 })();
