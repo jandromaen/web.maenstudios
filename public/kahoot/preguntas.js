@@ -1,0 +1,35 @@
+/* Maen Kahoot — jugadores y preguntas. c = índice de la correcta (0-3), t = segundos, x:2 = puntos dobles, r = comentario al revelar. */
+window.MAEN_TEAM=['Richi','Jandro','Charly','Mati','Bau','Laura','Víctor','Helen','Minuca','Blanca','Alexia','Go'];
+
+window.MAEN_Q=[
+{q:'Antes de cada reunión con cliente, ¿quién se echa tanta colonia que el cliente le huele desde el ascensor?',a:['Bau','Jandro','Richi','Víctor'],c:1,t:20,
+ r:'Jandro no cierra ventas, las perfuma. Hay clientes que han firmado solo para que abriera la ventana.'},
+{q:'¿Quién presenta una idea con un "imagínate esto…" y acaba en un concepto que nadie entiende pero todo el mundo quiere?',a:['Charly','Helen','Richi','Mati'],c:2,t:20,
+ r:'Richi no hace briefings, hace viajes. Flow alternativo nivel director creativo.'},
+{q:'¿Quién fue el PRIMER trabajador que fichó por Maen?',a:['Helen','Charly','Mati','Bau'],c:1,t:15,
+ r:'Charly, el paciente cero. Helen fue la primera becaria, pero Charly llegó antes. Respeto al veterano.'},
+{q:'Le pides a Charly que te recomiende una peli para el finde. ¿Qué te dice?',a:['"La última de Marvel, está guapa"','"Una de 1974 que solo existe en VHS, pero escucha antes este disco"','"No veo pelis"','"Lo que diga Netflix"'],c:1,t:20,
+ r:'Friki del cine, del rock y de la música. Si no sale una banda que "antes molaba", no es Charly.'},
+{q:'Se cae el disco duro con el rodaje entero. ¿Quién te dice "todo pasa por algo, hermano, respira"?',a:['Mati','Jandro','Laura','Go'],c:0,t:20,
+ r:'Mati está en su flow espiritual. Tú perdiendo el material y él transmitiendo paz. Es un don.'},
+{q:'Rodaje de 2 horas en Madrid. ¿Quién lo convierte en un plan de día entero con vermut, sobremesa y "una y nos vamos"?',a:['Víctor','Helen','Bau','Richi'],c:2,t:20,
+ r:'Bau es un vividor profesional. No pierde el tiempo, lo invierte. En terrazas.'},
+{q:'Departamento de recursos humanos no oficial de Maen. ¿Quién tiene el récord de fichajes traídos de su "círculo cercano"?',a:['Jandro','Bau','Helen','Charly'],c:1,t:20,
+ r:'Bau no recluta. Bau trae a gente de confianza. De mucha confianza. No vamos a decir más.'},
+{q:'¿Quién trajo a Laura a Maen?',a:['Bau','Helen','Richi','Jandro'],c:0,t:15,
+ r:'Lo dicho en la pregunta anterior. Bau, el headhunter más eficiente de Madrid.'},
+{q:'Propuesta para repartir el bote de la cena de hoy. ¿Cuál es la de Laura?',a:['Que pague Jandro, que lleva colonia cara','Cada uno lo suyo','A partes iguales y que los socios pongan el doble','Lo que diga Hacienda'],c:2,t:20,
+ r:'Laura tiene claro que los medios de producción (y la cuenta de la cena) deben ser del pueblo.'},
+{q:'¿Cómo se llamaría el departamento de Madrid si lo decidiera Laura?',a:['Maen Madrid','Colectivo Maen','Soviet Studios','Cooperativa Social Maen del Pueblo'],c:3,t:20,
+ r:'Asamblea mañana a las 10. Orden del día: subir el sueldo a las community managers.'},
+{q:'Le preguntas a Víctor si el rodaje ha salido bien. ¿Qué te responde?',a:['"Sí"','"No"','"Depende"','"Fue espectacular"'],c:2,t:15,
+ r:'Gallego certificado. Si te lo encuentras en una escalera, no sabes si sube o baja.'},
+{q:'¿Quién es la persona favorita de Víctor en todo el universo Don Lay?',a:['Nieves','Vanessa','El repartidor','Él mismo'],c:1,t:20,
+ r:'Vanessa, sin duda. Amor verdadero. (Por favor, que esta pregunta no salga de esta mesa.)'},
+{q:'¿Quién es la única persona de Maen capaz de decirle "eso no" a Richi y que Richi lo acepte sin rechistar?',a:['Jandro','Helen','Un cliente','Nadie'],c:1,t:20,
+ r:'Helen. En la oficina y fuera de ella. Ventajas de ser la novia del director creativo.'},
+{q:'Helen entró como la primera becaria de Maen. ¿Cuánto tardó en mandar más que algunos socios?',a:['Un año','Un mes','Una semana','Ya mandaba en la entrevista'],c:3,t:20,
+ r:'Todoterreno, se come a los clientes y es el alma de la empresa. Jandro y Richi firman, Helen decide.'},
+{q:'PREGUNTA FINAL (puntos dobles): ¿quién ha montado este Kahoot sabiendo que sale en casi todas las preguntas buenas?',a:['Richi','Helen','Jandro','La IA'],c:2,t:20,x:2,
+ r:'Jandro. Y aun así huele mejor que todos vosotros. Gracias por este año, equipo.'}
+];
