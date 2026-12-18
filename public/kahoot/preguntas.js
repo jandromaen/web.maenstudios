@@ -1,5 +1,5 @@
 /* Maen Kahoot — jugadores y preguntas. c = índice de la correcta (0-3), t = segundos, x:2 = puntos dobles, r = comentario al revelar. */
-window.MAEN_TEAM=['Richi','Jandro','Charly','Mati','Bau','Laura','Víctor','Helen','Minuca','Blanca','Alexia','Go'];
+window.MAEN_TEAM=['Richi','Jandro','Charly','Mati','Bau','Laura','Víctor','Helen','Minuca','Blanca','Alexia','Go','Dani'];
 
 window.MAEN_Q=[
 {q:'Antes de cada reunión con cliente, ¿quién se echa tanta colonia que el cliente le huele desde el ascensor?',a:['Bau','Jandro','Richi','Víctor'],c:1,t:20,
@@ -30,6 +30,16 @@ window.MAEN_Q=[
  r:'Helen. En la oficina y fuera de ella. Ventajas de ser la novia del director creativo.'},
 {q:'Helen entró como la primera becaria de Maen. ¿Cuánto tardó en mandar más que algunos socios?',a:['Un año','Un mes','Una semana','Ya mandaba en la entrevista'],c:3,t:20,
  r:'Todoterreno, se come a los clientes y es el alma de la empresa. Jandro y Richi firman, Helen decide.'},
+{q:'¿Cómo se llama el grupo de música de Go?',a:['Noise Bones','Bones Noise','Los Huesos Ruidosos','Go & The Reels'],c:1,t:15,
+ r:'Bones Noise. Apuntadlo, que cuando peten queremos poder decir que nos editaba los reels.'},
+{q:'Le pides a Go un reel para mañana a primera hora. ¿Qué te entrega?',a:['El reel, perfecto y a tiempo','El reel con un tema de Bones Noise de fondo','Un videoclip de 4 minutos','Una teoría friki sobre el reel'],c:1,t:20,
+ r:'Editor, cantante y friki nivel máximo. Lo raro sería que no colara su grupo.'},
+{q:'Pregunta exclusiva para Jandro: ¿quién es Dani?',a:['Un cliente nuevo','El de la tienda de abajo','Filmmaker de Maen','Ni idea, pero me suena'],c:2,t:15,
+ r:'Filmmaker de Maen, Jandro. Trabaja contigo. Está aquí sentado. Salúdale.'},
+{q:'¿Cómo llega Dani a los rodajes?',a:['En Cabify que paga Maen','En su bici Peugeot','Le lleva Bau en coche','Teletransportado'],c:1,t:15,
+ r:'En su Peugeot. Filmmaker eco-friendly, sin gasolina y sin excusas para llegar tarde.'},
+{q:'Dani tiene que elegir el plan perfecto para su finde. ¿Cuál es?',a:['Ver al Madrid en el Bernabéu','Barça por la tarde y manifestación por la mañana','Maratón de Bones Noise','Rodaje extra con Jandro'],c:1,t:20,
+ r:'Culé hasta la médula y con la estelada siempre a mano. Visca el Barça i el que faci falta.'},
 {q:'PREGUNTA FINAL (puntos dobles): ¿quién ha montado este Kahoot sabiendo que sale en casi todas las preguntas buenas?',a:['Richi','Helen','Jandro','La IA'],c:2,t:20,x:2,
  r:'Jandro. Y aun así huele mejor que todos vosotros. Gracias por este año, equipo.'}
 ];
