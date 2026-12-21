@@ -144,19 +144,23 @@ export const CONTENIDO: Contenido = {
   "mar-22": {
     "medios": [
       {
-        "url": "/pitch/donlay-calendario/diciembre/mar-22-1.webp",
+        "url": "/pitch/donlay-calendario/diciembre/mar-22-navidad-1.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/mar-22-2.webp",
+        "url": "/pitch/donlay-calendario/diciembre/mar-22-navidad-2.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/mar-22-3.webp",
+        "url": "/pitch/donlay-calendario/diciembre/mar-22-navidad-3.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/mar-22-4.webp",
+        "url": "/pitch/donlay-calendario/diciembre/mar-22-navidad-4.webp",
+        "tipo": "imagen"
+      },
+      {
+        "url": "/pitch/donlay-calendario/diciembre/mar-22-navidad-5.webp",
         "tipo": "imagen"
       }
     ]
