@@ -41,7 +41,7 @@ body.abierto .noren.izq{transform:translateX(-100%)}
 body.abierto .noren.der{transform:translateX(100%)}
 
 /* Estructura */
-.escena{position:relative;z-index:5;height:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;
+.escena{position:relative;z-index:5;height:100%;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;
   padding:max(28px,env(safe-area-inset-top)) clamp(20px,4vw,56px) max(24px,env(safe-area-inset-bottom))}
 .arriba{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
 .arriba p{margin:0;line-height:1.5}
@@ -52,7 +52,9 @@ body.abierto .noren.der{transform:translateX(100%)}
 .samurai{height:clamp(110px,19vh,190px);width:auto;display:block}
 body.abierto .samurai{animation:gira 12s cubic-bezier(.75,0,.25,1) 3s infinite}
 @keyframes gira{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
-.logo{width:clamp(200px,28vw,380px);height:auto;display:block;margin-bottom:8px}
+.marca{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:6px}
+.logo{width:clamp(200px,28vw,380px);height:auto;display:block}
+.descriptor{letter-spacing:.14em}
 .titulo{margin:0;font-size:clamp(44px,6.4vw,96px);line-height:.95}
 .titulo em{font-style:italic}
 .frase{margin:0;max-width:430px;font-size:16px;line-height:1.55}
@@ -76,14 +78,23 @@ body.abierto .d1{transition-delay:1.3s}body.abierto .d2{transition-delay:1.6s}bo
 body.abierto .d4{transition-delay:2.2s}body.abierto .d5{transition-delay:2.5s}body.abierto .d6{transition-delay:2.8s}
 
 @media (max-width:760px){
-  .vertical{display:none}
-  .palabras{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-top:22px;font-size:12px}
-  .palabras>span:nth-child(even){text-align:right}
-  .arriba .der{text-align:right}
-  .abajo{flex-direction:column;align-items:center;text-align:center;gap:8px}
+  .vertical,.solo-desk,.palabras{display:none}
+  .escena{grid-template-rows:auto 1fr auto;padding-top:max(24px,env(safe-area-inset-top))}
+  .arriba{font-size:11px}
+  .centro{gap:22px}
+  .samurai{height:92px}
+  .marca{gap:12px;margin-bottom:0}
+  .logo{width:min(58vw,230px)}
+  .descriptor{font-size:10px}
+  .titulo{font-size:clamp(40px,12vw,52px)}
+  .frase{font-size:15px;color:rgba(244,240,229,.85)}
+  form{max-width:100%}
   button{padding:0 16px}
+  .abajo{justify-content:center}
+  .lema{font-size:24px}
 }
-@media (max-height:700px){.samurai{display:none}}
+@media (max-height:700px){.samurai{height:72px}}
+@media (max-height:560px){.samurai{display:none}}
 @media (prefers-reduced-motion:reduce){
   .noren{display:none}.foto{animation:none}body.abierto .samurai{animation:none}.ap{opacity:1;transition:none}
 }
@@ -102,8 +113,8 @@ body.abierto .d4{transition-delay:2.2s}body.abierto .d5{transition-delay:2.5s}bo
 
 <main class="escena">
   <div class="arriba label ap d1">
-    <p>KONG — Japanese Kitchen &amp; Bar<br><b style="font-weight:600">Opening&nbsp;&nbsp;&nbsp;2027</b>&nbsp;&nbsp;&nbsp;<span class="kanji">年 開店</span></p>
-    <p class="der">El Born / Barcelona 2027</p>
+    <p><span class="solo-desk">KONG — Japanese Kitchen &amp; Bar<br></span><b style="font-weight:600">Opening&nbsp;&nbsp;&nbsp;2027</b>&nbsp;&nbsp;&nbsp;<span class="kanji">年 開店</span></p>
+    <p class="der">El Born / Barcelona<span class="solo-desk"> 2027</span></p>
   </div>
 
   <div class="palabras ap d2" aria-label="Kaizen, omakase, noren, gohan">
@@ -115,9 +126,9 @@ body.abierto .d4{transition-delay:2.2s}body.abierto .d5{transition-delay:2.5s}bo
 
   <div class="centro">
     <img class="samurai ap d3" src="img/samurai-gohan.png" alt="" aria-hidden="true">
-    <img class="logo ap d3" src="img/logo-gohan.png" alt="KONG">
+    <div class="marca ap d3"><img class="logo" src="img/logo-gohan.png" alt="KONG"><span class="label descriptor">Japanese Kitchen &amp; Bar</span></div>
     <h1 class="titulo serif ap d4">Próxima<em>mente</em></h1>
-    <p class="frase ap d4">Algo se está preparando detrás del noren.<br>Sé de los primeros en cruzarlo.</p>
+    <p class="frase ap d4">Algo se está preparando detrás del noren.<span class="solo-desk"><br>Sé de los primeros en cruzarlo.</span></p>
     <div class="ap d5" style="width:100%;display:flex;flex-direction:column;align-items:center">
       <form id="lista" novalidate>
         <label class="sr" for="email">Tu email</label>
@@ -130,7 +141,7 @@ body.abierto .d4{transition-delay:2.2s}body.abierto .d5{transition-delay:2.5s}bo
 
   <div class="abajo ap d6">
     <p class="lema serif">Drink sake, <em>stay kong</em></p>
-    <span class="label">kongbarcelona.com</span>
+    <span class="label solo-desk">kongbarcelona.com</span>
   </div>
 </main>
 
