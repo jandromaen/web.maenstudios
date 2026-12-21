@@ -201,27 +201,23 @@ export const CONTENIDO: Contenido = {
   "mar-29": {
     "medios": [
       {
-        "url": "/pitch/donlay-calendario/diciembre/mar-29-1.webp",
+        "url": "/pitch/donlay-calendario/diciembre/mar-29-findeano-1.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/mar-29-2.webp",
+        "url": "/pitch/donlay-calendario/diciembre/mar-29-findeano-2.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/mar-29-3.webp",
+        "url": "/pitch/donlay-calendario/diciembre/mar-29-findeano-3.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/mar-29-4.webp",
+        "url": "/pitch/donlay-calendario/diciembre/mar-29-findeano-4.webp",
         "tipo": "imagen"
       },
       {
-        "url": "/pitch/donlay-calendario/diciembre/mar-29-5.webp",
-        "tipo": "imagen"
-      },
-      {
-        "url": "/pitch/donlay-calendario/diciembre/mar-29-6.webp",
+        "url": "/pitch/donlay-calendario/diciembre/mar-29-findeano-5.webp",
         "tipo": "imagen"
       }
     ]
