@@ -438,7 +438,7 @@ export const posts: Post[] = [
       "Qué mirar antes de contratar una agencia de contenido en Madrid: qué debe incluir la propuesta, qué precios son realistas, qué preguntas hacer y las señales de alarma.",
     category: "Guías",
     date: "2026-07-02",
-    updated: "2026-08-13",
+    updated: "2026-12-24",
     readingMinutes: 7,
     keywords: [
       "agencia de contenido Madrid",
@@ -448,10 +448,14 @@ export const posts: Post[] = [
     ],
     excerpt:
       "En Madrid hay cientos de agencias que prometen lo mismo. Estas son las preguntas que separan a las que producen de las que solo venden powerpoints.",
+    relatedLanding: {
+      href: "/agencia-de-contenido-madrid",
+      label: "Ver agencia de contenido en Madrid",
+    },
     content: [
       {
         type: "p",
-        text: "Buscar «agencia de contenido en Madrid» devuelve cientos de resultados que dicen casi lo mismo: creatividad, estrategia, resultados. El problema es que la propuesta solo se distingue cuando ya has firmado. Esta guía es lo que nosotros miraríamos si estuviéramos al otro lado de la mesa.",
+        text: "Buscar «agencia de contenido en Madrid» devuelve cientos de resultados que dicen casi lo mismo: creatividad, estrategia, resultados. El problema es que la propuesta solo se distingue cuando ya has firmado. La respuesta corta: la que conviene es la que produce con equipo propio (no solo subcontrata), te enseña piezas que gestiona ahora mismo y pone por escrito cuántas piezas entrega al mes, cuántas jornadas de rodaje incluye y quién aprueba antes de publicar. Esta guía es lo que nosotros miraríamos si estuviéramos al otro lado de la mesa.",
       },
       { type: "h2", text: "1. Que produzcan de verdad, no solo que planifiquen" },
       {
@@ -504,6 +508,24 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "Si quieres contrastar una propuesta que ya tienes sobre la mesa, escríbenos: te decimos con franqueza si el precio y el alcance tienen sentido, aunque acabes contratando a otros.",
+      },
+    ],
+    faq: [
+      {
+        q: "¿Qué diferencia hay entre una agencia que produce y una que subcontrata?",
+        a: "La que produce tiene equipo propio de rodaje y edición y responde por la pieza final. La que subcontrata añade un intermediario, lo que suele multiplicar los plazos y diluir quién es responsable si hay que repetir algo. Pregúntalo directamente antes de firmar: quién sostiene la cámara y quién monta.",
+      },
+      {
+        q: "¿Qué debería enseñarme la agencia antes de contratar?",
+        a: "Pide ver tres cuentas que esté gestionando ahora mismo, no un dosier de logos de campañas antiguas. Míralas en Instagram o TikTok: si publican con constancia, si mantienen una línea visual reconocible y si los primeros segundos enganchan, eso es lo que vas a recibir tú.",
+      },
+      {
+        q: "¿Cuánto cuesta una agencia de contenido en Madrid?",
+        a: "Madrid tiene precios algo por encima de la media española por coste de estructura y competencia por el talento. Un plan mensual serio con dirección creativa, jornada de rodaje y de 8 a 12 piezas editadas rara vez baja de la franja media del mercado; mucho volumen a precio de saldo suele significar plantillas o rodajes sin guion.",
+      },
+      {
+        q: "¿Tiene que estar la agencia en Madrid?",
+        a: "Si tu negocio necesita rodajes recurrentes —restauración, retail, servicios con local—, ayuda que esté en la ciudad: permite grabar el mismo día que surge una oportunidad y evita pagar desplazamientos en cada factura. Para una marca sin local físico, ese punto pesa menos.",
       },
     ],
   },
