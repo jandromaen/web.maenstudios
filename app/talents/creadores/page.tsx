@@ -1,7 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import SiteHeader from "../../components/SiteHeader";
-import SiteFooter from "../../components/SiteFooter";
 import { crearClienteServidor } from "../../lib/supabase/servidor";
 import { urlDeFoto, type Creador } from "../../lib/talents";
 import { createPageMetadata } from "../../seo-config";
@@ -38,7 +36,6 @@ export default async function CatalogoPage() {
 
   return (
     <>
-      <SiteHeader />
       <main>
         {/* Héroe corto a propósito: en un catálogo el producto son las caras,
             y antes había que bajar una pantalla entera para ver la primera.
@@ -51,8 +48,8 @@ export default async function CatalogoPage() {
             </Link>
             <h1 style={{ marginBottom: 12 }}>Creadores UGC</h1>
             <div className="hero-actions" style={{ marginTop: 18 }}>
-              <Link className="btn btn-primary" href="/talents/acceso">
-                Soy creador, quiero salir aquí
+              <Link className="btn btn-primary" href="/talents/inscripcion/creador">
+                Quiero salir aquí
               </Link>
               <span className="form-note" style={{ alignSelf: "center" }}>
                 {creadores.length === 1
@@ -68,7 +65,7 @@ export default async function CatalogoPage() {
             {creadores.length === 0 ? (
               <div className="empty-note">
                 Todavía no hay fichas publicadas. Si eres creador,{" "}
-                <Link href="/talents/acceso">monta la tuya</Link> y serás de los
+                <Link href="/talents/inscripcion/creador">monta la tuya</Link> y serás de los
                 primeros del catálogo.
               </div>
             ) : creadores.length <= 2 ? (
@@ -171,7 +168,6 @@ export default async function CatalogoPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
     </>
   );
 }

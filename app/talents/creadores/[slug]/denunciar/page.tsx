@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import SiteHeader from "../../../../components/SiteHeader";
-import SiteFooter from "../../../../components/SiteFooter";
 import FormularioDenuncia from "../../../../components/talents/FormularioDenuncia";
 import { crearClienteServidor } from "../../../../lib/supabase/servidor";
 import { createPageMetadata } from "../../../../seo-config";
@@ -33,7 +31,6 @@ export default async function DenunciarPage({
 
   return (
     <>
-      <SiteHeader />
       <main>
         <section className="page-hero">
           <div className="container container-narrow">
@@ -53,7 +50,6 @@ export default async function DenunciarPage({
           </div>
         </section>
       </main>
-      <SiteFooter />
     </>
   );
 }

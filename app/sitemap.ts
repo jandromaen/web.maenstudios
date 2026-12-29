@@ -46,6 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    ...["creador", "marca"].map((quien) => ({
+      url: `${SITE_URL}/talents/inscripcion/${quien}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     /* Páginas legales: prioridad baja, pero indexables. Ocultarlas no protege
        de nada; para surtir efecto tienen que estar accesibles. */
     ...["privacidad", "aviso-legal", "cookies"].map((ruta) => ({

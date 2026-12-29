@@ -1,8 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import SiteHeader from "../../../components/SiteHeader";
-import SiteFooter from "../../../components/SiteFooter";
 import { BreadcrumbJsonLd } from "../../../components/JsonLd";
 import { crearClienteServidor } from "../../../lib/supabase/servidor";
 import { urlDeFoto, type Creador, type Trabajo } from "../../../lib/talents";
@@ -94,7 +92,6 @@ export default async function FichaCreador({
 
   return (
     <>
-      <SiteHeader />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -131,7 +128,7 @@ export default async function FichaCreador({
                 ) : null}
                 <div className="hero-actions">
                   {/* Sin datos de contacto a la vista: lo coordina Maen. */}
-                  <Link className="btn btn-primary" href="/talents#contratar">
+                  <Link className="btn btn-primary" href="/talents/inscripcion/marca">
                     Quiero trabajar con {c.nombre}
                   </Link>
                 </div>
@@ -213,7 +210,6 @@ export default async function FichaCreador({
           </div>
         </section>
       </main>
-      <SiteFooter />
     </>
   );
 }

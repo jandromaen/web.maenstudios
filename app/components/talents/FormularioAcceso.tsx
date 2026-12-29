@@ -15,7 +15,7 @@ type Modo = "entrar" | "registro";
  * usuario, asi que quien es quien se deduce de en que tabla tiene fila, y eso
  * lo protege RLS.
  */
-export default function FormularioAcceso() {
+export default function FormularioAcceso({ modo, tipo = "creador" }: { modo: Modo; tipo?: Tipo }) {
   const router = useRouter();
   const params = useSearchParams();
   const volver = params.get("volver");
@@ -24,8 +24,6 @@ export default function FormularioAcceso() {
      en la pantalla de acceso sin explicación de por qué no ha entrado. */
   const errorDeVuelta = params.get("error");
 
-  const [tipo, setTipo] = useState<Tipo>(params.get("tipo") === "marca" ? "marca" : "creador");
-  const [modo, setModo] = useState<Modo>("registro");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -41,7 +39,8 @@ export default function FormularioAcceso() {
     /* El tipo y el destino viajan en la URL de vuelta porque durante el rodeo
        por Google se pierde todo el estado de esta pantalla. */
     const vuelta = new URL("/talents/auth/callback", window.location.origin);
-    vuelta.searchParams.set("tipo", tipo);
+    /* Al entrar no se sabe si es marca o creador: lo resuelve /talents/cuenta. */
+    if (modo === "registro") vuelta.searchParams.set("tipo", tipo);
     if (volver) vuelta.searchParams.set("volver", volver);
 
     const { error } = await crearCliente().auth.signInWithOAuth({
@@ -128,25 +127,6 @@ export default function FormularioAcceso() {
 
   return (
     <form className="form" onSubmit={enviar}>
-      <div className="section-cta section-cta--wrap" style={{ justifyContent: "flex-start", marginBottom: 8 }}>
-        <button
-          type="button"
-          className={`btn ${tipo === "creador" ? "btn-primary" : "btn-ghost"}`}
-          onClick={() => setTipo("creador")}
-          aria-pressed={tipo === "creador"}
-        >
-          Soy creador
-        </button>
-        <button
-          type="button"
-          className={`btn ${tipo === "marca" ? "btn-primary" : "btn-ghost"}`}
-          onClick={() => setTipo("marca")}
-          aria-pressed={tipo === "marca"}
-        >
-          Soy una marca
-        </button>
-      </div>
-
       <button
         type="button"
         className="btn btn-ghost"
@@ -163,9 +143,7 @@ export default function FormularioAcceso() {
         Continuar con Google
       </button>
 
-      <p className="form-note" style={{ textAlign: "center" }}>
-        o con tu correo
-      </p>
+      <p className="tl-separador">o con tu correo</p>
 
       <label>
         Correo electrónico
@@ -188,28 +166,15 @@ export default function FormularioAcceso() {
           minLength={8}
           autoComplete={modo === "entrar" ? "current-password" : "new-password"}
         />
-        <span className="form-note">Mínimo 8 caracteres.</span>
+        {modo === "registro" ? <span className="form-note">Mínimo 8 caracteres.</span> : null}
       </label>
 
       {error ? <p className="form-error">{error}</p> : null}
       {aviso ? <p className="form-status">{aviso}</p> : null}
 
-      <div className="hero-actions">
-        <button className="btn btn-primary" type="submit" disabled={enviando}>
-          {enviando ? "Un momento…" : modo === "entrar" ? "Entrar" : "Crear cuenta"}
-        </button>
-        <button
-          type="button"
-          className="btn btn-ghost"
-          onClick={() => {
-            setModo(modo === "entrar" ? "registro" : "entrar");
-            setError(null);
-            setAviso(null);
-          }}
-        >
-          {modo === "entrar" ? "No tengo cuenta" : "Ya tengo cuenta"}
-        </button>
-      </div>
+      <button className="btn btn-primary" type="submit" disabled={enviando}>
+        {enviando ? "Un momento…" : modo === "entrar" ? "Entrar" : "Crear cuenta"}
+      </button>
     </form>
   );
 }

@@ -17,6 +17,18 @@ export default function FichaMarca({ id, email, inicial }: { id: string; email: 
       const { error } = await crearCliente().from("marcas")
         .upsert({ id, email, empresa: t("empresa"), web: t("web"), telefono: t("telefono") });
       setMensaje(error ? "No se ha podido guardar. Prueba otra vez." : "Guardado.");
+      if (!error && !inicial) {
+        /* Marca nueva: avisa por correo y entra en el CRM como cualquier lead.
+           El origen no empieza por «talents» porque eso el CRM lo descarta. */
+        await fetch("/api/contacto", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nombre: t("empresa"), email, telefono: t("telefono"), origen: "marcas-talents",
+            comentarios: `Marca nueva en Maen Talents.\nInstagram o web: ${t("web") ?? "Sin indicar"}`,
+          }),
+        }).catch(() => {});
+      }
       if (!error) router.refresh();
     }}>
       <h2>{inicial ? "Datos de la marca" : "Empecemos por tu marca"}</h2>

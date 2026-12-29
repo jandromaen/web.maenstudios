@@ -1,0 +1,126 @@
+/* Maen Talents: blanco, una tipografia y sin adornos. Todo cuelga de .tl para
+   no tocar el resto de la web. */
+body:has(.tl) { background: #fff; }
+body:has(.tl) .theme-toggle { display: none; }
+
+.tl {
+  --bg: #fff; --bg-rgb: 255, 255, 255; --bg-soft: #f6f6f6; --panel: #fff;
+  --fg: #111; --muted: #6a6a6a; --line: #e8e8e8; --line-strong: #cfcfcf;
+  --font-heading: var(--font-sans);
+  min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--bg); color: var(--fg);
+}
+.tl main { flex: 1; width: 100%; }
+.tl h1, .tl h2, .tl h3 { font-weight: 500; letter-spacing: -0.035em; line-height: 1.1; text-transform: none; text-wrap: balance; }
+.tl a:focus-visible, .tl button:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+.tl-cabecera, .tl-pie { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 0 var(--pad); }
+.tl-cabecera { height: 68px; }
+.tl-marca { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.03em; }
+.tl-cabecera nav, .tl-pie span { display: flex; gap: 22px; }
+.tl-cabecera nav { font-size: 0.92rem; }
+.tl-pie { flex-wrap: wrap; padding-block: 28px; font-size: 0.82rem; color: var(--muted); }
+
+/* Portada: dos puertas y nada mas */
+.tl-puertas { display: grid; min-height: calc(100svh - 68px); }
+.tl-puerta { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: clamp(28px, 4vw, 56px) var(--pad); border-top: 1px solid var(--line); transition: background 0.25s ease; }
+.tl-puerta:hover { background: var(--bg-soft); }
+.tl-puerta--marca, .tl-puerta--marca:hover { background: #111; color: #fff; }
+.tl-puerta h2 { font-size: clamp(2.5rem, 6vw, 5.2rem); letter-spacing: -0.055em; line-height: 0.98; }
+.tl-puerta p { margin-top: 16px; max-width: 24rem; font-size: 1.05rem; color: var(--muted); }
+.tl-puerta--marca p { color: #b5b5b5; }
+.tl-ir { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; padding: 16px 26px; border-radius: 999px; background: #111; color: #fff; font-weight: 500; }
+.tl-puerta--marca .tl-ir { background: #fff; color: #111; }
+.tl-ir::after { content: "→"; transition: transform 0.2s ease; }
+.tl-puerta:hover .tl-ir::after { transform: translateX(4px); }
+@media (min-width: 800px) { .tl-puertas { grid-template-columns: 1fr 1fr; } .tl-puerta { padding-inline: clamp(28px, 4vw, 56px); } }
+@media (max-width: 799px) { .tl-puerta { gap: 32px; } }
+
+.tl-seccion { max-width: 1080px; margin: 0 auto; padding: clamp(72px, 11vw, 136px) var(--pad) 0; }
+.tl-seccion:last-child { padding-bottom: clamp(72px, 11vw, 136px); }
+.tl-seccion > h1, .tl-seccion > h2 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); max-width: 22ch; }
+.tl-seccion > p { margin-top: 14px; color: var(--muted); max-width: 34rem; }
+.tl-dos { display: grid; gap: 48px; margin-top: 48px; }
+@media (min-width: 800px) { .tl-dos { grid-template-columns: 1fr 1fr; gap: 72px; } }
+.tl-dos h3 { font-size: 1.05rem; margin-bottom: 10px; }
+.tl-dos li { padding: 16px 0; border-top: 1px solid var(--line); color: var(--muted); }
+
+.tl-planes { margin-top: 40px; border-bottom: 1px solid var(--line); }
+.tl-planes li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 20px; padding: 24px 0; border-top: 1px solid var(--line); }
+.tl-planes strong { font-size: clamp(1.15rem, 2.4vw, 1.6rem); font-weight: 500; letter-spacing: -0.03em; }
+.tl-planes strong + strong { text-align: right; }
+.tl-planes span { color: var(--muted); font-size: 0.92rem; }
+.tl-planes span + span { text-align: right; }
+
+.tl-faq { margin-top: 32px; border-bottom: 1px solid var(--line); }
+.tl-faq details { border-top: 1px solid var(--line); }
+.tl-faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 20px 0; cursor: pointer; list-style: none; font-weight: 500; }
+.tl-faq summary::-webkit-details-marker { display: none; }
+.tl-faq summary::after { content: "+"; color: var(--muted); }
+.tl-faq details[open] summary::after { content: "–"; }
+.tl-faq details p { padding: 0 40px 24px 0; color: var(--muted); max-width: 40rem; }
+
+/* Inscripcion y acceso */
+.tl-alta { max-width: 400px; margin: 0 auto; padding: clamp(40px, 8vh, 96px) 20px 80px; }
+.tl-alta h1 { font-size: clamp(1.9rem, 5vw, 2.4rem); }
+.tl-alta > p { margin-top: 10px; color: var(--muted); }
+.tl-alta .form { margin-top: 32px; }
+.tl-alta .tl-otro { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 0.92rem; }
+.tl-otro a { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.tl-separador { display: flex; align-items: center; gap: 14px; color: var(--muted); font-size: 0.85rem; }
+.tl-separador::before, .tl-separador::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* Botones y campos */
+.tl .btn { min-height: 48px; padding: 12px 22px; font-size: 0.95rem; font-weight: 500; letter-spacing: -0.01em; text-transform: none; }
+.tl .btn-ghost { border-color: var(--line-strong); }
+.tl .btn[disabled] { opacity: 0.5; cursor: default; }
+.tl .form { gap: 18px; }
+.tl .form > .btn { width: 100%; }
+.tl .form-row { gap: 18px; }
+.tl .form label { gap: 7px; font-size: 0.88rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--fg); }
+.tl .form input, .tl .form select, .tl .form textarea { padding: 13px 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; font-size: 1rem; font-weight: 400; }
+.tl .form input:focus, .tl .form select:focus, .tl .form textarea:focus { border-color: var(--fg); }
+.tl .form textarea { min-height: 104px; }
+.tl .form input::placeholder, .tl .form textarea::placeholder { color: #8a8a8a; }
+
+/* Cuentas: lineas en vez de tarjetas */
+.tl .cuenta { min-height: 0; padding: 20px 0 96px; }
+.tl .cuenta .container-narrow { max-width: 680px; }
+.tl .cuenta h1 { font-size: clamp(1.9rem, 5vw, 2.5rem); }
+.tl .cuenta-nav { gap: 22px; margin-bottom: 44px; border-bottom: 1px solid var(--line); }
+.tl .cuenta-nav a, .tl .cuenta-nav button { padding: 13px 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; font-size: 0.92rem; font-weight: 500; }
+.tl .cuenta-nav a[aria-current] { background: none; color: var(--fg); border-color: var(--fg); }
+.tl .cuenta-lista { gap: 0; margin: 28px 0; }
+.tl .cuenta-seccion { margin-top: 56px; font-size: 1.25rem; }
+.tl .oferta, .tl .candidato { padding: 28px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+.tl .oferta h2 { font-size: 1.35rem; }
+.tl .cuenta-caja { padding: 0; margin-top: 32px; border: 0; background: none; }
+.tl .cuenta-lista + .cuenta-caja { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); border-radius: 0; }
+.tl .cuenta-caja h2 { font-size: 1.25rem; }
+.tl .tag-pill { padding: 5px 11px; border: 0; border-radius: 999px; background: #f2f2f2; color: var(--fg); font-size: 0.78rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.tl .oferta--elegida .tag-pill { background: var(--accent); }
+.tl .plazas-barra { height: 3px; }
+.tl .plazas-barra span { background: var(--fg); }
+.tl .plazas strong { font-weight: 500; }
+.tl .oferta-datos dd { font-weight: 500; }
+.tl .cuenta-sectores button { border-color: var(--line-strong); }
+.tl .estrellas button.activa { color: #111; }
+.tl .aviso-incidencia { border: 0; border-radius: 12px; background: #fdf1f1; }
+.tl .aviso-incidencia strong, .tl .reputacion strong { color: #a3262a; font-weight: 500; }
+.tl [class*="halo"], .tl .page-hero::before, .tl .case-hero::before { display: none !important; }
+.tl .cuenta h1 + .back-link { display: inline-block; margin-top: 10px; }
+.tl .back-link { font-size: 0.9rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
+
+/* Catalogo y ficha publica, heredados de la web de la agencia */
+.tl .page-hero, .tl .case-hero { padding-top: 36px; }
+.tl .page-hero h1, .tl .case-hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+.tl .page-hero::after { display: none; }
+.tl .index-label, .tl .eyebrow, .tl .creador-info .donde, .tl .case-facts dt, .tl .client-row .tagline, .tl .client-row .go { letter-spacing: 0; text-transform: none; font-weight: 400; }
+.tl .creador-info .nombre { font-weight: 500; letter-spacing: -0.02em; text-transform: none; }
+
+@media (max-width: 600px) {
+  .tl .cuenta-nav { gap: 18px; }
+  .tl .cuenta-nav a, .tl .cuenta-nav button { padding: 13px 0; font-size: 0.88rem; }
+  .tl-cabecera { height: 60px; }
+  .tl-cabecera nav { gap: 16px; font-size: 0.88rem; }
+}

@@ -1,5 +1,3 @@
-import SiteFooter from "../SiteFooter";
-import SiteHeader from "../SiteHeader";
 import type { Rol } from "../../lib/cuenta";
 import NavCuenta from "./NavCuenta";
 
@@ -9,7 +7,6 @@ export default function Cuenta({
 }: { rol: Rol; titulo: string; texto?: string; children: React.ReactNode }) {
   return (
     <>
-      <SiteHeader />
       <main className="cuenta">
         <div className="container container-narrow">
           <NavCuenta rol={rol} />
@@ -18,7 +15,6 @@ export default function Cuenta({
           {children}
         </div>
       </main>
-      <SiteFooter />
     </>
   );
 }

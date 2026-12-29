@@ -1,7 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import SiteHeader from "../../../components/SiteHeader";
-import SiteFooter from "../../../components/SiteFooter";
 import RecogerSesion from "../../../components/talents/RecogerSesion";
 import { createPageMetadata } from "../../../seo-config";
 
@@ -15,7 +13,6 @@ export const metadata: Metadata = createPageMetadata({
 export default function ConfirmadoPage() {
   return (
     <>
-      <SiteHeader />
       <main>
         {/* Se guarda el fragmento ANTES de que React arranque.
             Next hace una navegacion de cliente al hidratar y se lleva por
@@ -39,7 +36,6 @@ export default function ConfirmadoPage() {
           </div>
         </section>
       </main>
-      <SiteFooter />
     </>
   );
 }
