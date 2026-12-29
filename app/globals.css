@@ -5707,3 +5707,12 @@ body:has(.cookie-banner) .theme-toggle {
   .candidato .oferta-cabecera { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
   .cuenta-acciones .btn { flex: 1 1 auto; justify-content: center; }
 }
+.reputacion { font-size: 0.85rem; color: var(--fg); }
+.reputacion strong { color: var(--accent); }
+.valoraciones { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.valoraciones .form { margin-top: 0; }
+.estrellas { display: flex; gap: 2px; }
+.estrellas button { width: 46px; height: 46px; border: 0; background: transparent; color: var(--line-strong); font-size: 1.9rem; line-height: 1; cursor: pointer; }
+.estrellas button.activa { color: var(--fg); }
+.aviso-incidencia { margin-top: 14px; padding: 16px; border: 1px solid var(--accent); border-radius: 14px; line-height: 1.55; }
+.aviso-incidencia p { margin: 8px 0; }

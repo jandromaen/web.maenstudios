@@ -7,6 +7,7 @@ import NuevaOferta from "../../components/talents/NuevaOferta";
 import { Plazas } from "../../components/talents/TarjetaOferta";
 import { cuentaActual } from "../../lib/cuenta";
 import { ESTADO_OFERTA, compacto, type Oferta } from "../../lib/ofertas";
+import { nombreIncidencia, type Valoracion } from "../../lib/valoraciones";
 import { createPageMetadata } from "../../seo-config";
 
 export const metadata: Metadata = createPageMetadata({
@@ -20,25 +21,62 @@ type Pendiente = {
   creador_trabajos: { url: string }[]; creador_contacto: { email: string; telefono: string | null } | null;
 };
 
+type Incidencia = Valoracion & {
+  creador_id: string;
+  creadores: { nombre: string; apellido: string | null } | null;
+  candidaturas: { anuncios: { titulo: string; marca_nombre: string | null } | null } | null;
+};
+
 export default async function EquipoPage() {
   const cuenta = await cuentaActual();
   if (!cuenta) redirect("/talents/acceso?volver=/talents/equipo");
   if (cuenta.rol !== "equipo") notFound();
   const { supabase } = cuenta;
 
-  const [{ data: fichas }, { data: ofertas }, { data: marcas }] = await Promise.all([
+  const [{ data: fichas }, { data: ofertas }, { data: marcas }, { data: avisos }] = await Promise.all([
     supabase.from("creadores")
       .select("id, slug, nombre, apellido, ciudad, bio, instagram, tiktok, seguidores, acepta, creador_trabajos(url), creador_contacto(email, telefono)")
       .eq("publicado", true).is("aprobado_en", null).is("retirado_en", null).order("created_at"),
     supabase.from("anuncios").select("*, candidaturas(estado)").neq("estado", "cerrado").order("created_at", { ascending: false }),
     supabase.from("marcas").select("id, empresa").order("empresa"),
+    supabase.from("valoraciones").select("*, creadores(nombre, apellido), candidaturas(anuncios(titulo, marca_nombre))")
+      .eq("estado", "pendiente").order("created_at"),
   ]);
+  const incidencias = (avisos ?? []) as unknown as Incidencia[];
   const pendientes = (fichas ?? []) as unknown as Pendiente[];
   const lista = (ofertas ?? []) as (Oferta & { candidaturas: { estado: string }[] })[];
 
   return (
     <Cuenta rol="equipo" titulo="Gestión">
       <NuevaOferta equipo marcas={marcas ?? []} />
+
+      {incidencias.length ? (
+        <>
+          <h2 className="cuenta-seccion">Incidencias por revisar ({incidencias.length})</h2>
+          <div className="cuenta-lista">
+            {incidencias.map((v) => {
+              const creador = `${v.creadores?.nombre ?? "Creador"} ${v.creadores?.apellido ?? ""}`.trim();
+              const marca = v.candidaturas?.anuncios?.marca_nombre ?? "Marca";
+              return (
+                <article className="oferta oferta--elegida" key={v.id}>
+                  <div className="oferta-cabecera">
+                    <span>{v.autor === "marca" ? `${marca} avisa sobre ${creador}` : `${creador} avisa sobre ${marca}`}</span>
+                    <span className="tag-pill">{v.estrellas} de 5</span>
+                  </div>
+                  <h2>{nombreIncidencia(v.incidencia ?? "", v.autor)}</h2>
+                  <p>{v.comentario}</p>
+                  <p>{v.respuesta ? `Responde: ${v.respuesta}` : "La otra parte todavía no ha respondido."}</p>
+                  <p className="form-note">{v.candidaturas?.anuncios?.titulo}</p>
+                  <Acciones tabla="valoraciones" id={v.id} acciones={[
+                    { texto: "Confirmar", cambio: { estado: "valida" }, principal: true },
+                    { texto: "No es cierta", cambio: { estado: "anulada" } },
+                  ]} />
+                </article>
+              );
+            })}
+          </div>
+        </>
+      ) : null}
 
       <h2 className="cuenta-seccion">Ofertas activas</h2>
       <div className="cuenta-lista">

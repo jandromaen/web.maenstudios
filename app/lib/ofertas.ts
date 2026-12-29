@@ -2,7 +2,7 @@
 
 export type EstadoCandidatura =
   | "enviada" | "preseleccionada" | "aceptada" | "publicada"
-  | "verificada" | "descartada" | "rechazada" | "retirada";
+  | "verificada" | "incumplida" | "descartada" | "rechazada" | "retirada";
 
 export type Oferta = {
   id: string;
@@ -32,6 +32,7 @@ export const ESTADO_CREADOR: Record<EstadoCandidatura, string> = {
   aceptada: "¡Te han elegido!",
   publicada: "Pendiente de comprobar",
   verificada: "Completada",
+  incumplida: "No completada",
   descartada: "Esta vez no",
   rechazada: "Esta vez no",
   retirada: "Retirada",
@@ -43,6 +44,7 @@ export const ESTADO_GESTION: Record<EstadoCandidatura, string> = {
   aceptada: "Elegido",
   publicada: "Publicado",
   verificada: "Comprobado",
+  incumplida: "No cumplió",
   descartada: "Descartado",
   rechazada: "No elegido",
   retirada: "Se ha retirado",

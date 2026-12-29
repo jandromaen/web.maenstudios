@@ -34,16 +34,19 @@ grant execute on function es_equipo() to authenticated;
 -- ─────────────────────────────────────────────────────────────────────
 -- Creadores: aprobacion y condiciones
 -- ─────────────────────────────────────────────────────────────────────
-alter table creadores
-  add column if not exists aprobado_en timestamptz,
-  add column if not exists acepta text not null default 'ambas';
+/* Los que ya estaban publicados se quedan como estaban. Va atado a la creacion
+   de la columna para que repetir este archivo no apruebe a los pendientes. */
+do $$ begin
+  if not exists (select 1 from information_schema.columns
+      where table_schema = 'public' and table_name = 'creadores' and column_name = 'aprobado_en') then
+    alter table public.creadores add column aprobado_en timestamptz;
+    update public.creadores set aprobado_en = now() where publicado and retirado_en is null;
+  end if;
+end $$;
+alter table creadores add column if not exists acepta text not null default 'ambas';
 alter table creadores drop constraint if exists creadores_acepta_check;
 alter table creadores add constraint creadores_acepta_check
   check (acepta in ('intercambio', 'tarifa', 'ambas'));
-
-/* Los que ya estaban publicados se quedan como estaban. */
-update creadores set aprobado_en = now()
-  where publicado and retirado_en is null and aprobado_en is null;
 
 /* El contacto va aparte: «creadores» es de lectura publica, y un telefono ahi
    acabaria en manos de cualquiera. */
@@ -230,7 +233,7 @@ update candidaturas set estado = 'enviada' where estado = 'vista';
 /* «descartada» la pone Maen y la marca no la ve; «rechazada» la pone la marca. */
 alter table candidaturas add constraint candidaturas_estado_check
   check (estado in ('enviada', 'preseleccionada', 'aceptada', 'publicada',
-                    'verificada', 'descartada', 'rechazada', 'retirada'));
+                    'verificada', 'incumplida', 'descartada', 'rechazada', 'retirada'));
 
 create or replace function candidaturas_protege() returns trigger
 language plpgsql security invoker set search_path = ''
@@ -314,7 +317,7 @@ drop policy if exists "candidaturas_marca_lee" on candidaturas;
 create policy "candidaturas_marca_lee" on candidaturas
   for select to authenticated
   using (
-    estado in ('preseleccionada', 'aceptada', 'publicada', 'verificada', 'rechazada')
+    estado in ('preseleccionada', 'aceptada', 'publicada', 'verificada', 'incumplida', 'rechazada')
     and exists (select 1 from public.anuncios a
       where a.id = candidaturas.anuncio_id and a.marca_id = (select auth.uid())));
 
@@ -325,6 +328,152 @@ drop policy if exists "candidaturas_equipo_edita" on candidaturas;
 create policy "candidaturas_equipo_edita" on candidaturas
   for update to authenticated
   using ((select public.es_equipo())) with check ((select public.es_equipo()));
+
+-- ─────────────────────────────────────────────────────────────────────
+-- Valoraciones e incidencias
+-- ─────────────────────────────────────────────────────────────────────
+/* Cada parte valora a la otra una vez por colaboracion. Una valoracion con
+   incidencia (planton, oferta que no era lo prometido) no cuenta hasta que
+   Maen la revisa: es una acusacion, y la otra parte tiene derecho a responder
+   antes de que le pese. */
+create table if not exists valoraciones (
+  id uuid primary key default gen_random_uuid(),
+  candidatura_id uuid not null references candidaturas (id) on delete cascade,
+  autor text not null check (autor in ('marca', 'creador')),
+  creador_id uuid not null references creadores (id) on delete cascade,
+  /* El id de la marca o, si no tiene cuenta, su nombre en minusculas. */
+  marca_clave text not null,
+  estrellas integer not null check (estrellas between 1 and 5),
+  incidencia text check (incidencia in ('no_se_presento', 'cancelo_tarde', 'no_publico',
+                                        'oferta_incumplida', 'mal_trato', 'otra')),
+  comentario text check (char_length(comentario) <= 1000),
+  respuesta text check (char_length(respuesta) <= 1000),
+  estado text not null default 'pendiente' check (estado in ('pendiente', 'valida', 'anulada')),
+  created_at timestamptz not null default now(),
+  unique (candidatura_id, autor),
+  /* Acusar exige contar que paso. */
+  check (incidencia is null or char_length(trim(comentario)) >= 10)
+);
+create index if not exists valoraciones_creador_idx on valoraciones (creador_id);
+create index if not exists valoraciones_marca_idx on valoraciones (marca_clave);
+alter table valoraciones enable row level security;
+revoke all on valoraciones from anon, authenticated;
+grant select, insert, update on valoraciones to authenticated;
+
+/* Solo totales, y aparte: «creadores» es publica y esto no debe serlo. */
+create table if not exists reputacion (
+  tipo text not null check (tipo in ('creador', 'marca')),
+  clave text not null,
+  media numeric(2,1),
+  total integer not null default 0,
+  incidencias integer not null default 0,
+  primary key (tipo, clave)
+);
+alter table reputacion enable row level security;
+revoke all on reputacion from anon, authenticated;
+grant select on reputacion to authenticated;
+
+create or replace function valoraciones_protege() returns trigger
+language plpgsql security invoker set search_path = ''
+as $$
+declare
+  yo uuid := (select auth.uid());
+  equipo boolean;
+  c record;
+  nueva_respuesta text := new.respuesta;
+  nuevo_estado text := new.estado;
+begin
+  if current_user not in ('anon', 'authenticated') then return new; end if;
+  equipo := public.es_equipo();
+
+  if tg_op = 'INSERT' then
+    /* RLS manda tambien aqui: quien no ve la candidatura no puede valorarla. */
+    select k.creador_id, k.estado, a.marca_id, a.marca_nombre into c
+      from public.candidaturas k join public.anuncios a on a.id = k.anuncio_id
+      where k.id = new.candidatura_id;
+    if c is null or c.estado not in ('aceptada', 'publicada', 'verificada', 'incumplida') then
+      raise exception 'Solo se valoran colaboraciones acordadas.' using errcode = '42501';
+    end if;
+    if not ((new.autor = 'creador' and c.creador_id = yo)
+         or (new.autor = 'marca' and (c.marca_id = yo or (equipo and c.marca_id is null)))) then
+      raise exception 'No puedes valorar en nombre de otro.' using errcode = '42501';
+    end if;
+    new.creador_id := c.creador_id;
+    new.marca_clave := coalesce(c.marca_id::text, lower(trim(c.marca_nombre)));
+    new.respuesta := null;
+    new.estado := case when new.incidencia is null then 'valida' else 'pendiente' end;
+    return new;
+  end if;
+
+  new := old;
+  if equipo then
+    new.estado := nuevo_estado;
+  elsif old.respuesta is null
+    and ((old.autor = 'marca' and old.creador_id = yo)
+      or (old.autor = 'creador' and old.marca_clave = yo::text)) then
+    new.respuesta := nueva_respuesta;
+  else
+    raise exception 'Ese cambio no esta permitido.' using errcode = '42501';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists valoraciones_protege on valoraciones;
+create trigger valoraciones_protege before insert or update on valoraciones
+  for each row execute function valoraciones_protege();
+
+create or replace function valoraciones_suma() returns trigger
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  t text := case when new.autor = 'marca' then 'creador' else 'marca' end;
+  k text := case when new.autor = 'marca' then new.creador_id::text else new.marca_clave end;
+begin
+  insert into public.reputacion (tipo, clave, media, total, incidencias)
+    select t, k, round(avg(v.estrellas), 1), count(*), count(v.incidencia)
+      from public.valoraciones v
+      where v.estado = 'valida' and v.autor = new.autor
+        and (case when new.autor = 'marca' then v.creador_id::text else v.marca_clave end) = k
+  on conflict (tipo, clave) do update
+    set media = excluded.media, total = excluded.total, incidencias = excluded.incidencias;
+  return null;
+end;
+$$;
+revoke all on function valoraciones_suma() from public, anon, authenticated;
+drop trigger if exists valoraciones_suma on valoraciones;
+create trigger valoraciones_suma after insert or update on valoraciones
+  for each row execute function valoraciones_suma();
+
+/* La leen quien la escribe, a quien le afecta y Maen. */
+drop policy if exists "valoraciones_partes" on valoraciones;
+create policy "valoraciones_partes" on valoraciones
+  for select to authenticated
+  using (creador_id = (select auth.uid()) or marca_clave = (select auth.uid())::text
+         or (select public.es_equipo()));
+drop policy if exists "valoraciones_crea" on valoraciones;
+create policy "valoraciones_crea" on valoraciones
+  for insert to authenticated
+  with check (creador_id = (select auth.uid()) or marca_clave = (select auth.uid())::text
+              or (select public.es_equipo()));
+drop policy if exists "valoraciones_actualiza" on valoraciones;
+create policy "valoraciones_actualiza" on valoraciones
+  for update to authenticated
+  using (creador_id = (select auth.uid()) or marca_clave = (select auth.uid())::text
+         or (select public.es_equipo()))
+  with check (true);
+
+/* Del creador: el mismo, Maen y las marcas a las que se le ha propuesto (las
+   candidaturas que cada uno ve ya las recorta RLS). De la marca: los creadores
+   aprobados, que son quienes deciden si apuntarse. */
+drop policy if exists "reputacion_lee" on reputacion;
+create policy "reputacion_lee" on reputacion
+  for select to authenticated
+  using (
+    clave = (select auth.uid())::text
+    or (select public.es_equipo())
+    or (tipo = 'marca' and (select public.creador_aprobado()))
+    or (tipo = 'creador' and exists (
+      select 1 from public.candidaturas c where c.creador_id::text = reputacion.clave)));
 
 -- ─────────────────────────────────────────────────────────────────────
 -- Quien es del equipo

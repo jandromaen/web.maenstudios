@@ -1,10 +1,13 @@
 import Link from "next/link";
 import { ESTADO_GESTION, compacto, type EstadoCandidatura } from "../../lib/ofertas";
 import { urlDeFoto } from "../../lib/talents";
+import type { Reputacion as Rep, Valoracion } from "../../lib/valoraciones";
+import { VALORABLES } from "../../lib/valoraciones";
 import Acciones, { type Accion } from "./Acciones";
+import Valoraciones, { Reputacion } from "./Valoraciones";
 
 export type Candidatura = {
-  id: string; mensaje: string | null; estado: EstadoCandidatura; enlace_publicado: string | null;
+  id: string; creador_id: string; valoraciones: Valoracion[]; mensaje: string | null; estado: EstadoCandidatura; enlace_publicado: string | null;
   creadores: {
     slug: string; nombre: string; apellido: string | null; ciudad: string; foto: string | null;
     seguidores: number | null; instagram: string | null;
@@ -12,7 +15,9 @@ export type Candidatura = {
   } | null;
 };
 
-export default function TarjetaCandidato({ c, acciones, paraMarca = false }: { c: Candidatura; acciones: Accion[]; paraMarca?: boolean }) {
+export default function TarjetaCandidato({ c, acciones, paraMarca = false, valora = false, reputacion }: {
+  c: Candidatura; acciones: Accion[]; paraMarca?: boolean; valora?: boolean; reputacion?: Rep;
+}) {
   const k = c.creadores;
   const foto = urlDeFoto(k?.foto ?? null);
   return (
@@ -29,6 +34,7 @@ export default function TarjetaCandidato({ c, acciones, paraMarca = false }: { c
         <p className="form-note">
           {[k?.ciudad, k?.seguidores ? `${compacto(k.seguidores)} seguidores` : null, k?.instagram ? `@${k.instagram}` : null].filter(Boolean).join(" · ")}
         </p>
+        <Reputacion r={reputacion} />
         {k?.creador_contacto ? (
           <p className="form-note">{[k.creador_contacto.email, k.creador_contacto.telefono].filter(Boolean).join(" · ")}</p>
         ) : null}
@@ -38,6 +44,8 @@ export default function TarjetaCandidato({ c, acciones, paraMarca = false }: { c
           {c.enlace_publicado ? <a href={c.enlace_publicado} target="_blank" rel="noreferrer">Ver publicación</a> : null}
         </p>
         {acciones.length ? <Acciones tabla="candidaturas" id={c.id} acciones={acciones} /> : null}
+        {valora && VALORABLES.includes(c.estado)
+          ? <Valoraciones candidaturaId={c.id} autor="marca" lista={c.valoraciones} aQuien={k?.nombre ?? "creador"} /> : null}
       </div>
     </article>
   );

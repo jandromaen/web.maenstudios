@@ -14,7 +14,7 @@ export type Accion = { texto: string; cambio: Record<string, unknown>; principal
  */
 export default function Acciones({
   tabla, id, acciones,
-}: { tabla: "candidaturas" | "anuncios" | "creadores"; id: string; acciones: Accion[] }) {
+}: { tabla: "candidaturas" | "anuncios" | "creadores" | "valoraciones"; id: string; acciones: Accion[] }) {
   const router = useRouter();
   const [ocupado, setOcupado] = useState(false);
   const [error, setError] = useState("");

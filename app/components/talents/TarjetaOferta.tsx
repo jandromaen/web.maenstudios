@@ -1,5 +1,7 @@
 import type { Oferta } from "../../lib/ofertas";
 import { compacto, fecha } from "../../lib/ofertas";
+import type { Reputacion as Rep } from "../../lib/valoraciones";
+import { Reputacion } from "./Valoraciones";
 
 export function Plazas({ total, cubiertas }: { total: number; cubiertas: number }) {
   const libres = Math.max(total - cubiertas, 0);
@@ -13,13 +15,14 @@ export function Plazas({ total, cubiertas }: { total: number; cubiertas: number 
   );
 }
 
-export default function TarjetaOferta({ o, children }: { o: Oferta; children?: React.ReactNode }) {
+export default function TarjetaOferta({ o, reputacion, children }: { o: Oferta; reputacion?: Rep; children?: React.ReactNode }) {
   return (
     <article className="oferta">
       <div className="oferta-cabecera">
         <span>{o.marca_nombre ?? "Marca"}{o.ciudad ? ` · ${o.ciudad}` : ""}</span>
         <span className="tag-pill">{o.tipo === "pagada" ? "Pagada" : "Intercambio"}</span>
       </div>
+      <Reputacion r={reputacion} />
       <h2>{o.titulo}</h2>
       <p>{o.descripcion}</p>
       <dl className="oferta-datos">

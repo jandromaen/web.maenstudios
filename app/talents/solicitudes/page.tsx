@@ -6,6 +6,8 @@ import Cuenta from "../../components/talents/Cuenta";
 import EnviarPublicacion from "../../components/talents/EnviarPublicacion";
 import { cuentaActual } from "../../lib/cuenta";
 import { ESTADO_CREADOR, fecha, type EstadoCandidatura, type Oferta } from "../../lib/ofertas";
+import Valoraciones from "../../components/talents/Valoraciones";
+import { VALORABLES, type Valoracion } from "../../lib/valoraciones";
 import { createPageMetadata } from "../../seo-config";
 
 export const metadata: Metadata = createPageMetadata({
@@ -15,7 +17,7 @@ export const metadata: Metadata = createPageMetadata({
 export const dynamic = "force-dynamic";
 
 type Fila = {
-  id: string; estado: EstadoCandidatura; created_at: string; enlace_publicado: string | null;
+  id: string; valoraciones: Valoracion[]; estado: EstadoCandidatura; created_at: string; enlace_publicado: string | null;
   anuncios: Pick<Oferta, "titulo" | "marca_nombre" | "ofrece" | "pide" | "plazo"> | null;
 };
 
@@ -25,7 +27,7 @@ export default async function SolicitudesPage() {
   if (cuenta.rol !== "creador") redirect("/talents/cuenta");
 
   const { data } = await cuenta.supabase.from("candidaturas")
-    .select("id, estado, created_at, enlace_publicado, anuncios(titulo, marca_nombre, ofrece, pide, plazo)")
+    .select("id, valoraciones(*), estado, created_at, enlace_publicado, anuncios(titulo, marca_nombre, ofrece, pide, plazo)")
     .eq("creador_id", cuenta.usuario.id).order("created_at", { ascending: false });
   const lista = (data ?? []) as unknown as Fila[];
 
@@ -54,6 +56,9 @@ export default async function SolicitudesPage() {
               {s.enlace_publicado ? <p><a href={s.enlace_publicado} target="_blank" rel="noreferrer">Ver mi publicación</a></p> : null}
               {s.estado === "enviada" || s.estado === "preseleccionada"
                 ? <Acciones tabla="candidaturas" id={s.id} acciones={[{ texto: "Retirarme", cambio: { estado: "retirada" } }]} />
+                : null}
+              {VALORABLES.includes(s.estado)
+                ? <Valoraciones candidaturaId={s.id} autor="creador" lista={s.valoraciones} aQuien={s.anuncios?.marca_nombre ?? "la marca"} />
                 : null}
             </article>
           ))}
