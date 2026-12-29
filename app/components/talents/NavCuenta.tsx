@@ -6,8 +6,8 @@ import type { Rol } from "../../lib/cuenta";
 import { crearCliente } from "../../lib/supabase/cliente";
 
 const MENU: Record<Rol, [string, string][]> = {
-  creador: [["Ofertas", "/talents/anuncios"], ["Mis solicitudes", "/talents/solicitudes"], ["Mi ficha", "/talents/panel"]],
-  marca: [["Mis ofertas", "/talents/marca"], ["Creadores", "/talents/creadores"]],
+  creador: [["Ofertas", "/talents/anuncios"], ["Mis solicitudes", "/talents/solicitudes"], ["Valoraciones", "/talents/valoraciones"], ["Mi ficha", "/talents/panel"]],
+  marca: [["Mis ofertas", "/talents/marca"], ["Valoraciones", "/talents/valoraciones"], ["Creadores", "/talents/creadores"]],
   equipo: [["Gestión", "/talents/equipo"], ["Catálogo", "/talents/creadores"]],
 };
 

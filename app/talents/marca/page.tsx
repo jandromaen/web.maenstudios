@@ -48,7 +48,7 @@ export default async function MarcaPage() {
               {o.estado !== "en_revision" ? (
                 <div className="cuenta-acciones">
                   <Link className={`btn ${porDecidir ? "btn-primary" : "btn-ghost"}`} href={`/talents/marca/${o.id}`}>
-                    {porDecidir ? `Elegir entre ${porDecidir} ${porDecidir === 1 ? "creador" : "creadores"}` : "Ver creadores"}
+                    {porDecidir ? (porDecidir === 1 ? "1 creador por decidir" : `Elegir entre ${porDecidir} creadores`) : "Ver creadores"}
                   </Link>
                 </div>
               ) : null}

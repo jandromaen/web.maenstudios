@@ -31,6 +31,8 @@ export default async function CatalogoPage() {
   const { data } = await supabase
     .from("creadores")
     .select("id,slug,nombre,apellido,ciudad,bio,foto,sectores,seguidores")
+    /* Maen ve tambien las fichas a medias, y aqui no pintan nada. */
+    .eq("publicado", true)
     .order("created_at", { ascending: false });
 
   const creadores = (data ?? []) as Creador[];

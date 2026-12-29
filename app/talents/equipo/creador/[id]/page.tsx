@@ -16,7 +16,7 @@ export default async function PortfolioEquipo({ params }: { params: Promise<{ id
   const { id } = await params;
   const cuenta = await cuentaActual();
   if (!cuenta) redirect("/talents/acceso?volver=/talents/equipo");
-  if (cuenta.rol !== "equipo") notFound();
+  if (!cuenta.esEquipo) notFound();
   const [{ data: c }, { data }] = await Promise.all([
     cuenta.supabase.from("creadores").select("nombre, apellido, slug").eq("id", id).maybeSingle(),
     cuenta.supabase.from("creador_trabajos").select("*").eq("creador_id", id).order("orden"),

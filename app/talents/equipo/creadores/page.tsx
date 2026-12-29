@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export default async function CreadoresEquipo() {
   const cuenta = await cuentaActual();
   if (!cuenta) redirect("/talents/acceso?volver=/talents/equipo/creadores");
-  if (cuenta.rol !== "equipo") notFound();
+  if (!cuenta.esEquipo) notFound();
   const { data } = await cuenta.supabase.from("creadores")
     .select("id, nombre, apellido, ciudad, publicado, aprobado_en, retirado_en, creador_trabajos(*)").order("nombre");
   return (

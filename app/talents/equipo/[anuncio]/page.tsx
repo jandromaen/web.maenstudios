@@ -37,7 +37,7 @@ export default async function SolicitudesOferta({ params }: { params: Promise<{ 
   const { anuncio: id } = await params;
   const cuenta = await cuentaActual();
   if (!cuenta) redirect("/talents/acceso?volver=/talents/equipo");
-  if (cuenta.rol !== "equipo") notFound();
+  if (!cuenta.esEquipo) notFound();
 
   const { data: oferta } = await cuenta.supabase.from("anuncios")
     .select("titulo, estado, plazas, plazas_cubiertas, marca_id, marca_nombre").eq("id", id).maybeSingle();

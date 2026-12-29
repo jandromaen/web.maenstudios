@@ -36,7 +36,7 @@ export default function Valoraciones({
   );
 }
 
-function Aviso({ v }: { v: Valoracion }) {
+export function Aviso({ v }: { v: Valoracion }) {
   const router = useRouter();
   const [texto, setTexto] = useState("");
   const [error, setError] = useState("");

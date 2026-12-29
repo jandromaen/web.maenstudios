@@ -66,6 +66,7 @@ function esIntranet(ruta: string) {
     ruta.startsWith("/talents/marca") ||
     ruta.startsWith("/talents/anuncios") ||
     ruta.startsWith("/talents/solicitudes") ||
+    ruta.startsWith("/talents/valoraciones") ||
     ruta.startsWith("/talents/equipo") ||
     ruta === "/talents/cuenta" ||
     ruta === "/talents/acceso"

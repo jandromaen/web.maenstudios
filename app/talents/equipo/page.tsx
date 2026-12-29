@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import Acciones from "../../components/talents/Acciones";
 import Cuenta from "../../components/talents/Cuenta";
+import EventoPrueba from "../../components/talents/EventoPrueba";
 import NuevaOferta from "../../components/talents/NuevaOferta";
 import { Plazas } from "../../components/talents/TarjetaOferta";
 import { cuentaActual } from "../../lib/cuenta";
@@ -30,7 +31,7 @@ type Incidencia = Valoracion & {
 export default async function EquipoPage() {
   const cuenta = await cuentaActual();
   if (!cuenta) redirect("/talents/acceso?volver=/talents/equipo");
-  if (cuenta.rol !== "equipo") notFound();
+  if (!cuenta.esEquipo) notFound();
   const { supabase } = cuenta;
 
   const [{ data: fichas }, { data: ofertas }, { data: marcas }, { data: avisos }] = await Promise.all([
@@ -49,6 +50,7 @@ export default async function EquipoPage() {
   return (
     <Cuenta rol="equipo" titulo="Gestión">
       <NuevaOferta equipo marcas={marcas ?? []} />
+      <EventoPrueba hay={lista.some((o) => o.prueba && o.marca_id === cuenta.usuario.id)} />
 
       {incidencias.length ? (
         <>

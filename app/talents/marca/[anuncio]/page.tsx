@@ -31,7 +31,9 @@ export default async function ElegirPage({ params }: { params: Promise<{ anuncio
   if (!oferta) notFound();
   const { data } = await cuenta.supabase.from("candidaturas")
     .select("id, creador_id, valoraciones(*), mensaje, estado, enlace_publicado, creadores(slug, nombre, apellido, ciudad, foto, seguidores, instagram)")
-    .eq("anuncio_id", id).order("created_at");
+    .eq("anuncio_id", id)
+    /* RLS ya lo recorta para una marca; esto es para cuando mira Maen. */
+    .in("estado", ["preseleccionada", "aceptada", "publicada", "verificada", "incumplida", "rechazada"]).order("created_at");
   const lista = (data ?? []) as unknown as Candidatura[];
   const { data: reps } = await cuenta.supabase.from("reputacion").select("*").eq("tipo", "creador")
     .in("clave", lista.map((c) => c.creador_id));

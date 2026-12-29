@@ -22,6 +22,7 @@ export type Oferta = {
   plazo: string | null;
   estado: "en_revision" | "abierto" | "cerrado";
   created_at: string;
+  prueba?: boolean;
 };
 
 /** Lo que lee el creador. Descartada y rechazada se cuentan igual: a quien no

@@ -159,7 +159,9 @@ alter table anuncios
   add column if not exists tipo text not null default 'intercambio',
   add column if not exists ofrece text,
   add column if not exists pide text,
-  add column if not exists seguidores_min integer;
+  add column if not exists seguidores_min integer,
+  /* Las de prueba las crea Maen para ensayar y solo las ve Maen. */
+  add column if not exists prueba boolean not null default false;
 
 update anuncios a set marca_nombre = m.empresa
   from marcas m where m.id = a.marca_id and a.marca_nombre is null;
@@ -183,7 +185,17 @@ begin
   if current_user not in ('anon', 'authenticated') then return new; end if;
   if tg_op = 'INSERT' then new.plazas_cubiertas := 0;
   else new.plazas_cubiertas := old.plazas_cubiertas; end if;
-  if public.es_equipo() then return new; end if;
+  if public.es_equipo() then
+    /* Quien es de Maen y pide como marca esta ensayando: que no le llegue a
+       creadores de verdad. */
+    if new.marca_id = (select auth.uid()) then
+      new.prueba := true;
+      new.marca_nombre := (select m.empresa from public.marcas m where m.id = new.marca_id);
+      if tg_op = 'INSERT' then new.estado := 'en_revision'; end if;
+    end if;
+    return new;
+  end if;
+  new.prueba := case when tg_op = 'INSERT' then false else old.prueba end;
 
   if tg_op = 'INSERT' then
     /* Una marca pide; quien abre la oferta es Maen. */
@@ -212,7 +224,7 @@ drop policy if exists "anuncios_para_suscritos" on anuncios;
 drop policy if exists "anuncios_para_aprobados" on anuncios;
 create policy "anuncios_para_aprobados" on anuncios
   for select to authenticated
-  using (estado in ('abierto', 'cerrado') and (select public.creador_aprobado()));
+  using (estado in ('abierto', 'cerrado') and not prueba and (select public.creador_aprobado()));
 
 drop policy if exists "anuncios_marca_publica" on anuncios;
 create policy "anuncios_marca_publica" on anuncios
@@ -406,13 +418,12 @@ begin
   end if;
 
   new := old;
-  if equipo then
-    new.estado := nuevo_estado;
-  elsif old.respuesta is null
+  if equipo then new.estado := nuevo_estado; end if;
+  if nueva_respuesta is not null and old.respuesta is null
     and ((old.autor = 'marca' and old.creador_id = yo)
       or (old.autor = 'creador' and old.marca_clave = yo::text)) then
     new.respuesta := nueva_respuesta;
-  else
+  elsif not equipo then
     raise exception 'Ese cambio no esta permitido.' using errcode = '42501';
   end if;
   return new;
@@ -511,6 +522,98 @@ create policy "talents_equipo" on storage.objects
   for all to authenticated
   using (bucket_id = 'talents' and (select public.es_equipo()))
   with check (bucket_id = 'talents' and (select public.es_equipo()));
+
+-- ─────────────────────────────────────────────────────────────────────
+-- Evento de prueba
+-- ─────────────────────────────────────────────────────────────────────
+/* Monta un ensayo completo con la cuenta de quien lo pide, que hace a la vez de
+   creador y de marca. SECURITY DEFINER porque escribe estados que por la via
+   normal llegan paso a paso; por eso lo primero es comprobar quien llama. */
+create or replace function prueba_borra() returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare yo uuid := (select auth.uid());
+begin
+  if yo is null or not exists (select 1 from public.equipo e where e.usuario_id = yo) then
+    raise exception 'Solo Maen.' using errcode = '42501';
+  end if;
+  delete from public.anuncios where prueba and marca_id = yo;
+  delete from auth.users u where u.email like 'prueba-%@talents.invalid'
+    and u.id in (select md5(yo::text || n)::uuid from generate_series(1, 3) n);
+  delete from public.reputacion where clave = yo::text
+    or clave in (select md5(yo::text || n)::uuid::text from generate_series(1, 3) n);
+end;
+$$;
+
+create or replace function prueba_crea() returns void
+language plpgsql security definer set search_path = ''
+as $$
+declare
+  yo uuid := (select auth.uid());
+  marca text;
+  a uuid;
+  c uuid;
+  cena uuid;
+  extra record;
+begin
+  perform public.prueba_borra(); -- comprueba tambien que es de Maen
+  insert into public.marcas (id, empresa) values (yo, 'Marca de prueba') on conflict (id) do nothing;
+  select m.empresa into marca from public.marcas m where m.id = yo;
+  /* Sin publicar: no sale en el catalogo. */
+  insert into public.creadores (id, slug, nombre, apellido, ciudad, bio, seguidores, publicado, aprobado_en)
+    values (yo, 'prueba-' || left(yo::text, 8), 'Creador', 'de prueba', 'Barcelona', 'Ficha para probar la web.', 5000, false, now())
+    on conflict (id) do update set aprobado_en = coalesce(public.creadores.aprobado_en, now());
+
+  insert into public.anuncios (marca_id, marca_nombre, prueba, titulo, descripcion, ciudad, plazas, tipo, ofrece, pide, plazo, estado)
+    values (yo, marca, true, 'Evento de prueba: cena de apertura', 'Buscamos creadores para la noche de apertura. Apúntate para probar cómo funciona.',
+            'Barcelona', 5, 'intercambio', 'Cena para dos', '1 Reel y 3 stories', current_date + 14, 'abierto') returning id into cena;
+
+  insert into public.anuncios (marca_id, marca_nombre, prueba, titulo, descripcion, ciudad, plazas, tipo, ofrece, pide, estado)
+    values (yo, marca, true, 'Evento de prueba: brunch del domingo', 'Maen ya ha preseleccionado. Falta que la marca elija.',
+            'Barcelona', 3, 'intercambio', 'Brunch para dos', '1 Reel', 'abierto') returning id into a;
+  insert into public.candidaturas (anuncio_id, creador_id, mensaje, estado)
+    values (a, yo, 'Me encantaría ir.', 'preseleccionada');
+
+  /* Tres creadores ficticios para que la marca tenga entre quien elegir. Sin
+     contrasena ni identidad no se puede entrar con ellos, y .invalid no existe
+     como dominio: no les puede llegar ningun correo. */
+  for extra in select * from (values
+      (1, 'Ana', 'Barcelona', 8200, 'Recetas y restaurantes en Reels cortos.', 'Vivo al lado y me encaja la fecha.'),
+      (2, 'Marcos', 'Barcelona', 15400, 'Planes por la ciudad, siempre a cámara.', 'Haría un reel de la noche completa.'),
+      (3, 'Laia', 'Girona', 3100, 'Fotografía de producto y mesa.', 'Puedo entregar también fotos.')
+    ) as t (n, nombre, ciudad, seguidores, bio, mensaje)
+  loop
+    c := md5(yo::text || extra.n)::uuid;
+    insert into auth.users (instance_id, id, aud, role, email, encrypted_password, raw_app_meta_data, raw_user_meta_data,
+        created_at, updated_at, confirmation_token, recovery_token, email_change_token_new, email_change)
+      values ('00000000-0000-0000-0000-000000000000', c, 'authenticated', 'authenticated',
+        'prueba-' || left(yo::text, 8) || '-' || extra.n || '@talents.invalid', '', '{}', '{}', now(), now(), '', '', '', '');
+    insert into public.creadores (id, slug, nombre, apellido, ciudad, bio, seguidores, publicado, aprobado_en)
+      values (c, 'prueba-' || left(c::text, 8), extra.nombre, '(ficticio)', extra.ciudad, extra.bio, extra.seguidores, false, now());
+    insert into public.candidaturas (anuncio_id, creador_id, mensaje, estado) values
+      (a, c, extra.mensaje, 'preseleccionada'), (cena, c, extra.mensaje, 'enviada');
+  end loop;
+
+  insert into public.anuncios (marca_id, marca_nombre, prueba, titulo, descripcion, ciudad, plazas, plazas_cubiertas, tipo, ofrece, pide, estado)
+    values (yo, marca, true, 'Evento de prueba: cata de vinos', 'Colaboración terminada y valorada por las dos partes.',
+            'Madrid', 1, 1, 'intercambio', 'Cata para dos', '1 Reel', 'cerrado') returning id into a;
+  insert into public.candidaturas (anuncio_id, creador_id, estado) values (a, yo, 'verificada') returning id into c;
+  insert into public.valoraciones (candidatura_id, autor, creador_id, marca_clave, estrellas, comentario, estado) values
+    (c, 'marca', yo, yo::text, 5, 'Puntual y el vídeo quedó genial.', 'valida'),
+    (c, 'creador', yo, yo::text, 4, 'Muy buen trato y todo como decía la oferta.', 'valida');
+
+  insert into public.anuncios (marca_id, marca_nombre, prueba, titulo, descripcion, ciudad, plazas, tipo, ofrece, pide, estado)
+    values (yo, marca, true, 'Evento de prueba: taller con incidencia', 'La marca ha avisado de un plantón.',
+            'Madrid', 1, 'intercambio', 'Taller de cocina', '3 stories', 'cerrado') returning id into a;
+  insert into public.candidaturas (anuncio_id, creador_id, estado) values (a, yo, 'incumplida') returning id into c;
+  insert into public.valoraciones (candidatura_id, autor, creador_id, marca_clave, estrellas, incidencia, comentario, estado)
+    values (c, 'marca', yo, yo::text, 1, 'no_se_presento', 'Teníamos su plaza guardada y no vino ni avisó.', 'pendiente');
+end;
+$$;
+revoke all on function prueba_borra() from public, anon;
+revoke all on function prueba_crea() from public, anon;
+grant execute on function prueba_borra() to authenticated;
+grant execute on function prueba_crea() to authenticated;
 
 -- ─────────────────────────────────────────────────────────────────────
 -- Quien es del equipo
