@@ -130,10 +130,9 @@ export default async function FichaCreador({
                   </div>
                 ) : null}
                 <div className="hero-actions">
-                  {/* Sin datos de contacto a la vista: lo que abre la
-                      suscripción es poder escribirle desde dentro. */}
-                  <Link className="btn btn-primary" href="/talents/acceso">
-                    Contactar con {c.nombre}
+                  {/* Sin datos de contacto a la vista: lo coordina Maen. */}
+                  <Link className="btn btn-primary" href="/talents#contratar">
+                    Quiero trabajar con {c.nombre}
                   </Link>
                 </div>
               </div>

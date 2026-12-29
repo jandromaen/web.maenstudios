@@ -64,6 +64,10 @@ function esIntranet(ruta: string) {
   return (
     ruta.startsWith("/talents/panel") ||
     ruta.startsWith("/talents/marca") ||
+    ruta.startsWith("/talents/anuncios") ||
+    ruta.startsWith("/talents/solicitudes") ||
+    ruta.startsWith("/talents/equipo") ||
+    ruta === "/talents/cuenta" ||
     ruta === "/talents/acceso"
   );
 }

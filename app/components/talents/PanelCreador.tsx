@@ -23,13 +23,14 @@ export default function PanelCreador({
   inicial,
   trabajosIniciales,
   usuarioId,
-  bloqueado = false,
+  email,
+  telefonoInicial,
 }: {
   inicial: Creador | null;
   trabajosIniciales: Trabajo[];
   usuarioId: string;
-  /** Sin suscripcion: se ve el formulario pero no se puede guardar. */
-  bloqueado?: boolean;
+  email: string;
+  telefonoInicial: string;
 }) {
   const router = useRouter();
   const supabase = crearCliente();
@@ -41,6 +42,7 @@ export default function PanelCreador({
   const [guardando, setGuardando] = useState(false);
   const [estado, setEstado] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [telefono, setTelefono] = useState(telefonoInicial);
   const [nuevoEnlace, setNuevoEnlace] = useState("");
   const [nuevaMarca, setNuevaMarca] = useState("");
 
@@ -71,6 +73,7 @@ export default function PanelCreador({
       seguidores: c.seguidores ? Number(c.seguidores) : null,
       sectores: c.sectores ?? [],
       tarifa_desde: c.tarifa_desde ? Number(c.tarifa_desde) : null,
+      acepta: c.acepta ?? "ambas",
     };
 
     let { error } = await supabase.from("creadores").upsert(fila);
@@ -84,6 +87,16 @@ export default function PanelCreador({
 
     if (error) {
       setError(error.message);
+      setGuardando(false);
+      return;
+    }
+
+    /* El telefono va a su propia tabla, que solo leen el creador y Maen. */
+    const { error: errorContacto } = await supabase
+      .from("creador_contacto")
+      .upsert({ creador_id: usuarioId, email, telefono: telefono.trim() || null });
+    if (errorContacto) {
+      setError("Tu ficha está guardada, pero no hemos podido guardar el teléfono.");
       setGuardando(false);
       return;
     }
@@ -200,6 +213,21 @@ export default function PanelCreador({
         </label>
       </div>
 
+      <div className="form-row">
+        <label>
+          Teléfono (solo lo ve Maen)
+          <input type="tel" value={telefono} onChange={(e) => setTelefono(e.target.value)} />
+        </label>
+        <label>
+          Qué colaboraciones aceptas
+          <select value={c.acepta ?? "ambas"} onChange={campo("acepta")}>
+            <option value="ambas">Intercambio y pagadas</option>
+            <option value="intercambio">Solo intercambio</option>
+            <option value="tarifa">Solo pagadas</option>
+          </select>
+        </label>
+      </div>
+
       <label>
         Sobre ti
         <textarea
@@ -282,8 +310,8 @@ export default function PanelCreador({
       ) : null}
 
       <div className="hero-actions">
-        <button className="btn btn-primary" onClick={guardar} disabled={guardando || bloqueado}>
-          {guardando ? "Guardando…" : bloqueado ? "Necesitas la suscripción" : "Guardar ficha"}
+        <button className="btn btn-primary" onClick={guardar} disabled={guardando}>
+          {guardando ? "Guardando…" : "Guardar ficha"}
         </button>
       </div>
 
@@ -338,11 +366,22 @@ export default function PanelCreador({
 
       <hr style={{ border: "none", borderTop: "1px solid var(--line)", margin: "28px 0 8px" }} />
 
-      <h2 style={{ fontSize: "1.1rem" }}>Publicación</h2>
+      <h2 style={{ fontSize: "1.1rem" }}>Tu entrada en la red</h2>
       {falta.length > 0 ? (
         <p className="form-status">
-          Para salir en el catálogo te falta {falta.join(", ")}.
+          Para enviarla a Maen te falta {falta.join(", ")}.
         </p>
+      ) : c.publicado && !c.aprobado_en ? (
+        <>
+          <p className="form-status">
+            Maen la está revisando. Cuando la aprobemos verás las ofertas.
+          </p>
+          <div className="hero-actions">
+            <button className="btn btn-ghost" onClick={() => cambiarPublicado(false)}>
+              Retirarla de la revisión
+            </button>
+          </div>
+        </>
       ) : c.publicado ? (
         <>
           <p className="form-status">
@@ -360,10 +399,10 @@ export default function PanelCreador({
         </>
       ) : (
         <>
-          <p className="form-status">Tu ficha está lista, pero todavía no se ve.</p>
+          <p className="form-status">{c.aprobado_en ? "Tu ficha está aprobada, pero oculta." : "Tu ficha está lista para enviar."}</p>
           <div className="hero-actions">
             <button className="btn btn-primary" onClick={() => cambiarPublicado(true)}>
-              Publicar mi ficha
+              {c.aprobado_en ? "Volver al catálogo" : "Enviar a Maen"}
             </button>
           </div>
         </>

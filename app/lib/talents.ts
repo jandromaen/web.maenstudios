@@ -15,6 +15,8 @@ export type Creador = {
   tarifa_desde: number | null;
   publicado: boolean;
   retirado_en: string | null;
+  aprobado_en: string | null;
+  acepta: "intercambio" | "tarifa" | "ambas";
 };
 
 export type Trabajo = {

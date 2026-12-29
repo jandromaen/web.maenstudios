@@ -1,74 +1,63 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import SiteHeader from "../../components/SiteHeader";
-import SiteFooter from "../../components/SiteFooter";
-import PanelMarca from "../../components/talents/PanelMarca";
-import { crearClienteServidor, usuarioActual } from "../../lib/supabase/servidor";
-import { accesoDe } from "../../lib/acceso";
+import Acciones from "../../components/talents/Acciones";
+import Cuenta from "../../components/talents/Cuenta";
+import FichaMarca from "../../components/talents/FichaMarca";
+import NuevaOferta from "../../components/talents/NuevaOferta";
+import { Plazas } from "../../components/talents/TarjetaOferta";
+import { cuentaActual } from "../../lib/cuenta";
+import { ESTADO_OFERTA, fecha, type Oferta } from "../../lib/ofertas";
 import { createPageMetadata } from "../../seo-config";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Panel de marca",
-  description: "Publica anuncios y revisa candidaturas en Maen Talents.",
-  path: "/talents/marca",
-  noIndex: true,
+  title: "Tu cuenta de marca", description: "Pide creadores y elige con quién trabajas.",
+  path: "/talents/marca", noIndex: true,
 });
-
 export const dynamic = "force-dynamic";
 
 export default async function MarcaPage() {
-  const usuario = await usuarioActual();
-  if (!usuario) redirect("/talents/acceso?volver=/talents/marca");
+  const cuenta = await cuentaActual();
+  if (!cuenta) redirect("/talents/acceso?volver=/talents/marca");
+  if (cuenta.rol === "equipo" || (cuenta.rol === "creador" && !cuenta.nueva)) redirect("/talents/cuenta");
+  const { supabase, usuario } = cuenta;
 
-  const acceso = await accesoDe(usuario.id);
-  const supabase = await crearClienteServidor();
-
-  const [{ data: marca }, { data: anuncios }] = await Promise.all([
-    supabase.from("marcas").select("empresa, web, sector").eq("id", usuario.id).maybeSingle(),
-    supabase
-      .from("anuncios")
-      .select("*, candidaturas(count)")
-      .eq("marca_id", usuario.id)
-      .order("created_at", { ascending: false }),
+  const [{ data: marca }, { data: ofertas }] = await Promise.all([
+    supabase.from("marcas").select("empresa, web, telefono").eq("id", usuario.id).maybeSingle(),
+    supabase.from("anuncios").select("*, candidaturas(estado)").eq("marca_id", usuario.id).order("created_at", { ascending: false }),
   ]);
+  const lista = (ofertas ?? []) as (Oferta & { candidaturas: { estado: string }[] })[];
 
   return (
-    <>
-      <SiteHeader />
-      <main>
-        <section className="page-hero" style={{ paddingBottom: 0 }}>
-          <div className="container container-narrow">
-            <Link className="back-link" href="/talents">
-              ← Volver a Talents
-            </Link>
-            <h1 style={{ marginBottom: 12 }}>
-              {marca ? marca.empresa : "Tu cuenta de marca"}
-            </h1>
-            <p className="lead">
-              Publica lo que buscas y recibe candidaturas de creadores con su
-              trabajo a la vista.
-            </p>
-            <div className="hero-actions" style={{ marginTop: 18 }}>
-              <Link className="btn btn-ghost" href="/talents/creadores">
-                Ver el catálogo de creadores
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="page-section" style={{ paddingTop: "clamp(28px, 4vw, 44px)" }}>
-          <div className="container container-narrow">
-            <PanelMarca
-              usuarioId={usuario.id}
-              empresaInicial={marca ?? null}
-              anunciosIniciales={(anuncios ?? []) as never}
-              puedePublicar={acceso.marca}
-            />
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </>
+    <Cuenta rol="marca" titulo={marca?.empresa ?? "Tu cuenta de marca"}
+      texto="Dinos cuántos creadores necesitas. Maen filtra las solicitudes y tú eliges.">
+      {marca ? <NuevaOferta marcaId={usuario.id} /> : null}
+      <div className="cuenta-lista">
+        {lista.map((o) => {
+          const porDecidir = o.candidaturas.filter((c) => c.estado === "preseleccionada").length;
+          return (
+            <article className="oferta" key={o.id}>
+              <div className="oferta-cabecera">
+                <span>{fecha(o.created_at)}</span>
+                <span className="tag-pill">{ESTADO_OFERTA[o.estado]}</span>
+              </div>
+              <h2>{o.titulo}</h2>
+              {o.estado === "en_revision"
+                ? <p>Maen la está revisando. La abriremos cuando tengas un plan activo.</p>
+                : <Plazas total={o.plazas} cubiertas={o.plazas_cubiertas} />}
+              {o.estado !== "en_revision" ? (
+                <div className="cuenta-acciones">
+                  <Link className={`btn ${porDecidir ? "btn-primary" : "btn-ghost"}`} href={`/talents/marca/${o.id}`}>
+                    {porDecidir ? `Elegir entre ${porDecidir} ${porDecidir === 1 ? "creador" : "creadores"}` : "Ver creadores"}
+                  </Link>
+                </div>
+              ) : null}
+              {o.estado !== "cerrado" ? <Acciones tabla="anuncios" id={o.id} acciones={[{ texto: "Cerrar oferta", cambio: { estado: "cerrado" } }]} /> : null}
+            </article>
+          );
+        })}
+      </div>
+      <FichaMarca id={usuario.id} email={usuario.email ?? ""} inicial={marca ?? null} />
+    </Cuenta>
   );
 }

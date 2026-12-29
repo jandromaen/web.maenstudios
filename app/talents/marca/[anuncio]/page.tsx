@@ -1,127 +1,47 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import SiteHeader from "../../../components/SiteHeader";
-import SiteFooter from "../../../components/SiteFooter";
-import { crearClienteServidor, usuarioActual } from "../../../lib/supabase/servidor";
-import { urlDeFoto } from "../../../lib/talents";
+import type { Accion } from "../../../components/talents/Acciones";
+import Cuenta from "../../../components/talents/Cuenta";
+import TarjetaCandidato, { type Candidatura } from "../../../components/talents/TarjetaCandidato";
+import { Plazas } from "../../../components/talents/TarjetaOferta";
+import { cuentaActual } from "../../../lib/cuenta";
 import { createPageMetadata } from "../../../seo-config";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Candidaturas",
-  description: "Quién se ha presentado a tu anuncio.",
-  path: "/talents/marca",
-  noIndex: true,
+  title: "Elige a tus creadores", description: "Creadores seleccionados por Maen para tu oferta.",
+  path: "/talents/marca", noIndex: true,
 });
-
 export const dynamic = "force-dynamic";
 
-export default async function CandidaturasPage({
-  params,
-}: {
-  params: Promise<{ anuncio: string }>;
-}) {
-  const { anuncio: anuncioId } = await params;
-  const usuario = await usuarioActual();
-  if (!usuario) redirect("/talents/acceso?volver=/talents/marca");
+const ELEGIR: Accion[] = [
+  { texto: "Elegir", cambio: { estado: "aceptada" }, principal: true },
+  { texto: "No encaja", cambio: { estado: "rechazada" } },
+];
 
-  const supabase = await crearClienteServidor();
+export default async function ElegirPage({ params }: { params: Promise<{ anuncio: string }> }) {
+  const { anuncio: id } = await params;
+  const cuenta = await cuentaActual();
+  if (!cuenta) redirect("/talents/acceso?volver=/talents/marca");
+  if (cuenta.rol !== "marca") redirect("/talents/cuenta");
 
-  /* RLS ya impide ver anuncios ajenos, asi que si no aparece es que no es
-     suyo: no hace falta comprobar el dueño otra vez aqui. */
-  const { data: anuncio } = await supabase
-    .from("anuncios")
-    .select("id, titulo, estado")
-    .eq("id", anuncioId)
-    .maybeSingle();
-  if (!anuncio) notFound();
-
-  const { data: candidaturas } = await supabase
-    .from("candidaturas")
-    .select("id, mensaje, estado, created_at, creadores(slug, nombre, apellido, ciudad, foto, sectores, seguidores)")
-    .eq("anuncio_id", anuncioId)
-    .order("created_at", { ascending: false });
-
-  const lista = candidaturas ?? [];
+  const { data: oferta } = await cuenta.supabase.from("anuncios")
+    .select("titulo, estado, plazas, plazas_cubiertas").eq("id", id).maybeSingle();
+  if (!oferta) notFound();
+  const { data } = await cuenta.supabase.from("candidaturas")
+    .select("id, mensaje, estado, enlace_publicado, creadores(slug, nombre, apellido, ciudad, foto, seguidores, instagram)")
+    .eq("anuncio_id", id).order("created_at");
+  const lista = (data ?? []) as unknown as Candidatura[];
 
   return (
-    <>
-      <SiteHeader />
-      <main>
-        <section className="page-hero" style={{ paddingBottom: 0 }}>
-          <div className="container container-narrow">
-            <Link className="back-link" href="/talents/marca">
-              ← Volver a tus anuncios
-            </Link>
-            <h1 style={{ marginBottom: 8 }}>{anuncio.titulo}</h1>
-            <p className="form-note">
-              {lista.length === 1 ? "1 candidatura" : `${lista.length} candidaturas`}
-              {anuncio.estado === "cerrado" ? " · anuncio cerrado" : ""}
-            </p>
-          </div>
-        </section>
-
-        <section className="page-section">
-          <div className="container container-narrow">
-            {lista.length === 0 ? (
-              <div className="empty-note">
-                Todavía no se ha presentado nadie. Los creadores lo ven en su
-                tablón en cuanto lo publicas.
-              </div>
-            ) : (
-              <div style={{ display: "grid", gap: 16 }}>
-                {lista.map((c) => {
-                  const k = c.creadores as unknown as {
-                    slug: string; nombre: string; apellido: string | null;
-                    ciudad: string; foto: string | null; sectores: string[]; seguidores: number | null;
-                  };
-                  const foto = urlDeFoto(k?.foto ?? null);
-                  return (
-                    <article
-                      key={c.id}
-                      style={{
-                        display: "flex", gap: 18, alignItems: "flex-start",
-                        border: "1px solid var(--line)", borderRadius: 16, padding: 18,
-                      }}
-                    >
-                      {foto ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={foto}
-                          alt={`Foto de ${k.nombre}`}
-                          style={{ width: 84, height: 108, objectFit: "cover", borderRadius: 10, flexShrink: 0 }}
-                        />
-                      ) : null}
-                      <div style={{ minWidth: 0 }}>
-                        <h2 style={{ fontSize: "1.05rem", margin: "0 0 4px" }}>
-                          {k?.nombre} {k?.apellido ?? ""}
-                        </h2>
-                        <div className="form-note">
-                          {k?.ciudad}
-                          {k?.seguidores
-                            ? ` · ${Intl.NumberFormat("es-ES", { notation: "compact" }).format(k.seguidores)} seguidores`
-                            : ""}
-                        </div>
-                        {c.mensaje ? (
-                          <p style={{ color: "var(--muted)", lineHeight: 1.65, marginTop: 10 }}>
-                            {c.mensaje}
-                          </p>
-                        ) : null}
-                        <div className="hero-actions" style={{ marginTop: 12 }}>
-                          <Link className="btn btn-ghost" href={`/talents/creadores/${k?.slug}`}>
-                            Ver su ficha
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </section>
-      </main>
-      <SiteFooter />
-    </>
+    <Cuenta rol="marca" titulo={oferta.titulo}>
+      <Link className="back-link" href="/talents/marca">← Volver a mis ofertas</Link>
+      <Plazas total={oferta.plazas} cubiertas={oferta.plazas_cubiertas} />
+      {lista.length === 0
+        ? <div className="cuenta-caja"><p>Estamos filtrando las solicitudes. Aquí verás solo a los creadores que encajan.</p></div>
+        : <div className="cuenta-lista">{lista.map((c) => (
+            <TarjetaCandidato key={c.id} paraMarca c={c} acciones={c.estado === "preseleccionada" ? ELEGIR : []} />
+          ))}</div>}
+    </Cuenta>
   );
 }

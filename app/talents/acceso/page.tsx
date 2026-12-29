@@ -20,16 +20,16 @@ export const metadata: Metadata = createPageMetadata({
    mientras se rellena, no a un scroll de distancia. */
 const PARA_CREADORES = [
   "Ficha propia con tu foto y tu trabajo",
-  "Apareces en el catálogo que miran las marcas",
-  "Las marcas te escriben a ti, directamente",
+  "Ofertas de marcas a las que apuntarte",
+  "Sigues tus solicitudes desde tu cuenta",
   "Gratis, y te das de baja cuando quieras",
 ];
 
 const PARA_MARCAS = [
-  "Catálogo de creadores por ciudad y sector",
-  "Ves su trabajo real antes de escribir",
-  "Contacto desde la plataforma, sin intermediarios",
-  "Sin permanencia",
+  "Pides los creadores que necesitas",
+  "Maen filtra las solicitudes por ti",
+  "Ves su trabajo y eliges a cada uno",
+  "Sigues las publicaciones desde tu cuenta",
 ];
 
 export default function AccesoPage() {

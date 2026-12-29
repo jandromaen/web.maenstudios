@@ -1,0 +1,10 @@
+{
+  "name": "Maen Talents",
+  "short_name": "Talents",
+  "start_url": "/talents/cuenta",
+  "scope": "/talents",
+  "display": "standalone",
+  "background_color": "#151515",
+  "theme_color": "#151515",
+  "icons": [{ "src": "/talents/icono.png", "sizes": "512x512", "type": "image/png" }]
+}

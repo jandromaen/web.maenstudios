@@ -24,7 +24,7 @@ export default function FormularioAcceso() {
      en la pantalla de acceso sin explicación de por qué no ha entrado. */
   const errorDeVuelta = params.get("error");
 
-  const [tipo, setTipo] = useState<Tipo>("creador");
+  const [tipo, setTipo] = useState<Tipo>(params.get("tipo") === "marca" ? "marca" : "creador");
   const [modo, setModo] = useState<Modo>("registro");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,7 +32,7 @@ export default function FormularioAcceso() {
   const [error, setError] = useState<string | null>(errorDeVuelta);
   const [aviso, setAviso] = useState<string | null>(null);
 
-  const destino = volver ?? (tipo === "creador" ? "/talents/panel" : "/talents/marca");
+  const destino = volver ?? (modo === "entrar" ? "/talents/cuenta" : tipo === "creador" ? "/talents/panel" : "/talents/marca");
 
   async function entrarConGoogle() {
     setEnviando(true);

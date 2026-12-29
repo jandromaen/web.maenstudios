@@ -24,14 +24,14 @@ export default function Aplicar({
   const [enviando, setEnviando] = useState(false);
 
   if (enviado) {
-    return <p className="form-note">Ya te has presentado a este anuncio.</p>;
+    return <p className="form-note">Ya te has apuntado. Lo tienes en Mis solicitudes.</p>;
   }
 
   if (!abierto) {
     return (
       <div className="hero-actions">
         <button className="btn btn-primary" onClick={() => setAbierto(true)}>
-          Presentarme
+          Apuntarme
         </button>
       </div>
     );
@@ -66,8 +66,8 @@ export default function Aplicar({
                  error que merezca asustar a nadie. */
               setError(
                 error.code === "23505"
-                  ? "Ya te habías presentado a este anuncio."
-                  : "No se ha podido enviar. Revisa que tu suscripción esté al día.",
+                  ? "Ya te habías apuntado a esta oferta."
+                  : "No se ha podido enviar. Puede que se hayan cubierto las plazas.",
               );
               setEnviando(false);
               return;

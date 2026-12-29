@@ -7,7 +7,6 @@ import Statement from "../components/Statement";
 import { BreadcrumbJsonLd, FaqJsonLd } from "../components/JsonLd";
 import { createPageMetadata } from "../seo-config";
 import { HeroReels } from "../components/HeroMedia";
-import TalentForm from "../components/TalentForm";
 import FormularioMarca from "../components/talents/FormularioMarca";
 import { PLANES_MARCA } from "../lib/planes-marca";
 import { reelsDeHero } from "../clients";
@@ -353,42 +352,33 @@ export default function TalentsPage() {
               </p>
             </div>
             <FormularioMarca />
+            <p className="form-note" style={{ marginTop: 20 }}>
+              ¿Ya trabajas con nosotros?{" "}
+              <Link href="/talents/acceso?tipo=marca">Entra en tu cuenta de marca</Link>.
+            </p>
           </div>
         </section>
 
-        <section className="page-band">
+        <section className="page-band" id="red-de-creadores">
           <div className="container">
             <span className="eyebrow">¿Eres creador/a?</span>
-            <h2>Entra en la red</h2>
+            <h2>Las marcas te están buscando</h2>
             <p className="lead">
-              Más de 60 creadores ya nos han pedido entrar. Si grabas bien,
-              queremos ver tu trabajo.
+              Crea tu cuenta gratis, enséñanos cómo grabas y apúntate a las
+              ofertas que encajen contigo. No hace falta tener una comunidad
+              grande.
             </p>
             <div className="hero-actions">
-              <Link className="btn btn-primary" href="#red-de-creadores">
-                Enviar mi candidatura
+              <Link className="btn btn-primary" href="/talents/acceso?tipo=creador">
+                Crear mi cuenta
               </Link>
-              <Link className="btn btn-ghost" href="/talents/acceso">
+              <Link className="btn btn-ghost" href="/talents/cuenta">
                 Ya tengo cuenta
               </Link>
             </div>
           </div>
         </section>
 
-        <section className="page-section" id="red-de-creadores" style={{ paddingTop: "clamp(56px, 8vw, 96px)" }}>
-          <div className="container container-narrow">
-            <div className="section-head">
-              <span className="eyebrow">Candidatura</span>
-              <h2>Enséñanos cómo grabas</h2>
-              <p>
-                Trabajamos con creadores para campañas de UGC de marcas de
-                restauración, moda, producto y lifestyle. Cuando entra una
-                campaña que encaja con tu perfil, te escribimos.
-              </p>
-            </div>
-            <TalentForm />
-          </div>
-        </section>
       </main>
 
       <SiteFooter />

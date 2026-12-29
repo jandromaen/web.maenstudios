@@ -47,6 +47,6 @@ export async function GET(request: NextRequest) {
   /* A donde iba antes de que le mandaramos a Google. El «tipo» solo elige
      pantalla de destino: los permisos no dependen de el, sino de en que tabla
      acaba teniendo fila. */
-  const destino = volver ?? (tipo === "marca" ? "/talents/marca" : "/talents/panel");
+  const destino = (volver && /^\/(?![\/\\])/.test(volver) ? volver : null) ?? (tipo === "marca" ? "/talents/marca" : "/talents/cuenta");
   return NextResponse.redirect(new URL(destino, url.origin));
 }
