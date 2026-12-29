@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 type Pendiente = {
   id: string; slug: string; nombre: string; apellido: string | null; ciudad: string; bio: string | null;
   instagram: string | null; tiktok: string | null; seguidores: number | null; acepta: string;
-  creador_trabajos: { url: string }[]; creador_contacto: { email: string; telefono: string | null } | null;
+  creador_contacto: { email: string; telefono: string | null } | null;
 };
 
 type Incidencia = Valoracion & {
@@ -35,7 +35,7 @@ export default async function EquipoPage() {
 
   const [{ data: fichas }, { data: ofertas }, { data: marcas }, { data: avisos }] = await Promise.all([
     supabase.from("creadores")
-      .select("id, slug, nombre, apellido, ciudad, bio, instagram, tiktok, seguidores, acepta, creador_trabajos(url), creador_contacto(email, telefono)")
+      .select("id, slug, nombre, apellido, ciudad, bio, instagram, tiktok, seguidores, acepta, creador_contacto(email, telefono)")
       .eq("publicado", true).is("aprobado_en", null).is("retirado_en", null).order("created_at"),
     supabase.from("anuncios").select("*, candidaturas(estado)").neq("estado", "cerrado").order("created_at", { ascending: false }),
     supabase.from("marcas").select("id, empresa").order("empresa"),
@@ -110,6 +110,8 @@ export default async function EquipoPage() {
         })}
       </div>
 
+      <p className="cuenta-seccion"><Link className="btn btn-ghost" href="/talents/equipo/creadores">Todos los creadores</Link></p>
+
       <h2 className="cuenta-seccion">Creadores por aprobar ({pendientes.length})</h2>
       <div className="cuenta-lista">
         {pendientes.length === 0 ? <p className="form-note">No hay fichas pendientes.</p> : pendientes.map((c) => (
@@ -118,9 +120,9 @@ export default async function EquipoPage() {
             <p className="form-note">{[c.ciudad, c.seguidores ? `${compacto(c.seguidores)} seguidores` : null, c.acepta === "tarifa" ? "Solo cobrando" : c.acepta === "intercambio" ? "Solo intercambio" : "Intercambio y tarifa"].filter(Boolean).join(" · ")}</p>
             {c.bio ? <p>{c.bio}</p> : null}
             <p className="candidato-enlaces">
+              <Link href={`/talents/equipo/creador/${c.id}`}>Ver portfolio</Link>
               {c.instagram ? <a href={`https://www.instagram.com/${encodeURIComponent(c.instagram)}/`} target="_blank" rel="noreferrer">Instagram</a> : null}
               {c.tiktok ? <a href={`https://www.tiktok.com/@${encodeURIComponent(c.tiktok)}`} target="_blank" rel="noreferrer">TikTok</a> : null}
-              {c.creador_trabajos.filter((t) => /^https?:\/\//.test(t.url)).map((t, i) => <a key={t.url} href={t.url} target="_blank" rel="noreferrer">Trabajo {i + 1}</a>)}
             </p>
             {c.creador_contacto ? <p className="form-note">{[c.creador_contacto.email, c.creador_contacto.telefono].filter(Boolean).join(" · ")}</p> : null}
             <Acciones tabla="creadores" id={c.id} acciones={[

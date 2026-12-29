@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Portfolio from "./Portfolio";
 import { crearCliente } from "../../lib/supabase/cliente";
 import {
   SECTORES,
   aSlug,
   faltaParaPublicar,
+  seVeAqui,
   urlDeFoto,
   type Creador,
   type Trabajo,
@@ -38,15 +40,12 @@ export default function PanelCreador({
   const [c, setC] = useState<Partial<Creador>>(
     inicial ?? { id: usuarioId, nombre: "", ciudad: "", sectores: [] },
   );
-  const [trabajos, setTrabajos] = useState<Trabajo[]>(trabajosIniciales);
   const [guardando, setGuardando] = useState(false);
   const [estado, setEstado] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [telefono, setTelefono] = useState(telefonoInicial);
-  const [nuevoEnlace, setNuevoEnlace] = useState("");
-  const [nuevaMarca, setNuevaMarca] = useState("");
 
-  const falta = faltaParaPublicar(c, trabajos.length);
+  const falta = faltaParaPublicar(c, trabajosIniciales.filter(seVeAqui).length);
   const campo = (k: keyof Creador) => (e: { target: { value: string } }) =>
     setC({ ...c, [k]: e.target.value });
 
@@ -128,45 +127,6 @@ export default function PanelCreador({
 
     setC({ ...c, foto: ruta });
     setEstado("Foto subida. Acuérdate de guardar.");
-  }
-
-  async function anadirTrabajo() {
-    const url = nuevoEnlace.trim();
-    if (!url) return;
-    if (!c.slug) {
-      setError("Guarda primero tu ficha y luego añade los trabajos.");
-      return;
-    }
-
-    const { data, error } = await supabase
-      .from("creador_trabajos")
-      .insert({
-        creador_id: usuarioId,
-        tipo: "enlace",
-        url,
-        marca: nuevaMarca.trim() || null,
-        orden: trabajos.length,
-      })
-      .select()
-      .single();
-
-    if (error) {
-      setError(error.message);
-      return;
-    }
-
-    setTrabajos([...trabajos, data as Trabajo]);
-    setNuevoEnlace("");
-    setNuevaMarca("");
-  }
-
-  async function quitarTrabajo(id: string) {
-    const { error } = await supabase.from("creador_trabajos").delete().eq("id", id);
-    if (error) {
-      setError(error.message);
-      return;
-    }
-    setTrabajos(trabajos.filter((t) => t.id !== id));
   }
 
   async function cambiarPublicado(valor: boolean) {
@@ -320,49 +280,11 @@ export default function PanelCreador({
 
       <hr style={{ border: "none", borderTop: "1px solid var(--line)", margin: "28px 0 8px" }} />
 
-      <h2 style={{ fontSize: "1.1rem" }}>Tus trabajos</h2>
-      <p className="form-note">
-        Pega el enlace de un Reel o un TikTok tuyo. No hace falta subir el vídeo.
-      </p>
-
-      {trabajos.length > 0 ? (
-        <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: 10 }}>
-          {trabajos.map((t) => (
-            <li
-              key={t.id}
-              style={{ display: "flex", gap: 12, alignItems: "center", justifyContent: "space-between" }}
-            >
-              <a href={t.url} target="_blank" rel="noreferrer" style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
-                {t.marca ? `${t.marca} · ` : ""}
-                {t.url}
-              </a>
-              <button className="btn btn-ghost" onClick={() => quitarTrabajo(t.id)}>
-                Quitar
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      <div className="form-row">
-        <label>
-          Enlace del trabajo
-          <input
-            value={nuevoEnlace}
-            onChange={(e) => setNuevoEnlace(e.target.value)}
-            placeholder="https://www.instagram.com/reel/…"
-          />
-        </label>
-        <label>
-          Marca (opcional)
-          <input value={nuevaMarca} onChange={(e) => setNuevaMarca(e.target.value)} />
-        </label>
-      </div>
-      <div className="hero-actions">
-        <button className="btn btn-ghost" onClick={anadirTrabajo}>
-          Añadir trabajo
-        </button>
-      </div>
+      {c.slug ? (
+        <Portfolio creadorId={usuarioId} inicial={trabajosIniciales} />
+      ) : (
+        <p className="form-note">Guarda tu ficha y podrás subir tus fotos y vídeos.</p>
+      )}
 
       <hr style={{ border: "none", borderTop: "1px solid var(--line)", margin: "28px 0 8px" }} />
 

@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd } from "../../../components/JsonLd";
 import { crearClienteServidor } from "../../../lib/supabase/servidor";
-import { urlDeFoto, type Creador, type Trabajo } from "../../../lib/talents";
+import Obra from "../../../components/talents/Obra";
+import { compacto } from "../../../lib/ofertas";
+import { seVeAqui, urlDeFoto, type Creador, type Trabajo } from "../../../lib/talents";
 import { createPageMetadata, SITE_URL } from "../../../seo-config";
 
 export const revalidate = 300;
@@ -66,6 +68,8 @@ export default async function FichaCreador({
   if (!ficha) notFound();
 
   const { creador: c, trabajos } = ficha;
+  /* Los enlaces a webs externas no se enseñan: aquí se mira el trabajo sin salir. */
+  const obras = trabajos.filter(seVeAqui);
   const nombre = `${c.nombre}${c.apellido ? ` ${c.apellido}` : ""}`;
   const foto = urlDeFoto(c.foto);
 
@@ -105,110 +109,39 @@ export default async function FichaCreador({
         ]}
       />
 
-      <main>
-        <section className="case-hero">
-          <div className="container">
-            <Link className="back-link" href="/talents/creadores">
-              ← Volver al catálogo
-            </Link>
+      <main className="tl-ficha">
+        <Link className="back-link" href="/talents/creadores">← Creadores</Link>
 
-            <div className="case-hero-grid">
-              <div className="case-hero-body">
-                <span className="index-label">Creador UGC · {c.ciudad}</span>
-                <h1>{nombre}</h1>
-                {c.bio ? <p className="client-desc">{c.bio}</p> : null}
-                {c.sectores?.length ? (
-                  <div className="client-tags">
-                    {c.sectores.map((s) => (
-                      <span className="tag-pill" key={s}>
-                        {s}
-                      </span>
-                    ))}
-                  </div>
-                ) : null}
-                <div className="hero-actions">
-                  {/* Sin datos de contacto a la vista: lo coordina Maen. */}
-                  <Link className="btn btn-primary" href="/talents/inscripcion/marca">
-                    Quiero trabajar con {c.nombre}
-                  </Link>
-                </div>
-              </div>
-
-              {foto ? (
-                <div className="case-hero-media">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={foto}
-                    alt={`Foto de ${nombre}, creador de contenido UGC en ${c.ciudad}`}
-                  />
-                </div>
-              ) : null}
-            </div>
-
-            <dl className="case-facts">
-              <div>
-                <dt>Ciudad</dt>
-                <dd>{c.ciudad}</dd>
-              </div>
-              <div>
-                <dt>Sectores</dt>
-                <dd>{c.sectores?.length ? c.sectores.join(" · ") : "—"}</dd>
-              </div>
-              <div>
-                <dt>Comunidad</dt>
-                <dd>
-                  {c.seguidores
-                    ? Intl.NumberFormat("es-ES", { notation: "compact" }).format(c.seguidores)
-                    : "—"}
-                </dd>
-              </div>
-              <div>
-                <dt>Desde</dt>
-                <dd>{c.tarifa_desde ? `${c.tarifa_desde} €` : "A consultar"}</dd>
-              </div>
-            </dl>
-          </div>
-        </section>
-
-        <section className="client-work">
-          <div className="container">
-            <div className="section-head">
-              <span className="eyebrow">Su trabajo</span>
-              <h2>Lo que ha grabado</h2>
-            </div>
-            {trabajos.length > 0 ? (
-              <ul style={{ listStyle: "none", padding: 0, display: "grid", gap: 12 }}>
-                {trabajos.map((t) => (
-                  <li key={t.id}>
-                    <a className="client-row" href={t.url} target="_blank" rel="noreferrer">
-                      <div className="client-row-main">
-                        <div>
-                          <h3>{t.titulo ?? t.marca ?? "Ver pieza"}</h3>
-                          {t.marca ? <div className="tagline">{t.marca}</div> : null}
-                        </div>
-                      </div>
-                      <span className="go">Ver →</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="empty-note">
-                {c.nombre} todavía no ha añadido ninguna pieza.
-              </div>
-            )}
-          </div>
-        </section>
-
-        <section className="page-section">
-          <div className="container container-narrow">
-            <p className="form-note">
-              ¿Esta ficha usa contenido que no le pertenece?{" "}
-              <Link href={`/talents/creadores/${c.slug}/denunciar`}>Avísanos</Link> y
-              la revisamos.
+        <header>
+          {foto ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={foto} alt={`Foto de ${nombre}, creador de contenido UGC en ${c.ciudad}`} />
+          ) : null}
+          <div>
+            <h1>{nombre}</h1>
+            <p className="tl-datos">
+              {[c.ciudad, c.seguidores ? `${compacto(c.seguidores)} seguidores` : null, ...(c.sectores ?? [])].filter(Boolean).join(" · ")}
             </p>
+            {c.bio ? <p>{c.bio}</p> : null}
+            {/* Sin datos de contacto a la vista: lo coordina Maen. */}
+            <Link className="btn btn-primary" href="/talents/inscripcion/marca">
+              Quiero trabajar con {c.nombre}
+            </Link>
           </div>
-        </section>
+        </header>
+
+        {obras.length ? (
+          <section className="obras" aria-label={`Trabajo de ${nombre}`}>
+            {obras.map((t) => <Obra key={t.id} t={t} nombre={nombre} />)}
+          </section>
+        ) : (
+          <p className="obras-vacio">{c.nombre} está preparando su portfolio.</p>
+        )}
+
+        <p className="form-note">
+          ¿Esta ficha usa contenido que no le pertenece?{" "}
+          <Link href={`/talents/creadores/${c.slug}/denunciar`}>Avísanos</Link>.
+        </p>
       </main>
     </>
   );

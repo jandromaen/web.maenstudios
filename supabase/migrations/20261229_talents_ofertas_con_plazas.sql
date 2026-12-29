@@ -476,6 +476,43 @@ create policy "reputacion_lee" on reputacion
       select 1 from public.candidaturas c where c.creador_id::text = reputacion.clave)));
 
 -- ─────────────────────────────────────────────────────────────────────
+-- Portfolio dentro de la web
+-- ─────────────────────────────────────────────────────────────────────
+/* «url» guarda la ruta en el bucket cuando la pieza esta subida (foto, video)
+   y la direccion publica cuando es un reel de Instagram o TikTok (enlace). */
+alter table creador_trabajos add column if not exists miniatura text;
+alter table creador_trabajos drop constraint if exists creador_trabajos_tipo_check;
+alter table creador_trabajos add constraint creador_trabajos_tipo_check
+  check (tipo in ('enlace', 'video', 'foto'));
+
+create or replace function trabajos_tope() returns trigger
+language plpgsql security invoker set search_path = ''
+as $$
+begin
+  if (select count(*) from public.creador_trabajos t where t.creador_id = new.creador_id) >= 12 then
+    raise exception 'El portfolio admite 12 piezas.' using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists trabajos_tope on creador_trabajos;
+create trigger trabajos_tope before insert on creador_trabajos
+  for each row execute function trabajos_tope();
+
+/* Maen puede montar el portfolio de un creador que se lo pida. */
+drop policy if exists "trabajos_equipo" on creador_trabajos;
+create policy "trabajos_equipo" on creador_trabajos
+  for all to authenticated
+  using ((select public.es_equipo())) with check ((select public.es_equipo()));
+
+update storage.buckets set file_size_limit = 52428800 where id = 'talents';
+drop policy if exists "talents_equipo" on storage.objects;
+create policy "talents_equipo" on storage.objects
+  for all to authenticated
+  using (bucket_id = 'talents' and (select public.es_equipo()))
+  with check (bucket_id = 'talents' and (select public.es_equipo()));
+
+-- ─────────────────────────────────────────────────────────────────────
 -- Quien es del equipo
 -- ─────────────────────────────────────────────────────────────────────
 /* Hace falta tener cuenta en /talents/acceso con ese correo y haberla
