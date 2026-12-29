@@ -123,11 +123,11 @@ export default function PanelMarca({
       {!puedePublicar ? (
         <>
           <p className="form-status">
-            Para publicar necesitas la suscripción de marca: 25 € + IVA al mes.
+            Para publicar necesitas un plan de Maen Talents activo.
           </p>
           <div className="hero-actions">
-            <Link className="btn btn-primary" href="/talents/suscripcion?plan=marca">
-              Ver la suscripción
+            <Link className="btn btn-primary" href="/talents#planes">
+              Ver los planes
             </Link>
           </div>
         </>

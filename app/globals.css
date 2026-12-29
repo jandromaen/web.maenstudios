@@ -5560,7 +5560,7 @@ body:has(.cookie-banner) .theme-toggle {
 }
 
 .plan-precio small {
-  font-family: var(--font-body, inherit);
+  font-family: var(--font-sans);
   font-size: 0.85rem;
   font-weight: 400;
   letter-spacing: 0;
@@ -5581,6 +5581,7 @@ body:has(.cookie-banner) .theme-toggle {
   margin: 26px 0 0;
   display: grid;
   gap: 11px;
+  align-content: start;
   /* Empuja el boton al fondo para que los dos queden a la misma altura. */
   flex: 1;
 }
@@ -5618,4 +5619,35 @@ body:has(.cookie-banner) .theme-toggle {
 .plan-boton .btn {
   width: 100%;
   justify-content: center;
+}
+
+/* Planes gestionados para marcas: tres tarjetas y la fila «a medida». */
+@media (min-width: 1000px) {
+  .planes-grid--tres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.plan-creadores {
+  margin-top: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.plan-medida {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: clamp(18px, 2.5vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(24px, 3vw, 34px) clamp(26px, 3vw, 38px);
+}
+
+.plan-medida p {
+  margin-top: 8px;
+  max-width: 44rem;
+  color: var(--muted);
 }

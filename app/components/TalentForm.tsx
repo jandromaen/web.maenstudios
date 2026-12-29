@@ -177,8 +177,9 @@ export default function TalentForm() {
       ) : null}
 
       <p className="form-note">
-        No hace falta tener una comunidad grande: el contenido lo publica la
-        marca, no tú. Lo que miramos es cómo grabas. Al enviar aceptas nuestra{" "}
+        Entrar es gratis y no hace falta tener una comunidad grande. En UGC
+        publica la marca y en las colaboraciones publicas tú, siempre acordado
+        antes. Lo que miramos es cómo grabas. Al enviar aceptas nuestra{" "}
         <a href="/privacidad">política de privacidad</a>.
       </p>
     </form>

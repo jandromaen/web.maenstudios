@@ -6,14 +6,14 @@ import SiteFooter from "../../components/SiteFooter";
 import Planes from "../../components/talents/Planes";
 import { usuarioActual } from "../../lib/supabase/servidor";
 import { esPlan, euros, tarifa } from "../../lib/planes";
+import { PLANES_MARCA } from "../../lib/planes-marca";
 import { createPageMetadata } from "../../seo-config";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Precios de Maen Talents",
   description:
     `Creadores: ${euros(tarifa("creador", "anual")!.base)} € + IVA al año para estar en el ` +
-    `catálogo y aplicar a los anuncios. Marcas: ${euros(tarifa("marca", "mensual")!.base)} € + IVA ` +
-    `al mes para acceder a los perfiles y publicar.`,
+    `catálogo y aplicar a los anuncios. Marcas: planes gestionados desde ${PLANES_MARCA[0].precio} € + IVA al mes.`,
   path: "/talents/suscripcion",
   keywords: ["precio marketplace UGC", "suscripción creadores UGC"],
 });

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { euros, opciones, type Periodo, type Plan } from "../../lib/planes";
+import { PLANES_MARCA } from "../../lib/planes-marca";
 
 const QUE_INCLUYE: Record<Plan, string[]> = {
   creador: [
@@ -61,7 +63,7 @@ export default function Planes({ destacado }: { destacado?: Plan }) {
       {error ? <p className="form-error" style={{ marginBottom: 22 }}>{error}</p> : null}
 
       <div className="planes-grid">
-        {(["creador", "marca"] as Plan[]).map((plan) => {
+        {(["creador"] as Plan[]).map((plan) => {
           const tarifas = opciones(plan);
           const varias = tarifas.length > 1;
           /* Si el plan no tiene mensual, da igual lo que marque el selector. */
@@ -129,6 +131,23 @@ export default function Planes({ destacado }: { destacado?: Plan }) {
             </div>
           );
         })}
+
+        {/* Las marcas ya no se suscriben aquí: sus planes son un servicio
+            gestionado y viven en /talents. */}
+        <div className="plan">
+          <div className="plan-quien">Marcas</div>
+          <div className="plan-precio">
+            Desde {PLANES_MARCA[0].precio} €<small>+ IVA / mes</small>
+          </div>
+          <p className="plan-detalle">
+            Nosotros buscamos, filtramos y coordinamos a los creadores por ti.
+          </p>
+          <div className="plan-boton" style={{ marginTop: "auto" }}>
+            <Link className="btn btn-ghost" href="/talents#planes">
+              Ver planes para marcas
+            </Link>
+          </div>
+        </div>
       </div>
     </>
   );

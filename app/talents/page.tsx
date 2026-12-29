@@ -4,10 +4,12 @@ import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
 import Marquee from "../components/Marquee";
 import Statement from "../components/Statement";
-import { BreadcrumbJsonLd } from "../components/JsonLd";
+import { BreadcrumbJsonLd, FaqJsonLd } from "../components/JsonLd";
 import { createPageMetadata } from "../seo-config";
 import { HeroReels } from "../components/HeroMedia";
 import TalentForm from "../components/TalentForm";
+import FormularioMarca from "../components/talents/FormularioMarca";
+import { PLANES_MARCA } from "../lib/planes-marca";
 import { reelsDeHero } from "../clients";
 
 export const metadata: Metadata = createPageMetadata({
@@ -42,24 +44,72 @@ const reelsDelHero = (() => {
   return [primero, REEL_CENTRAL, ...resto];
 })();
 
-const pillars = [
+const pasos = [
   {
     n: "01",
-    title: "Descubrimiento",
-    sub: "Perfiles que encajan de verdad",
-    desc: "Encontramos creadores que hablan como tu marca y llegan a tu público. Revisamos audiencia real, engagement y tono antes de proponer a nadie: un perfil con muchos seguidores y ninguna afinidad no vende.",
+    title: "Definimos la oferta",
+    sub: "Qué das y qué pides",
+    desc: "Una cena, una noche, una prenda, un tratamiento. Acordamos contigo qué ofreces, qué contenido esperas a cambio y qué tipo de creador buscas.",
   },
   {
     n: "02",
-    title: "Producción UGC",
-    sub: "Contenido que no parece un anuncio",
-    desc: "Piezas auténticas con creadores reales: reviews, testimoniales, unboxings y contenido de uso cotidiano. Damos briefing y dirección para que el resultado sea natural pero siga siendo tu marca.",
+    title: "Filtramos a los creadores",
+    sub: "Perfil a perfil",
+    desc: "La movemos en nuestra red y revisamos cada candidatura: cómo graba, a quién llega y si encaja con tu marca. Solo te pasamos los que tienen sentido.",
   },
   {
     n: "03",
-    title: "Gestión de campañas",
-    sub: "De la negociación a la entrega",
-    desc: "Nos ocupamos de contactar, negociar, coordinar plazos, revisar entregas y cerrar derechos de uso. Tú recibes el contenido listo para publicar y un informe de lo que ha funcionado.",
+    title: "Tú eliges",
+    sub: "La última palabra es tuya",
+    desc: "Ves el trabajo de cada creador y apruebas con quién quieres colaborar. Nadie visita tu local ni recibe tu producto sin tu visto bueno.",
+  },
+  {
+    n: "04",
+    title: "Coordinamos y comprobamos",
+    sub: "De la reserva a la publicación",
+    desc: "Cerramos fechas o envíos, recordamos lo acordado y comprobamos que el contenido se publica. Si alguien falla, lo gestionamos nosotros.",
+  },
+];
+
+const ofertas = [
+  {
+    title: "Restaurantes y bares",
+    items: ["Cenas y menús degustación", "Aperturas y cartas nuevas", "Brunch, cócteles y eventos"],
+  },
+  {
+    title: "Hoteles",
+    items: ["Noches y escapadas", "Spa, rooftop y restaurante", "Temporada baja"],
+  },
+  {
+    title: "Moda",
+    items: ["Lanzamientos y drops", "Looks y styling", "Visitas a tienda"],
+  },
+  {
+    title: "Belleza y bienestar",
+    items: ["Tratamientos y clases", "Rutinas con producto", "Centros y estudios"],
+  },
+];
+
+const faqs = [
+  {
+    q: "¿Qué incluye el precio del plan?",
+    a: "La búsqueda, el filtrado, la coordinación y el seguimiento de los creadores de ese mes. El producto o la experiencia que ofreces va por tu cuenta. Si para una acción quieres a un creador que cobra tarifa, te pasamos su presupuesto antes y decides.",
+  },
+  {
+    q: "¿Quién publica el contenido?",
+    a: "Depende de lo que busques. En una colaboración, el creador publica en su perfil. En UGC, graba la pieza y la publicas tú en el tuyo. Lo acordamos en el primer paso.",
+  },
+  {
+    q: "¿Puedo usar los vídeos en mis redes o en anuncios?",
+    a: "Sí, cuando está acordado con el creador. Dejamos por escrito dónde y durante cuánto tiempo puedes usar cada pieza antes de empezar.",
+  },
+  {
+    q: "¿Y si un creador no cumple?",
+    a: "Hacemos el seguimiento nosotros. Si no publica lo acordado, deja de trabajar con nuestra red y te buscamos un sustituto.",
+  },
+  {
+    q: "¿En qué ciudades trabajáis?",
+    a: "Tenemos oficina en Barcelona y Madrid, que es donde más creadores hay para visitas. Para envíos de producto trabajamos en toda España.",
   },
 ];
 
@@ -103,31 +153,28 @@ export default function TalentsPage() {
           { name: "Talents", path: "/talents" },
         ]}
       />
+      <FaqJsonLd items={faqs} />
 
       <main>
         <section className="page-hero page-hero--media">
           <div className="container">
             <div className="page-hero-copy">
-              <span className="index-label">Talents · UGC &amp; creadores</span>
-              <h1>El talento que mueve tu marca</h1>
+              <span className="index-label">Maen Talents by Maen Studios</span>
+              <h1>Creadores que llenan tu marca de vida</h1>
               <p className="lead">
-                Conectamos marcas con creadores que encajan con su voz:
-                descubrimiento, negociación, producción y gestión de campañas
-                con influencers, microinfluencers y{" "}
-                <Link href="/blog/que-es-ugc-como-usarlo">UGC</Link>.
+                Ponemos a tu restaurante, hotel o marca en manos de
+                microinfluencers y creadores de{" "}
+                <Link href="/blog/que-es-ugc-como-usarlo">UGC</Link> elegidos
+                uno a uno. Tú ofreces la experiencia, nosotros nos ocupamos de
+                todo lo demás.
               </p>
               <div className="hero-actions">
-                {/* El catálogo primero: una marca que llega buscando creadores
-                    quiere verlos, no rellenar un formulario. */}
-                <Link className="btn btn-primary" href="/talents/creadores">
+                <Link className="btn btn-primary" href="#planes">
+                  Ver planes
+                </Link>
+                <Link className="btn btn-ghost" href="/talents/creadores">
                   Ver creadores
                 </Link>
-                <Link className="btn btn-ghost" href="/contacto#formulario">
-                  Quiero una campaña
-                </Link>
-                {/* Este no va a contacto: quien es creador tiene su propio
-                    formulario en esta misma página, y en el de contacto se le
-                    preguntaría el presupuesto. */}
                 <Link className="btn btn-ghost" href="#red-de-creadores">
                   Soy creador/a
                 </Link>
@@ -136,7 +183,7 @@ export default function TalentsPage() {
                 <span>
                   <strong>Barcelona</strong> · <strong>Madrid</strong>
                 </span>
-                <span>Campañas en toda España</span>
+                <span>Desde 250 € al mes</span>
                 <span>Respuesta en 24h</span>
               </div>
             </div>
@@ -160,11 +207,11 @@ export default function TalentsPage() {
         <section className="page-section" style={{ paddingTop: "clamp(56px, 8vw, 96px)" }}>
           <div className="container">
             <div className="section-head">
-              <span className="eyebrow">Cómo trabajamos</span>
-              <h2>Del casting a la pieza publicada</h2>
+              <span className="eyebrow">Cómo funciona</span>
+              <h2>De la oferta a la publicación</h2>
             </div>
             <div className="service-index">
-              {pillars.map((p) => (
+              {pasos.map((p) => (
                 <article className="service-row" key={p.n}>
                   <div>
                     <div className="idx">{p.n}</div>
@@ -173,6 +220,75 @@ export default function TalentsPage() {
                   </div>
                   <p>{p.desc}</p>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="page-section" id="planes">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Planes para marcas</span>
+              <h2>Elige cuántos creadores quieres al mes</h2>
+            </div>
+            <div className="planes-grid planes-grid--tres">
+              {PLANES_MARCA.map((p) => (
+                <article className={`plan${p.destacado ? " plan--destacado" : ""}`} key={p.id}>
+                  {p.destacado ? <span className="plan-sello">Recomendado</span> : null}
+                  <h3 className="plan-quien">{p.nombre}</h3>
+                  <div className="plan-precio">
+                    {p.precio} €<small>+ IVA / mes</small>
+                  </div>
+                  <p className="plan-creadores">{p.creadores} creadores al mes</p>
+                  <p className="plan-detalle">{p.para}</p>
+                  <ul className="plan-lista">
+                    {p.incluye.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ul>
+                  <div className="plan-boton">
+                    <Link className={`btn ${p.destacado ? "btn-primary" : "btn-ghost"}`} href="#contratar">
+                      Quiero este plan
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="plan-medida">
+              <div>
+                <h3>A medida</h3>
+                <p>
+                  Campañas con creadores de tarifa, embajadores de marca, UGC
+                  para anuncios o producción con nuestro equipo de cámara.
+                </p>
+              </div>
+              <Link className="btn btn-ghost" href="#contratar">
+                Cuéntanos la idea
+              </Link>
+            </div>
+            <p className="form-note" style={{ marginTop: 20 }}>
+              El producto o la experiencia que recibe el creador corre a cargo
+              de la marca.
+            </p>
+          </div>
+        </section>
+
+        <section className="page-section">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">Para quién</span>
+              <h2>Qué puedes ofrecer</h2>
+            </div>
+            <div className="cap-grid">
+              {ofertas.map((col) => (
+                <div className="cap-col" key={col.title}>
+                  <h3>{col.title}</h3>
+                  <ul className="cap-list">
+                    {col.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
               ))}
             </div>
           </div>
@@ -206,29 +322,60 @@ export default function TalentsPage() {
           </div>
         </section>
 
+        <section className="page-section">
+          <div className="container">
+            <div className="section-head">
+              <span className="eyebrow">FAQ</span>
+              <h2>Preguntas frecuentes</h2>
+            </div>
+            <div className="faq-list">
+              {faqs.map((f) => (
+                <details className="faq-item" key={f.q}>
+                  <summary>
+                    <span>{f.q}</span>
+                    <span className="faq-icon" aria-hidden="true">+</span>
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="page-section" id="contratar">
+          <div className="container container-narrow">
+            <div className="section-head">
+              <span className="eyebrow">Para marcas</span>
+              <h2>Empezamos con tus creadores</h2>
+              <p>
+                Cuéntanos qué marca eres y qué te gustaría ofrecer. Te
+                respondemos en 24 horas con una propuesta.
+              </p>
+            </div>
+            <FormularioMarca />
+          </div>
+        </section>
+
         <section className="page-band">
           <div className="container">
             <span className="eyebrow">¿Eres creador/a?</span>
-            <h2>Trabajemos juntos</h2>
+            <h2>Entra en la red</h2>
             <p className="lead">
-              Si creas contenido y quieres colaborar con nuestras marcas,
-              escríbenos y te incorporamos a la red.
+              Más de 60 creadores ya nos han pedido entrar. Si grabas bien,
+              queremos ver tu trabajo.
             </p>
             <div className="hero-actions">
-              {/* Antes llevaba a /contacto, donde a un creador se le pregunta
-                  su presupuesto: la pregunta equivocada a la persona
-                  equivocada. */}
-              <Link className="btn btn-primary" href="/talents/acceso">
-                Entrar en la red
+              <Link className="btn btn-primary" href="#red-de-creadores">
+                Enviar mi candidatura
               </Link>
-              <Link className="btn btn-ghost" href="/clientes">
-                Ver marcas
+              <Link className="btn btn-ghost" href="/talents/acceso">
+                Ya tengo cuenta
               </Link>
             </div>
           </div>
         </section>
 
-        <section className="page-section" id="red-de-creadores">
+        <section className="page-section" id="red-de-creadores" style={{ paddingTop: "clamp(56px, 8vw, 96px)" }}>
           <div className="container container-narrow">
             <div className="section-head">
               <span className="eyebrow">Candidatura</span>
