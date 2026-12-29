@@ -107,7 +107,7 @@ body:has(.tl) .theme-toggle { display: none; }
 .tl .estrellas button.activa { color: #111; }
 .tl .aviso-incidencia { border: 0; border-radius: 12px; background: #fdf1f1; }
 .tl .aviso-incidencia strong, .tl .reputacion strong { color: #a3262a; font-weight: 500; }
-.tl [class*="halo"], .tl .page-hero::before, .tl .case-hero::before { display: none !important; }
+.tl .hero-aurora, .tl .page-hero::before, .tl .case-hero::before { display: none !important; }
 .tl .cuenta h1 + .back-link { display: inline-block; margin-top: 10px; }
 .tl .back-link { font-size: 0.9rem; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); }
 
