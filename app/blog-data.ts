@@ -537,7 +537,7 @@ export const posts: Post[] = [
       "Precios reales de un community manager en España: freelance, agencia o interno. Qué incluye cada opción y cómo saber cuál le conviene a tu negocio.",
     category: "Precios",
     date: "2026-07-09",
-    updated: "2026-08-13",
+    updated: "2026-12-31",
     readingMinutes: 6,
     keywords: [
       "cuánto cuesta un community manager",
@@ -584,7 +584,7 @@ export const posts: Post[] = [
     content: [
       {
         type: "p",
-        text: "«Community manager» significa cosas muy distintas según quién lo diga: desde alguien que programa publicaciones hasta un equipo que produce el contenido, lo publica y responde a la comunidad. Por eso los precios que encuentras van de cien euros a varios miles. Vamos a ordenarlo.",
+        text: "No hay un precio único para un community manager: vas a encontrar propuestas desde cien euros al mes hasta varios miles, y esa horquilla tan amplia es real. La razón es que «community manager» significa cosas muy distintas según quién lo diga: desde alguien que programa publicaciones hasta un equipo que produce el contenido, lo publica y responde a la comunidad. Vamos a ordenarlo para que sepas qué estás pagando en cada caso.",
       },
       { type: "h2", text: "Qué incluye realmente el servicio" },
       {
